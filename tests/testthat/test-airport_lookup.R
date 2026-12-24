@@ -1,3 +1,17 @@
+## Tests for calls without library(airportr)
+
+test_that("functions find the airports data when the package is not attached", {
+  detach("package:airportr")
+  on.exit(attachNamespace("airportr"))
+  expect_equal(airportr::airport_lookup("CYVR"), "Vancouver International Airport")
+  expect_equal(airportr::airport_detail("London Heathrow Airport")$IATA, "LHR")
+  expect_equal(airportr::airport_location("YVR")$Latitude, 49.19, tolerance = 0.001)
+  expect_equal(airportr::city_airports("London", "CA")$IATA, "YXU")
+  expect_equal(airportr::airport_distance("YVR", "LHR"), 7581, tolerance = 0.001)
+  expect_true("YVR" %in% airportr::airports_near_airport("YVR")$IATA)
+  expect_true("YVR" %in% airportr::airports_around(49.2, -123)$IATA)
+})
+
 ## Tests for airport_lookup function
 
 test_that("airport_lookup works with IATA codes", {
