@@ -161,6 +161,13 @@ test_that("city_airports works with different country code formats", {
   expect_true(all(result_numeric$Country == "Canada"))
 })
 
+test_that("city_airports finds airports when a code covers several country names", {
+  # ISO 3166-1 MM covers the rows labelled "Burma" and "Myanmar"
+  expect_equal(city_airports("Mandalay", "MM")$ICAO, "VYMD")
+  expect_equal(city_airports("Kalemyo", "MMR")$ICAO, "VYKL")
+  expect_equal(city_airports("Yangon", "104")$ICAO, "VYYY")
+})
+
 test_that("city_airports validates country input type", {
   expect_error(city_airports("London", 124),
                "Country names or codes have to be in character format")
