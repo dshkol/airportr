@@ -71,3 +71,29 @@ test_that("airports_around accepts different distances", {
   result_200 <- airports_around(49.2, -123.0, distance = 200)
   expect_true(nrow(result_200) >= nrow(result_50))
 })
+
+test_that("airports_around keeps only airports within the radius", {
+  # Spherical law of cosines as an independent great circle formula
+  gc <- function(lat1, lon1, lat2, lon2) {
+    r <- pi / 180
+    x <- sin(lat1 * r) * sin(lat2 * r) +
+      cos(lat1 * r) * cos(lat2 * r) * cos((lon2 - lon1) * r)
+    6373 * acos(pmin(1, x))
+  }
+  # Vancouver, and Taveuni (Fiji) next to the 180th meridian
+  for (p in list(c(49.19, -123.18), c(-16.69, -179.88))) {
+    d <- gc(p[1], p[2], airports$Latitude, airports$Longitude)
+    expect_setequal(airports_around(p[1], p[2], 200)$ICAO, airports$ICAO[d <= 200])
+  }
+})
+
+test_that("airports_near_airport keeps only airports within the radius", {
+  near <- airports_near_airport("YEG")$IATA
+  expect_true(all(c("YEG", "YXD") %in% near))
+  # Rocky Mountain House is 132 km from Edmonton International
+  expect_false("YRM" %in% near)
+})
+
+test_that("airports_near_airport rejects a name that several airports share", {
+  expect_error(airports_near_airport("Bathurst Airport"), "Several airports")
+})
