@@ -194,3 +194,15 @@ test_that("airport_lookup and city_airports spell Patna correctly for PAT", {
   expect_s3_class(result, "data.frame")
   expect_true("PAT" %in% result$IATA)
 })
+
+test_that("airports have their ISO 3166-1 codes", {
+  expect_false(anyNA(airports[["Country Code"]]))
+  expect_false(anyNA(airports[["Country Code (Alpha-2)"]]))
+  expect_false(anyNA(airports[["Country Code (Alpha-3)"]]))
+  iso <- c(Bolivia = "BO", Iran = "IR", Micronesia = "FM", Namibia = "NA",
+           Netherlands = "NL", `North Korea` = "KP", Turkey = "TR", Venezuela = "VE")
+  rows <- airports[match(names(iso), airports$Country), ]
+  expect_equal(rows[["Country Code (Alpha-2)"]], unname(iso))
+  expect_equal(unique(city_airports("Amsterdam", "NL")$Country), "Netherlands")
+  expect_equal(unique(city_airports("Windhoek", "NA")$Country), "Namibia")
+})
