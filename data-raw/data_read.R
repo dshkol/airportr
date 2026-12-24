@@ -62,6 +62,10 @@ iso_codes <- full_join(iso2, iso3, by = "country") %>% select(country, country_c
 airports <- left_join(
   airports %>%
     mutate(
+      City = case_when(
+        IATA == "PAT" & City == "Patina" ~ "Patna",
+        TRUE ~ City
+      ),
       Country2 = Country,
       Country = case_when(
         Country == "Cote d'Ivoire" ~ "Côte d'Ivoire",

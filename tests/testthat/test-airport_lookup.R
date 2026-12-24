@@ -187,3 +187,10 @@ test_that("airport_location auto-detects codes", {
   result_icao <- airport_location("CYYZ")
   expect_equal(result_iata$Latitude, result_icao$Latitude)
 })
+
+test_that("airport_lookup and city_airports spell Patna correctly for PAT", {
+  expect_equal(airport_lookup("PAT", output_type = "city"), "Patna")
+  result <- city_airports("Patna")
+  expect_s3_class(result, "data.frame")
+  expect_true("PAT" %in% result$IATA)
+})
