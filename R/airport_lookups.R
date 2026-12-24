@@ -180,7 +180,7 @@ city_airports <- function(city, country) {
     }
 
     match <- airports %>%
-      dplyr::filter(City == city, Country == input_country)
+      dplyr::filter(City == city, Country %in% input_country)
   }
 
   # Handle no matches
