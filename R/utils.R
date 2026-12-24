@@ -8,12 +8,19 @@ FUZZY_MATCH_DISTANCE <- 0.15
 # Constants for distance calculations
 # Earth radius in kilometres (spherical approximation)
 EARTH_RADIUS_KM <- 6373
-# Kilometres per degree latitude (approximately constant)
-KM_PER_DEGREE_LAT <- 110.574
-# Kilometres per degree longitude at equator
-KM_PER_DEGREE_LON_EQUATOR <- 111.320
 # Degrees to radians conversion factor
 DEG_TO_RAD <- pi / 180
+
+# Great circle distance in kilometres (Haversine formula), coordinates in degrees
+haversine_km <- function(lat1, lon1, lat2, lon2) {
+  lat1 <- lat1 * DEG_TO_RAD
+  lat2 <- lat2 * DEG_TO_RAD
+  dlat <- lat2 - lat1
+  dlon <- (lon2 - lon1) * DEG_TO_RAD
+  # Rounding can give values just above 1 for antipodes
+  a <- pmin(1, sin(dlat / 2)^2 + cos(lat1) * cos(lat2) * sin(dlon / 2)^2)
+  2 * EARTH_RADIUS_KM * atan2(sqrt(a), sqrt(1 - a))
+}
 
 # Helper function to detect input type based on format
 detect_input_type <- function(input) {
