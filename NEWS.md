@@ -1,3 +1,10 @@
+# airportr 0.2.2.9000
+
+## Bug Fixes
+
+* `city_airports()` accepts country names with parentheses, such as
+  "Congo (Kinshasa)".
+
 # airportr 0.2.2
 
 ## Bug Fixes
