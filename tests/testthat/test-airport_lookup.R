@@ -194,3 +194,8 @@ test_that("airport_lookup and city_airports spell Patna correctly for PAT", {
   expect_s3_class(result, "data.frame")
   expect_true("PAT" %in% result$IATA)
 })
+
+test_that("city_airports accepts country names with parentheses", {
+  expect_equal(city_airports("Brazzaville", "Congo (Brazzaville)")$IATA, "BZV")
+  expect_equal(city_airports("Brazzaville", "congo (brazzaville)")$IATA, "BZV")
+})
