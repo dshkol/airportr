@@ -2,7 +2,7 @@
 #'
 #' A function that calculates distances between pairs of airport codes. Distances are calculated using the Haversine formula which assumes a spherical earth. Distances are returned in kilometres.
 #'
-#' @param airport1 Takes a three-letter IATA code corresponding to an airport
+#' @param airport1 Takes a three-letter IATA code corresponding to an airport. Case insensitive
 #' @param airport2 As above
 #' @return The great circle distance in kilometres between the two airports
 #'
@@ -30,8 +30,8 @@ airport_distance <- function(airport1, airport2) {
   airports <- airportr::airports
 
   # Find airports by IATA code
-  match1 <- airports %>% dplyr::filter(IATA == airport1)
-  match2 <- airports %>% dplyr::filter(IATA == airport2)
+  match1 <- airports %>% dplyr::filter(IATA == toupper(airport1))
+  match2 <- airports %>% dplyr::filter(IATA == toupper(airport2))
 
   if(nrow(match1) == 0 || nrow(match2) == 0) {
     stop("One or more supplied IATA codes are invalid", call. = FALSE)
@@ -44,7 +44,7 @@ airport_distance <- function(airport1, airport2) {
 #'
 #' A function that returns details of airports within a user-specified distance of a given airport. Distances are great circle distances, calculated the same way as in \code{\link{airport_distance}}. The result includes the input airport itself.
 #'
-#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed. If
+#' @param input An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed. If
 #' several airports share a name, use a code instead
 #' @param distance Search radius in kilometres
 #' @return A tibble of airports that fall within the specified range of input airport

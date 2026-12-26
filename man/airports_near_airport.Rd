@@ -7,7 +7,7 @@
 airports_near_airport(input, distance = 100)
 }
 \arguments{
-\item{input}{An airport name, IATA code, or ICAO code. Input type will be guessed. If
+\item{input}{An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed. If
 several airports share a name, use a code instead}
 
 \item{distance}{Search radius in kilometres}

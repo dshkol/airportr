@@ -18,6 +18,17 @@ and fixed most of the issues in this release.
   a missing code in the airports data, as a code. It used to match every airport
   without a code.
 
+* `airport_lookup()` returns `NA` if an airport has no IATA or ICAO code. It used to
+  return the text `"\\N"`. The `airports` data itself is unchanged.
+* Suggestions for misspelled names and cities are now part of the warning, limited to
+  the five closest. They used to be printed separately, so `suppressWarnings()` did
+  not hide them.
+
+## Improvements
+
+* Lookup and distance functions accept codes in lowercase, such as
+  `airport_lookup("yvr")`.
+
 ## Bug fixes
 
 * All functions work again when the package is not attached, for example as

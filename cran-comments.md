@@ -11,6 +11,8 @@ released on CRAN; their changes are listed below and in NEWS.md.
 * Fixed country matching in `city_airports()`
 * Lookup functions give an error for input with more than one value, where they
   silently returned incomplete results before
+* `airport_lookup()` returns `NA` for airports without a code, instead of `"\\N"`
+* Lookup and distance functions accept lowercase codes
 
 ## Test environments
 

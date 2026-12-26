@@ -7,7 +7,7 @@
 airport_distance(airport1, airport2)
 }
 \arguments{
-\item{airport1}{Takes a three-letter IATA code corresponding to an airport}
+\item{airport1}{Takes a three-letter IATA code corresponding to an airport. Case insensitive}
 
 \item{airport2}{As above}
 }

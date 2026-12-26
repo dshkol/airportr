@@ -102,3 +102,8 @@ test_that("airport_distance takes one code per argument", {
   expect_error(airport_distance("YVR", c("YYZ", "LHR")), "`airport2` must be a single value")
   expect_error(airport_distance("\\N", "YVR"), "missing code")
 })
+
+test_that("distance functions accept lowercase codes", {
+  expect_equal(airport_distance("yvr", "lhr"), airport_distance("YVR", "LHR"))
+  expect_equal(airports_near_airport("yvr"), airports_near_airport("YVR"))
+})

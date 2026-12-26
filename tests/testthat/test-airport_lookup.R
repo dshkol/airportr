@@ -251,3 +251,38 @@ test_that("lookups do not match the missing code marker", {
   expect_error(airport_detail("\\N", "ICAO"), "missing code")
   expect_error(airport_location("\\N", "IATA"), "missing code")
 })
+
+test_that("airport_lookup returns NA when an airport has no code", {
+  expect_identical(airport_lookup("CAQ3", output_type = "IATA"), NA_character_)
+  # Several airports share this name and some have no IATA code
+  shared <- airports$Name[duplicated(airports$Name) & airports$IATA == "\\N"][1]
+  expect_warning(result <- airport_lookup(shared, "name", "IATA"), "Multiple airport names")
+  expect_true(anyNA(result$IATA))
+  expect_false("\\N" %in% c(result$IATA, result$ICAO))
+})
+
+test_that("suggestions are part of the warning, closest first and at most five", {
+  msg <- NULL
+  expect_silent(withCallingHandlers(
+    airport_lookup("Vancover", "name", "IATA"),
+    warning = function(w) {
+      msg <<- conditionMessage(w)
+      invokeRestart("muffleWarning")
+    }
+  ))
+  expect_match(msg, "include:\n  Vancouver International Airport\n", fixed = TRUE)
+  expect_warning(airport_detail("JFK Airport"), "(\n  [^\n]+){5}$")
+  expect_warning(city_airports("Londn"), "include:\n  London\n", fixed = TRUE)
+})
+
+test_that("codes work in lowercase", {
+  expect_equal(airport_lookup("yvr"), airport_lookup("YVR"))
+  expect_equal(airport_lookup("cyvr", output_type = "IATA"), "YVR")
+  expect_equal(airport_lookup("Yvr", "IATA", "city"), "Vancouver")
+  expect_equal(airport_detail("yvr"), airport_detail("YVR"))
+  expect_equal(airport_location("cyvr", "ICAO"), airport_location("CYVR", "ICAO"))
+  expect_error(airport_lookup("xxx"), "Invalid IATA code")
+  expect_error(airport_lookup("\\n", "IATA", "name"), "missing code")
+  # LIMA is an ICAO code in Italy, "Lima" is a city name
+  expect_error(airport_detail("Lima"), "Unable to detect input type")
+})

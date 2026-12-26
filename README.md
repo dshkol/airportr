@@ -38,24 +38,32 @@ airport_lookup("Vancouver International Airport", input_type = "name", output_ty
 airport_lookup("YVR", output_type = "city")
 [1] "Vancouver"
 
-# Return all available details for an aiport given an airport name, IATA code, or ICAO code
+# Codes also work in lowercase
+airport_lookup("yvr", output_type = "city")
+[1] "Vancouver"
+
+# Return all available details for an airport given an airport name, IATA code, or ICAO code
 airport_detail("YVR")
-# A tibble: 1 x 14
-  `OpenFlights ID` Name      City  Country IATA  ICAO  Latitude Longitude Altitude   UTC DST  
-             <int> <chr>     <chr> <chr>   <chr> <chr>    <dbl>     <dbl>    <int> <dbl> <chr>
-1              156 Vancouve… Vanc… Canada  YVR   CYVR      49.2     -123.       14    -8 A    
-# ... with 3 more variables: Timezone <chr>, Type <chr>, Source <chr>
+# A tibble: 1 × 17
+  `OpenFlights ID` Name         City  IATA  ICAO  Country `Country Code` Country Code (Alpha-…¹
+             <dbl> <chr>        <chr> <chr> <chr> <chr>   <chr>          <chr>                 
+1              156 Vancouver I… Vanc… YVR   CYVR  Canada  124            CA                    
+# ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
+# ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
+#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 
 airport_detail("CYVR")
-# A tibble: 1 x 14
-  `OpenFlights ID` Name      City  Country IATA  ICAO  Latitude Longitude Altitude   UTC DST  
-             <int> <chr>     <chr> <chr>   <chr> <chr>    <dbl>     <dbl>    <int> <dbl> <chr>
-1              156 Vancouve… Vanc… Canada  YVR   CYVR      49.2     -123.       14    -8 A    
-# ... with 3 more variables: Timezone <chr>, Type <chr>, Source <chr>
+# A tibble: 1 × 17
+  `OpenFlights ID` Name         City  IATA  ICAO  Country `Country Code` Country Code (Alpha-…¹
+             <dbl> <chr>        <chr> <chr> <chr> <chr>   <chr>          <chr>                 
+1              156 Vancouver I… Vanc… YVR   CYVR  Canada  124            CA                    
+# ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
+# ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
+#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 
 # Return location of an airport given an ICAO code
 airport_location("CYVR", input_type = "ICAO")
-# A tibble: 1 x 2
+# A tibble: 1 × 2
   Latitude Longitude
      <dbl>     <dbl>
 1     49.2     -123.
@@ -71,13 +79,17 @@ city_airports("London", "CA")$IATA
 
 # Display all airports serving a given city
 city_airports("Vancouver")
-# A tibble: 3 x 14
-  `OpenFlights ID` Name      City  Country IATA  ICAO  Latitude Longitude Altitude   UTC DST  
-             <int> <chr>     <chr> <chr>   <chr> <chr>    <dbl>     <dbl>    <int> <dbl> <chr>
-1              156 Vancouve… Vanc… Canada  YVR   CYVR      49.2     -123.       14    -8 A    
-2             4107 Coal Har… Vanc… Canada  "\\N" CAQ3      50.6     -128.        0    -8 A    
-3             5500 Vancouve… Vanc… Canada  CXH   CYHC      49.3     -123.        0    -8 A    
-# ... with 3 more variables: Timezone <chr>, Type <chr>, Source <chr>
+# A tibble: 5 × 17
+  `OpenFlights ID` Name         City  IATA  ICAO  Country `Country Code` Country Code (Alpha-…¹
+             <dbl> <chr>        <chr> <chr> <chr> <chr>   <chr>          <chr>                 
+1              156 Vancouver I… Vanc… "YVR" CYVR  Canada  124            CA                    
+2             4107 Coal Harbou… Vanc… "\\N" CAQ3  Canada  124            CA                    
+3             5500 Vancouver H… Vanc… "CXH" CYHC  Canada  124            CA                    
+4            12090 Vancouver I… Vanc… "\\N" CAM9  Canada  124            CA                    
+5            13022 Harbour (Pu… Vanc… "\\N" CBC7  Canada  124            CA                    
+# ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
+# ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
+#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 ```
 ## Example Usage: Distance functions
 
@@ -91,20 +103,28 @@ airport_distance("YVR","LHR")
 Another common airport-related task is to locate airports in the vicinity of a city or specified location. This is easy to implement with the `airports_near_airport()` and `airports_around()` functions. Both return the airports within a great circle radius in kilometres, 100 by default: 
 
 ```r
-#' airports_near_airport("YEG")
-# A tibble: 2 x 14
-  `OpenFlights ID` Name            City      Country IATA  ICAO  Latitude Longitude Altitude   UTC DST   Timezone   Type  Source 
-             <int> <chr>           <chr>     <chr>   <chr> <chr>    <dbl>     <dbl>    <int> <dbl> <chr> <chr>      <chr> <chr>  
-1               49 Edmonton Inter… Edmonton  Canada  YEG   CYEG      53.3     -114.     2373    -7 A     America/E… airp… OurAir…
-2              165 Edmonton City … Edmonton  Canada  YXD   CYXD      53.6     -114.     2202    -7 A     America/E… airp… OurAir…
+airports_near_airport("YEG")
+# A tibble: 2 × 17
+  `OpenFlights ID` Name         City  IATA  ICAO  Country `Country Code` Country Code (Alpha-…¹
+             <dbl> <chr>        <chr> <chr> <chr> <chr>   <chr>          <chr>                 
+1               49 Edmonton In… Edmo… YEG   CYEG  Canada  124            CA                    
+2              165 Edmonton Ci… Edmo… YXD   CYXD  Canada  124            CA                    
+# ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
+# ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
+#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 
-#' airports_around(49.2,-123, distance = 20)
-# A tibble: 3 x 14
-  `OpenFlights ID` Name            City     Country IATA  ICAO  Latitude Longitude Altitude   UTC DST   Timezone    Type  Source 
-             <int> <chr>           <chr>    <chr>   <chr> <chr>    <dbl>     <dbl>    <int> <dbl> <chr> <chr>       <chr> <chr>  
-1              156 Vancouver Inte… Vancouv… Canada  YVR   CYVR      49.2     -123.       14    -8 A     America/Va… airp… OurAir…
-2             5500 Vancouver Harb… Vancouv… Canada  CXH   CYHC      49.3     -123.        0    -8 A     America/Va… airp… OurAir…
-3             7273 Boundary Bay A… Boundar… Canada  YDT   CZBB      49.1     -123.        6    -8 A     America/Va… airp… OurAir…
+airports_around(49.2,-123, distance = 20)
+# A tibble: 5 × 17
+  `OpenFlights ID` Name         City  IATA  ICAO  Country `Country Code` Country Code (Alpha-…¹
+             <dbl> <chr>        <chr> <chr> <chr> <chr>   <chr>          <chr>                 
+1              156 Vancouver I… Vanc… "YVR" CYVR  Canada  124            CA                    
+2             5500 Vancouver H… Vanc… "CXH" CYHC  Canada  124            CA                    
+3             7273 Boundary Ba… Boun… "YDT" CZBB  Canada  124            CA                    
+4            12090 Vancouver I… Vanc… "\\N" CAM9  Canada  124            CA                    
+5            13022 Harbour (Pu… Vanc… "\\N" CBC7  Canada  124            CA                    
+# ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
+# ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
+#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 ```
 
 ## Data and License

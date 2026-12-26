@@ -7,7 +7,7 @@
 airport_lookup(input, input_type = "IATA", output_type = "name")
 }
 \arguments{
-\item{input}{An airport name, IATA code, or ICAO code. Input type will be guessed unless explicitly defined}
+\item{input}{An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed unless explicitly defined}
 
 \item{input_type}{One of "name", "IATA", or "ICAO". Function will attempt to guess type
 if not supplied}
@@ -16,7 +16,7 @@ if not supplied}
 otherwise not specified}
 }
 \value{
-The appropriate city, airport name, IATA code, or ICAO code for that airport
+The appropriate city, airport name, IATA code, or ICAO code for that airport. \code{NA} if the airport has no such code
 }
 \description{
 Return city name, airport name, IATA code, or ICAO code given an input IATA code, ICAO code, or airport name.
@@ -27,7 +27,7 @@ airport_lookup("YVR", output_type = "city")
 airport_lookup("Vancouver International Airport", input_type="name",output_type = "IATA")
 airport_lookup("YVR",input_type = "IATA", output_type = "city")
 
-# Produces a list of similar named airports
+# Suggests similarly named airports in a warning
 airport_lookup("Vancoover","name","city")
 
 # Functions take one value at a time. To look up several codes:
