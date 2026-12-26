@@ -1,4 +1,39 @@
-## Resubmission - v.0.2.2
+## Update - v.0.2.3
+
+This is an update of the version on CRAN, 0.1.3. Versions 0.2.0 to 0.2.2 were not
+released on CRAN; their changes are listed below and in NEWS.md.
+
+* Functions work when the package is loaded but not attached. They no longer call
+  `data()`. This is how the reverse dependencies call the package.
+* `airports_near_airport()` and `airports_around()` return only the airports within
+  the requested great circle radius
+* Added missing ISO country codes to the `airports` data
+* Fixed country matching in `city_airports()`
+* Lookup functions give an error for input with more than one value, where they
+  silently returned incomplete results before
+
+## Test environments
+
+* Local: macOS, R 4.5.0
+* GitHub Actions: macOS, Windows and Ubuntu (R-release), Ubuntu (R-devel, R-oldrel-1)
+
+## R CMD check results
+
+0 errors | 0 warnings | 0 notes
+
+## Reverse dependencies
+
+There are four reverse dependencies: 'carbonr', 'footprint' and 'ssimparser' (Imports)
+and 'himach' (Suggests).
+
+<!-- TODO before submission: run R CMD check on all four and state the result here.
+Done so far: the examples of 'footprint' 0.2 run without errors with this version. -->
+
+---
+
+## Previous versions, not released on CRAN
+
+### v.0.2.2
 
 This is a critical bug fix release addressing a reverse dependency failure:
 
@@ -10,7 +45,7 @@ Previous fixes (0.2.1):
 * Fixed ODbL license URL (changed from 1.0/ to 1-0/ to avoid 301 redirect)
 * Fixed OpenFlights data URL (changed from data.html to data#airport to fix 404)
 
-## Update - v.0.2.0
+### v.0.2.0
 
 This is a major modernization release with significant improvements:
 
@@ -20,20 +55,6 @@ This is a major modernization release with significant improvements:
 * Refactored codebase with improved error handling and input validation
 * Updated minimum R version requirement to R >= 4.0.0 (breaking change)
 * Updated roxygen2 to 7.3.2 and modernized package documentation
-
-## Test environments
-* macOS (latest), R 4.5.2
-* Windows (latest), R 4.5.2
-* Ubuntu (latest), R-devel, R-release, R-oldrel-1
-* GitHub Actions: R-CMD-check workflow
-
-## R CMD check results
-
-0 errors ✔ | 0 warnings ✔ | 0 notes ✔
-
-## Reverse dependencies
-
-There are no reverse dependencies.
 
 ---
 
