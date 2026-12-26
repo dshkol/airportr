@@ -83,6 +83,11 @@ An optional second argument limits the results to one country. It takes a countr
 city_airports("London", "CA")
 ```
 
+With `passengers = TRUE`, the result has annual passenger numbers and the busiest airport comes first. This helps to select the most likely airport of a city. `airports_near_airport()` and `airports_around()` have the same argument. The numbers are from Wikidata, see `?airport_passengers`. 
+```{r}
+city_airports("London", "GB", passengers = TRUE)[, c("Name", "IATA", "Passengers", "Passengers Year")]
+```
+
 ## Distance Functions
 
 This package also includes some convenience functions for working with distances between airports. 

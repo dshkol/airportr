@@ -4,7 +4,7 @@
 \alias{airports_around}
 \title{Lookup airports near specified coordinates}
 \usage{
-airports_around(lat, lon, distance = 100)
+airports_around(lat, lon, distance = 100, passengers = FALSE)
 }
 \arguments{
 \item{lat}{Latitude in decimal degrees}
@@ -12,6 +12,9 @@ airports_around(lat, lon, distance = 100)
 \item{lon}{Longitude in decimal degrees}
 
 \item{distance}{Search radius in kilometres}
+
+\item{passengers}{If \code{TRUE}, add the columns \code{Passengers} and \code{Passengers Year} from
+\code{\link{airport_passengers}} and sort the airports by passenger number, largest first}
 }
 \value{
 A tibble of airports that fall within the specified range of specified location
@@ -24,4 +27,7 @@ airports_around(49.2, -123)
 
 # Or with a user specified distance in kilometres
 airports_around(49.2, -123, distance = 200)
+
+# The airport with the most passengers within 50 km of Los Angeles
+airports_around(34.05, -118.24, distance = 50, passengers = TRUE)$Name[1]
 }

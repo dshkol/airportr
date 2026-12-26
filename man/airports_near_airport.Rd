@@ -4,13 +4,16 @@
 \alias{airports_near_airport}
 \title{Lookup airports nearby other airports}
 \usage{
-airports_near_airport(input, distance = 100)
+airports_near_airport(input, distance = 100, passengers = FALSE)
 }
 \arguments{
 \item{input}{An airport name, IATA code, or ICAO code. Input type will be guessed. If
 several airports share a name, use a code instead}
 
 \item{distance}{Search radius in kilometres}
+
+\item{passengers}{If \code{TRUE}, add the columns \code{Passengers} and \code{Passengers Year} from
+\code{\link{airport_passengers}} and sort the airports by passenger number, largest first}
 }
 \value{
 A tibble of airports that fall within the specified range of input airport
@@ -23,4 +26,7 @@ airports_near_airport("YVR")
 
 # Or with a user specified distance in kilometres
 airports_near_airport("YVR", distance = 200)
+
+# The airport with the most passengers comes first
+airports_near_airport("YVR", passengers = TRUE)
 }
