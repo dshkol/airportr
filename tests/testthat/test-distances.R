@@ -97,3 +97,8 @@ test_that("airports_near_airport keeps only airports within the radius", {
 test_that("airports_near_airport rejects a name that several airports share", {
   expect_error(airports_near_airport("Bathurst Airport"), "Several airports")
 })
+
+test_that("airport_distance takes one code per argument", {
+  expect_error(airport_distance("YVR", c("YYZ", "LHR")), "`airport2` must be a single value")
+  expect_error(airport_distance("\\N", "YVR"), "missing code")
+})

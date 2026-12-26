@@ -23,6 +23,9 @@ airport_distance <- function(airport1, airport2) {
   # For a more robust implementation of distances between coordinates, consider the
   # Vincenty Ellipsoid methods, which are found in the geosphere package
 
+  check_single_input(airport1, "airport1")
+  check_single_input(airport2, "airport2")
+
   # Load airports data
   airports <- airportr::airports
 
@@ -39,11 +42,11 @@ airport_distance <- function(airport1, airport2) {
 
 #' Lookup airports nearby other airports
 #'
-#' A function that returns details of airports within a user-specified distance of a given airport.
+#' A function that returns details of airports within a user-specified distance of a given airport. Distances are great circle distances, calculated the same way as in \code{\link{airport_distance}}. The result includes the input airport itself.
 #'
-#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed unless
-#' explicitly defined
-#' @param distance Distance boundary for nearest airport lookup in kilometres
+#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed. If
+#' several airports share a name, use a code instead
+#' @param distance Search radius in kilometres
 #' @return A tibble of airports that fall within the specified range of input airport
 #'
 #' @export
@@ -79,11 +82,11 @@ airports_near_airport <- function(input, distance = 100) {
 
 #' Lookup airports near specified coordinates
 #'
-#' A function that returns details of all airports within a user-specified distance of an input coordinate location. Takes as input a longitude and latitude argument.
+#' A function that returns details of all airports within a user-specified distance of an input coordinate location. Takes as input a latitude and longitude argument. Distances are great circle distances, calculated the same way as in \code{\link{airport_distance}}.
 #'
-#' @param lon Longitude in decimal degrees
 #' @param lat Latitude in decimal degrees
-#' @param distance Distance boundary for nearest airport lookup in kilometres
+#' @param lon Longitude in decimal degrees
+#' @param distance Search radius in kilometres
 #' @return A tibble of airports that fall within the specified range of specified location
 #'
 #' @export

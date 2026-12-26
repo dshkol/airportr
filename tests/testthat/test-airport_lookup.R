@@ -232,3 +232,22 @@ test_that("city_airports accepts country names with parentheses", {
   expect_equal(city_airports("Brazzaville", "Congo (Brazzaville)")$IATA, "BZV")
   expect_equal(city_airports("Brazzaville", "congo (brazzaville)")$IATA, "BZV")
 })
+
+test_that("lookups reject several values instead of recycling them", {
+  expect_error(airport_lookup(c("LHR", "CDG"), "IATA", "city"), "single value")
+  expect_error(airport_detail(c("YVR", "LHR")), "single value")
+  expect_error(airport_location(c("YVR", "LHR"), "IATA"), "single value")
+  expect_error(city_airports(c("London", "Paris")), "single value")
+  expect_error(city_airports("London", c("CA", "GB")), "single value")
+  expect_error(airport_lookup(character(0)), "single value")
+  expect_equal(
+    vapply(c("LHR", "CDG"), airport_lookup, character(1), output_type = "city"),
+    c(LHR = "London", CDG = "Paris")
+  )
+})
+
+test_that("lookups do not match the missing code marker", {
+  expect_error(airport_lookup("\\N", "IATA", "name"), "missing code")
+  expect_error(airport_detail("\\N", "ICAO"), "missing code")
+  expect_error(airport_location("\\N", "IATA"), "missing code")
+})

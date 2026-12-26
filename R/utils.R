@@ -1,4 +1,4 @@
-utils::globalVariables(c("airports","IATA","ICAO","Name","Latitude","Longitude","City","Country","Country Code", "Country Code (Alpha-2)", "Country Code (Alpha-3)"))
+utils::globalVariables(c("IATA","ICAO","Name","Latitude","Longitude","City","Country","Country Code", "Country Code (Alpha-2)", "Country Code (Alpha-3)"))
 
 # Constants for code matching
 IATA_CODE_LENGTH <- 3
@@ -20,6 +20,19 @@ haversine_km <- function(lat1, lon1, lat2, lon2) {
   # Rounding can give values just above 1 for antipodes
   a <- pmin(1, sin(dlat / 2)^2 + cos(lat1) * cos(lat2) * sin(dlon / 2)^2)
   2 * EARTH_RADIUS_KM * atan2(sqrt(a), sqrt(1 - a))
+}
+
+# Marker that OpenFlights uses for a missing code
+MISSING_CODE <- "\\N"
+
+# Helper function to reject input that would match the wrong rows
+check_single_input <- function(x, arg) {
+  if (length(x) != 1) {
+    stop("`", arg, "` must be a single value. To look up several values, use vapply() or lapply(). See ?airport_lookup for an example.", call. = FALSE)
+  }
+  if (x %in% MISSING_CODE) {
+    stop("`", arg, "` is \"\\\\N\", which marks a missing code in the airports data.", call. = FALSE)
+  }
 }
 
 # Helper function to detect input type based on format

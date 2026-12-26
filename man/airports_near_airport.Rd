@@ -7,16 +7,16 @@
 airports_near_airport(input, distance = 100)
 }
 \arguments{
-\item{input}{An airport name, IATA code, or ICAO code. Input type will be guessed unless
-explicitly defined}
+\item{input}{An airport name, IATA code, or ICAO code. Input type will be guessed. If
+several airports share a name, use a code instead}
 
-\item{distance}{Distance boundary for nearest airport lookup in kilometres}
+\item{distance}{Search radius in kilometres}
 }
 \value{
 A tibble of airports that fall within the specified range of input airport
 }
 \description{
-A function that returns details of airports within a user-specified distance of a given airport.
+A function that returns details of airports within a user-specified distance of a given airport. Distances are great circle distances, calculated the same way as in \code{\link{airport_distance}}. The result includes the input airport itself.
 }
 \examples{
 airports_near_airport("YVR")
