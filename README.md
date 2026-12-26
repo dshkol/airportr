@@ -61,6 +61,15 @@ airport_location("CYVR", input_type = "ICAO")
      <dbl>     <dbl>
 1     49.2     -123.
 
+# Translate several codes at once
+vapply(c("YVR", "YYZ"), airport_lookup, character(1), output_type = "city")
+        YVR         YYZ 
+"Vancouver"   "Toronto" 
+
+# Limit a city to one country, by name or ISO 3166-1 code
+city_airports("London", "CA")$IATA
+[1] "YXU"
+
 # Display all airports serving a given city
 city_airports("Vancouver")
 # A tibble: 3 x 14
@@ -80,7 +89,7 @@ This package also includes some convenience functions for working with distances
 airport_distance("YVR","LHR")
 [1] 7580.963
 ```
-Another common airport-related task is to locate airports in the vicinity of a city or specified location. This is easy to implement with the `airports_near_airport()` and `airports_around()` functions: 
+Another common airport-related task is to locate airports in the vicinity of a city or specified location. This is easy to implement with the `airports_near_airport()` and `airports_around()` functions. Both return the airports within a great circle radius in kilometres, 100 by default: 
 
 ```r
 #' airports_near_airport("YEG")

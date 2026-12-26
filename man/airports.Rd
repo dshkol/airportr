@@ -5,17 +5,17 @@
 \alias{airports}
 \title{Table of airport detail data}
 \format{
-A data frame with 7698 rows and 14 variables:
+A data frame with 7698 rows and 17 variables:
 \describe{
   \item{OpenFlights ID}{OpenFlights database ID}
   \item{Name}{Airport name, sometimes contains name of the city}
   \item{City}{Name of city served by airport}
-  \item{IATA}{3-letter IATA code}
-  \item{ICAO}{4-letter ICAO code}
+  \item{IATA}{3-letter IATA code. \code{"\\\\N"} if the airport has none}
+  \item{ICAO}{4-letter ICAO code. \code{"\\\\N"} if missing}
   \item{Country}{Country name as in OpenFlights database. Note that country names may not be ISO 3166-1 standard.}
   \item{Country Code}{ISO 3166-1 numeric country code}
-  \item{Country Code (Alpha-2)}{Name of city served by airport}
-  \item{Country Code (Alpha-3)}{Name of country where airport is located}
+  \item{Country Code (Alpha-2)}{ISO 3166-1 alpha-2 country code. Namibia is the string \code{"NA"}, not a missing value}
+  \item{Country Code (Alpha-3)}{ISO 3166-1 alpha-3 country code}
   \item{Latitude}{Latitude in decimal degrees}
   \item{Longitude}{Longitude in decimal degrees}
   \item{Altitude}{Altitude in feet}
