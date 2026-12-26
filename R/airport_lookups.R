@@ -160,6 +160,7 @@ airport_detail <- function(input, input_type) {
 #' city_airports("London")
 #' city_airports("London","Canada")
 #' city_airports("London","CA")
+#' city_airports("London","UK") # the ISO code "GB" works as well
 #' city_airports("London","CAN")
 #' city_airports("London","124")
 #'
@@ -184,6 +185,11 @@ city_airports <- function(city, country) {
     }
 
     check_single_input(country, "country")
+
+    # ISO 3166-1 reserves UK for the United Kingdom, its code is GB
+    if(tolower(country) %in% "uk") {
+      country <- "GB"
+    }
 
     # Lookup country name from code
     lookup_table <- get_country_lookup()
