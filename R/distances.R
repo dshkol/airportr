@@ -34,22 +34,7 @@ airport_distance <- function(airport1, airport2) {
     stop("One or more supplied IATA codes are invalid", call. = FALSE)
   }
 
-  # Convert coordinates to radians
-  lon1 <- match1$Longitude * DEG_TO_RAD
-  lat1 <- match1$Latitude * DEG_TO_RAD
-  lon2 <- match2$Longitude * DEG_TO_RAD
-  lat2 <- match2$Latitude * DEG_TO_RAD
-
-  # Calculate differences
-  dlon <- lon2 - lon1
-  dlat <- lat2 - lat1
-
-  # Haversine formula
-  a <- (sin(dlat / 2))^2 + cos(lat1) * cos(lat2) * (sin(dlon / 2))^2
-  b <- 2 * atan2(sqrt(a), sqrt(1 - a))
-  distance <- EARTH_RADIUS_KM * b
-
-  return(distance)
+  haversine_km(match1$Latitude, match1$Longitude, match2$Latitude, match2$Longitude)
 }
 
 #' Lookup airports nearby other airports
@@ -79,16 +64,14 @@ airports_near_airport <- function(input, distance = 100) {
     stop("Unable to find airport details for input", call. = FALSE)
   }
 
-  # Calculate lat/lon boundaries
-  latrad <- match$Latitude * DEG_TO_RAD
-  lat_distance <- distance / KM_PER_DEGREE_LAT
-  lon_distance <- distance / (KM_PER_DEGREE_LON_EQUATOR * cos(latrad))
+  if(nrow(match) > 1) {
+    stop("Several airports have this name. Use an IATA or ICAO code.", call. = FALSE)
+  }
 
-  # Find airports within the bounding box
+  # Keep airports within the great circle distance
   matches <- airports %>%
     dplyr::filter(
-      dplyr::between(Latitude, match$Latitude - lat_distance, match$Latitude + lat_distance),
-      dplyr::between(Longitude, match$Longitude - lon_distance, match$Longitude + lon_distance)
+      dplyr::between(haversine_km(match$Latitude, match$Longitude, Latitude, Longitude), 0, distance)
     )
 
   return(matches)
@@ -127,17 +110,9 @@ airports_around <- function(lat, lon, distance = 100) {
     stop("Longitude must be between -180 and 180 degrees", call. = FALSE)
   }
 
-  # Calculate lat/lon boundaries
-  latrad <- lat * DEG_TO_RAD
-  lat_distance <- distance / KM_PER_DEGREE_LAT
-  lon_distance <- distance / (KM_PER_DEGREE_LON_EQUATOR * cos(latrad))
-
-  # Find airports within the bounding box
+  # Keep airports within the great circle distance
   matches <- airports %>%
-    dplyr::filter(
-      dplyr::between(Latitude, lat - lat_distance, lat + lat_distance),
-      dplyr::between(Longitude, lon - lon_distance, lon + lon_distance)
-    )
+    dplyr::filter(dplyr::between(haversine_km(lat, lon, Latitude, Longitude), 0, distance))
 
   return(matches)
 }
