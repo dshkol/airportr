@@ -173,7 +173,7 @@ city_airports <- function(city, country) {
 
     # Lookup country name from code
     lookup_table <- get_country_lookup()
-    input_country <- lookup_table[apply(lookup_table, 1, function(x) any(grep(paste0("^", country, "$"), x, ignore.case = TRUE))), ]$Country
+    input_country <- lookup_table[apply(lookup_table, 1, function(x) tolower(country) %in% tolower(x)), ]$Country
 
     if(length(input_country) == 0) {
       stop("Invalid country name or code. Please enter a country name or country code in either numeric, Alpha-2, or Alpha-3 format.", call. = FALSE)

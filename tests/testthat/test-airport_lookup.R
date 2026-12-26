@@ -227,3 +227,8 @@ test_that("airports have their ISO 3166-1 codes", {
   expect_equal(unique(city_airports("Amsterdam", "NL")$Country), "Netherlands")
   expect_equal(unique(city_airports("Windhoek", "NA")$Country), "Namibia")
 })
+
+test_that("city_airports accepts country names with parentheses", {
+  expect_equal(city_airports("Brazzaville", "Congo (Brazzaville)")$IATA, "BZV")
+  expect_equal(city_airports("Brazzaville", "congo (brazzaville)")$IATA, "BZV")
+})
