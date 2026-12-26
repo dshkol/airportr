@@ -26,8 +26,13 @@ released on CRAN; their changes are listed below and in NEWS.md.
 There are four reverse dependencies: 'carbonr', 'footprint' and 'ssimparser' (Imports)
 and 'himach' (Suggests).
 
-<!-- TODO before submission: run R CMD check on all four and state the result here.
-Done so far: the examples of 'footprint' 0.2 run without errors with this version. -->
+We ran R CMD check on all four with airportr 0.1.3 (CRAN) and with this version. The
+results are identical, with no new problems:
+
+* carbonr 0.2.7: OK
+* footprint 0.2: 1 NOTE about its own DESCRIPTION, also present with 0.1.3
+* himach 1.0.1: OK
+* ssimparser 0.1.2: OK
 
 ---
 
