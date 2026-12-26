@@ -21,7 +21,7 @@
 #' airport_lookup("Vancoover","name","city")
 airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Auto-detect input type if not specified
   if(missing(input_type)) {
@@ -94,7 +94,7 @@ airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
 #' airport_detail("London Heathrow Airport")
 airport_detail <- function(input, input_type) {
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Auto-detect input type if not specified
   if(missing(input_type)) {
@@ -157,7 +157,7 @@ airport_detail <- function(input, input_type) {
 #' city_airports("London","124")
 city_airports <- function(city, country) {
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Filter by city
   if(missing(country)) {
@@ -218,7 +218,7 @@ city_airports <- function(city, country) {
 #' #' airport_location("Vancouver International Airport","name")
 airport_location <- function(input, input_type) {
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Auto-detect input type if not specified
   if(missing(input_type)) {

@@ -17,7 +17,7 @@ DEG_TO_RAD <- pi / 180
 
 # Helper function to detect input type based on format
 detect_input_type <- function(input) {
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   input_length <- nchar(input)
   is_uppercase <- input == toupper(input)
@@ -64,7 +64,7 @@ validate_types <- function(input_type, output_type = NULL) {
 
 # Helper function to find similar matches
 find_similar_names <- function(input, max_distance = FUZZY_MATCH_DISTANCE) {
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   agrep(input, airports$Name,
         ignore.case = TRUE,
@@ -78,7 +78,7 @@ find_similar_names <- function(input, max_distance = FUZZY_MATCH_DISTANCE) {
 # Create country lookup table lazily
 get_country_lookup <- function() {
   if (is.null(.airportr_env$country_lookup)) {
-    .airportr_env$country_lookup <- airports %>%
+    .airportr_env$country_lookup <- airportr::airports %>%
       dplyr::distinct(Country, `Country Code`, `Country Code (Alpha-2)`, `Country Code (Alpha-3)`)
   }
   .airportr_env$country_lookup

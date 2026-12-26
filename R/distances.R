@@ -24,7 +24,7 @@ airport_distance <- function(airport1, airport2) {
   # Vincenty Ellipsoid methods, which are found in the geosphere package
 
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Find airports by IATA code
   match1 <- airports %>% dplyr::filter(IATA == airport1)
@@ -70,7 +70,7 @@ airport_distance <- function(airport1, airport2) {
 #' airports_near_airport("YVR", distance = 200)
 airports_near_airport <- function(input, distance = 100) {
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Get airport details
   match <- airportr::airport_detail(input)
@@ -112,7 +112,7 @@ airports_near_airport <- function(input, distance = 100) {
 #' airports_around(49.2, -123, distance = 200)
 airports_around <- function(lat, lon, distance = 100) {
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Validate input coordinates
   if(!is.numeric(lat) || !is.numeric(lon)) {
