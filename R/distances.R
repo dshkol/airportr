@@ -60,6 +60,8 @@ airports_near_airport <- function(input, distance = 100) {
   # Load airports data
   airports <- airportr::airports
 
+  check_single_number(distance, "distance", min = 0)
+
   # Get airport details
   match <- airportr::airport_detail(input)
 
@@ -104,6 +106,9 @@ airports_around <- function(lat, lon, distance = 100) {
   if(!is.numeric(lat) || !is.numeric(lon)) {
     stop("Latitude and longitude must be numeric values", call. = FALSE)
   }
+  check_single_number(lat, "lat")
+  check_single_number(lon, "lon")
+  check_single_number(distance, "distance", min = 0)
 
   if(lat < -90 || lat > 90) {
     stop("Latitude must be between -90 and 90 degrees", call. = FALSE)
