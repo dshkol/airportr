@@ -1,4 +1,4 @@
-## Fetch and prepare airport data from OpenFlights database
+## Fetch and prepare airport data from OpenFlights and OurAirports
 ## This script should be run periodically to update airport data
 ## Last updated: 2025-11-09
 
@@ -176,6 +176,89 @@ if (length(no_code) > 0) {
   stop("No ISO 3166-1 code found for: ", paste(no_code, collapse = ", "))
 }
 
+# IATA codes from OurAirports (public domain) ----
+# OpenFlights has few airports and codes that are newer than 2017, OurAirports is updated daily
+message("Fetching airport data from OurAirports...")
+ourairports <- readr::read_csv(
+  "https://davidmegginson.github.io/ourairports-data/airports.csv",
+  na = "", # "NA" is the alpha-2 code of Namibia
+  show_col_types = FALSE
+) %>%
+  filter(!is.na(iata_code), iata_code != "XXX", type != "closed") %>%
+  transmute(
+    Name = name,
+    City = sub(" *[(,].*", "", municipality),
+    IATA = iata_code,
+    ICAO = coalesce(icao_code, if_else(grepl("^[A-Z]{4}$", gps_code), gps_code, NA)),
+    alpha2 = iso_country,
+    Latitude = latitude_deg,
+    Longitude = longitude_deg,
+    Altitude = elevation_ft,
+    scheduled = scheduled_service == "yes"
+  )
+
+distance_km <- function(a, b) {
+  rad <- pi / 180
+  h <- sin((b$Latitude - a$Latitude) * rad / 2)^2 +
+    cos(a$Latitude * rad) * cos(b$Latitude * rad) * sin((b$Longitude - a$Longitude) * rad / 2)^2
+  2 * 6371 * asin(pmin(1, sqrt(h)))
+}
+missing_code <- "\\N"
+
+# 1. Codes that now belong to an airport elsewhere, for example AAP to Samarinda in Indonesia
+found <- match(airports$IATA, ourairports$IATA)
+moved_km <- distance_km(airports, ourairports[found, ])
+reassigned <- which(moved_km > 100 & ourairports$scheduled[found])
+airports$IATA[reassigned] <- missing_code
+
+# 2. Airports that moved to a new site, for example Qingdao (TAO)
+moved <- which(moved_km > 10 & moved_km <= 100 & ourairports$scheduled[found])
+site <- c("Name", "Latitude", "Longitude", "Altitude")
+airports[moved, site] <- ourairports[found[moved], site]
+
+# 3. Airports that are in the data without their code. They have the same ICAO code or the same site
+codes <- ourairports %>% filter(!IATA %in% airports$IATA)
+nearest <- vapply(seq_len(nrow(codes)), function(i) which.min(distance_km(codes[i, ], airports)), integer(1))
+same_icao <- match(codes$ICAO, airports$ICAO)
+same <- case_when(
+  distance_km(codes, airports[same_icao, ]) < 10 ~ same_icao,
+  distance_km(codes, airports[nearest, ]) < 1 ~ nearest
+)
+same[!airports$IATA[same] %in% missing_code] <- NA
+stopifnot(!anyDuplicated(same[!is.na(same)]))
+airports$IATA[same[!is.na(same)]] <- codes$IATA[!is.na(same)]
+codes <- codes[is.na(same), ]
+
+# 4. New rows for all other codes. If the airport had another code before, as Berlin (SXF, now BER),
+# the row with the former code stays and the ICAO code goes to the new row
+airports$ICAO[airports$ICAO %in% codes$ICAO & airports$ICAO != missing_code] <- missing_code
+code_columns <- c("Country", "Country Code", "Country Code (Alpha-2)", "Country Code (Alpha-3)")
+countries <- airports %>%
+  count(across(all_of(code_columns))) %>%
+  slice_max(n, n = 1, with_ties = FALSE, by = `Country Code (Alpha-2)`) %>%
+  bind_rows(iso_codes %>%
+    filter(!alpha2 %in% airports$`Country Code (Alpha-2)`) %>%
+    select(Country = country, `Country Code` = country_code,
+           `Country Code (Alpha-2)` = alpha2, `Country Code (Alpha-3)` = alpha3))
+codes <- codes %>%
+  left_join(countries, by = c("alpha2" = "Country Code (Alpha-2)"), keep = TRUE) %>%
+  mutate(
+    ICAO = coalesce(ICAO, missing_code),
+    Timezone = missing_code,
+    Type = "airport",
+    Source = "OurAirports"
+  )
+airports <- bind_rows(airports, select(codes, any_of(names(airports))))
+stopifnot(
+  !anyNA(airports$Country),
+  !anyDuplicated(airports$IATA[airports$IATA != missing_code]),
+  !anyDuplicated(airports$ICAO[airports$ICAO != missing_code])
+)
+
+# 5. Missing city names
+found <- match(airports$IATA, ourairports$IATA)
+airports$City <- coalesce(airports$City, ourairports$City[found])
+
 # Time zones, offsets and daylight saving time ----
 # The columns in OpenFlights are incomplete and predate many rule changes. The zone
 # comes from the coordinates if OpenFlights has none or one with a different clock.
@@ -205,13 +288,15 @@ boundaries <- sf::read_sf(paste0("/vsizip/", boundaries_zip)) %>%
 zone_at <- function(lat, lon) {
   points <- sf::st_as_sf(data.frame(lon, lat), coords = c("lon", "lat"), crs = sf::st_crs(boundaries))
   inside <- suppressMessages(sf::st_intersects(points, boundaries))
-  boundaries$tzid[vapply(inside, function(i) i[1], integer(1))]
+  row <- vapply(inside, function(i) i[1], integer(1))
+  outside <- is.na(row) # at sea or in Antarctica
+  row[outside] <- suppressMessages(sf::st_nearest_feature(points[outside, ], boundaries))
+  boundaries$tzid[row]
 }
 
 add_clock <- function(data) {
   known <- na_if(data$Timezone, "\\N")
-  zone <- coalesce(zone_at(data$Latitude, data$Longitude), known)
-  stopifnot(!anyNA(zone))
+  zone <- zone_at(data$Latitude, data$Longitude)
   known <- coalesce(known, zone)
   same_clock <- rowSums(clock(known) != clock(zone)) == 0
   offsets <- clock(if_else(same_clock, known, zone))

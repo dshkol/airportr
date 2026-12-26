@@ -177,7 +177,7 @@ test_that("city_airports works with different country code formats", {
 
 test_that("city_airports finds airports when a code covers several country names", {
   # ISO 3166-1 MM covers the rows labelled "Burma" and "Myanmar"
-  expect_equal(city_airports("Mandalay", "MM")$ICAO, "VYMD")
+  expect_true("VYMD" %in% city_airports("Mandalay", "MM")$ICAO)
   expect_equal(city_airports("Kalemyo", "MMR")$ICAO, "VYKL")
   expect_equal(city_airports("Yangon", "104")$ICAO, "VYYY")
 })

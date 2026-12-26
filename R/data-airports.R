@@ -2,12 +2,13 @@
 #'
 #' A dataset containing names, codes, locations, altitude, and timezones for airports
 #'
-#' @format A data frame with 7697 rows and 17 variables:
+#' @format A data frame with 10746 rows and 17 variables:
 #' \describe{
-#'   \item{OpenFlights ID}{OpenFlights database ID}
+#'   \item{OpenFlights ID}{OpenFlights database ID. \code{NA} for airports that are not in OpenFlights}
 #'   \item{Name}{Airport name, sometimes contains name of the city}
-#'   \item{City}{Name of city served by airport}
-#'   \item{IATA}{3-letter IATA code. \code{"\\\\N"} if the airport has none}
+#'   \item{City}{Name of city served by airport. \code{NA} if missing}
+#'   \item{IATA}{3-letter IATA code. \code{"\\\\N"} if the airport has none. A former code such as \code{"SXF"}
+#'   has its own row next to the current one, \code{"BER"}}
 #'   \item{ICAO}{4-letter ICAO code. \code{"\\\\N"} if missing}
 #'   \item{Country}{Country name as in OpenFlights database. Note that country names may not be ISO 3166-1 standard.}
 #'   \item{Country Code}{ISO 3166-1 numeric country code}
@@ -15,7 +16,7 @@
 #'   \item{Country Code (Alpha-3)}{ISO 3166-1 alpha-3 country code}
 #'   \item{Latitude}{Latitude in decimal degrees}
 #'   \item{Longitude}{Longitude in decimal degrees}
-#'   \item{Altitude}{Altitude in feet}
+#'   \item{Altitude}{Altitude in feet. \code{NA} if missing}
 #'   \item{UTC}{Hours offset from UTC without daylight saving time, as a number. Derived from \code{Timezone}
 #'   with the tz database (version 2026f), so later rule changes are missing. For the offset at a given time, use
 #'   \code{Timezone}}
@@ -25,6 +26,7 @@
 #'   \item{Type}{Type of airport}
 #'   \item{Source}{Source of data. Airport data generally sourced from OurAirports}
 #' }
-#' @source \url{https://openflights.org/data#airport}. Missing and outdated time zones are from the
+#' @source \url{https://openflights.org/data#airport}. IATA codes that OpenFlights does not have, and
+#'   airports that moved, are from OurAirports, \url{https://ourairports.com/data/} (public domain). Missing and outdated time zones are from the
 #'   Timezone Boundary Builder, \url{https://github.com/evansiroky/timezone-boundary-builder}
 "airports"

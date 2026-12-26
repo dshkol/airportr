@@ -51,3 +51,28 @@ test_that("airports are in the right country", {
   expect_equal(country("RBX"), "South Sudan") # Rumbek, was Sudan
   expect_true("OCN" %in% city_airports("Oceanside", "US")$IATA)
 })
+
+test_that("valid IATA codes that OpenFlights does not have are in the data", {
+  expect_equal(airport_lookup("BER"), "Berlin Brandenburg Airport")
+  expect_equal(airport_lookup("NLU", output_type = "ICAO"), "MMSM")
+  expect_equal(airport_detail("WSI")$Country, "Australia")
+  # In OpenFlights without its IATA code
+  expect_equal(airport_lookup("BGAM", output_type = "IATA"), "AGM")
+  # Codes stay unique
+  for (code in c("IATA", "ICAO")) {
+    codes <- airports[[code]]
+    expect_false(anyDuplicated(codes[codes != "\\N"]) > 0)
+  }
+})
+
+test_that("former IATA codes still work and the ICAO code belongs to the current one", {
+  expect_equal(airport_lookup("SXF", output_type = "city"), "Berlin")
+  expect_equal(airport_lookup("EDDB", output_type = "IATA"), "BER")
+})
+
+test_that("codes that moved to another airport give the current airport", {
+  # AAP was Andrau Airpark in Houston until 1998
+  expect_equal(airport_detail("AAP")$Country, "Indonesia")
+  # Qingdao Jiaodong replaced Liuting in 2021
+  expect_equal(airport_location("TAO")$Longitude, 120.09, tolerance = 0.001)
+})
