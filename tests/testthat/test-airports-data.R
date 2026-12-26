@@ -20,3 +20,34 @@ test_that("city names have no escape characters and are not in capitals", {
 test_that("no airport is at latitude 0 and longitude 0", {
   expect_false(any(airports$Latitude == 0 & airports$Longitude == 0))
 })
+
+test_that("every airport has a time zone, an offset and a daylight saving code", {
+  expect_false(any(airports$Timezone == "\\N"))
+  expect_false(anyNA(airports$UTC))
+  expect_true(all(airports$DST %in% c("E", "A", "S", "O", "Z", "N")))
+  # Airports in one zone share the offset and the code
+  zones <- unique(airports[, c("Timezone", "UTC", "DST")])
+  expect_false(anyDuplicated(zones$Timezone) > 0)
+})
+
+test_that("offsets and daylight saving codes follow current rules", {
+  clock <- function(iata) {
+    row <- airport_detail(iata)
+    list(row$UTC, row$DST)
+  }
+  expect_equal(clock("LHR"), list(0, "E"))
+  expect_equal(clock("JFK"), list(-5, "A"))
+  expect_equal(clock("SYD"), list(10, "O"))
+  # No daylight saving time in Brazil since 2019 and in British Columbia since 2026
+  expect_equal(clock("GRU"), list(-3, "N"))
+  expect_equal(clock("YVR"), list(-7, "N"))
+})
+
+test_that("airports are in the right country", {
+  country <- function(iata) airport_detail(iata)$Country
+  expect_equal(country("OCN"), "United States") # Oceanside, was Australia
+  expect_equal(country("BPE"), "China") # Qinhuangdao, was Burma
+  expect_equal(country("OUE"), "Congo (Brazzaville)") # Ouesso, was Congo (Kinshasa)
+  expect_equal(country("RBX"), "South Sudan") # Rumbek, was Sudan
+  expect_true("OCN" %in% city_airports("Oceanside", "US")$IATA)
+})

@@ -4,6 +4,7 @@
 
 library(dplyr)
 library(readr)
+library(sf)
 
 airport_cols <- c("OpenFlights ID",
                   "Name",
@@ -73,26 +74,21 @@ airports <- airports %>%
     # Apostrophes are written as \\' in some city names
     City = gsub("\\'", "'", City, fixed = TRUE),
     City = if_else(is_upper(City), title_case(City), City),
-    City = if_else(IATA == "PAT" & City == "Patina", "Patna", City),
-    # Offsets of three airports are written as hours and minutes
-    UTC = case_when(
-      UTC == "4.3" ~ "4.5",
-      UTC == "5.3" ~ "5.5",
-      UTC == "5.45" ~ "5.75",
-      TRUE ~ UTC
-    ),
-    # Offsets are numbers, "\\N" marks a missing one
-    UTC = as.numeric(na_if(UTC, "\\N"))
+    City = if_else(IATA == "PAT" & City == "Patina", "Patna", City)
   )
 
-# Corrections of single airports by ICAO code, an empty cell means no change
-corrections <- readr::read_csv("data-raw/corrections.csv", col_types = "ccccdd")
+# Drop a leftover of a merge in OpenFlights, "[Duplicate] Illertissen see EDMI"
+airports <- airports %>% filter(ICAO != "XXXX")
+
+# Corrections of single airports by ICAO code. An empty cell means no change, NA a missing value
+corrections <- readr::read_csv("data-raw/corrections.csv", col_types = "ccccdd", na = "")
 rows <- match(corrections$ICAO, airports$ICAO)
 stopifnot(!anyNA(rows))
 for (column in setdiff(names(corrections), "ICAO")) {
   value <- corrections[[column]]
   airports[[column]][rows[!is.na(value)]] <- value[!is.na(value)]
 }
+airports <- airports %>% mutate(City = na_if(City, "NA"))
 
 airports <- left_join(
   airports %>%
@@ -179,6 +175,63 @@ no_code <- unique(airports$Country[is.na(airports$`Country Code (Alpha-2)`)])
 if (length(no_code) > 0) {
   stop("No ISO 3166-1 code found for: ", paste(no_code, collapse = ", "))
 }
+
+# Time zones, offsets and daylight saving time ----
+# The columns in OpenFlights are incomplete and predate many rule changes. The zone
+# comes from the coordinates if OpenFlights has none or one with a different clock.
+# UTC and DST follow from the zone and the tz database of the system.
+
+# Offsets from UTC in January and July of the next year, in hours
+clock <- function(zone) {
+  year <- as.integer(format(Sys.Date(), "%Y")) + 1
+  days <- as.POSIXct(paste0(year, c("-01-15 12:00", "-07-15 12:00")), tz = "UTC")
+  zones <- unique(zone)
+  offsets <- vapply(zones, function(z) as.POSIXlt(days, tz = z)$gmtoff / 3600, numeric(2))
+  unname(t(offsets)[match(zone, zones), , drop = FALSE])
+}
+
+# Time zone of coordinates, from the boundaries of the Timezone Boundary Builder (ODbL)
+message("Fetching time zone boundaries...")
+boundaries_zip <- tempfile(fileext = ".zip")
+options(timeout = max(600, getOption("timeout")))
+download.file(
+  "https://github.com/evansiroky/timezone-boundary-builder/releases/latest/download/timezones.geojson.zip",
+  boundaries_zip, mode = "wb", quiet = TRUE
+)
+sf::sf_use_s2(FALSE)
+boundaries <- sf::read_sf(paste0("/vsizip/", boundaries_zip)) %>%
+  filter(tzid != "Asia/Urumqi") # overlaps with Asia/Shanghai, the official time
+
+zone_at <- function(lat, lon) {
+  points <- sf::st_as_sf(data.frame(lon, lat), coords = c("lon", "lat"), crs = sf::st_crs(boundaries))
+  inside <- suppressMessages(sf::st_intersects(points, boundaries))
+  boundaries$tzid[vapply(inside, function(i) i[1], integer(1))]
+}
+
+add_clock <- function(data) {
+  known <- na_if(data$Timezone, "\\N")
+  zone <- coalesce(zone_at(data$Latitude, data$Longitude), known)
+  stopifnot(!anyNA(zone))
+  known <- coalesce(known, zone)
+  same_clock <- rowSums(clock(known) != clock(zone)) == 0
+  offsets <- clock(if_else(same_clock, known, zone))
+  data %>%
+    mutate(
+      Timezone = if_else(same_clock, known, zone),
+      UTC = pmin(offsets[, 1], offsets[, 2]),
+      DST = case_when(
+        offsets[, 1] == offsets[, 2] ~ "N",
+        grepl("^Australia/|/Norfolk$", Timezone) ~ "O",
+        grepl("/(Auckland|Chatham|McMurdo|South_Pole)$", Timezone) ~ "Z",
+        Latitude < 0 ~ "S", # Chile
+        grepl("/(Nuuk|Godthab|Scoresbysund)$", Timezone) ~ "E",
+        grepl("^America/|/Bermuda$", Timezone) ~ "A",
+        TRUE ~ "E"
+      )
+    )
+}
+
+airports <- add_clock(airports)
 
 # Save the processed data
 message("Saving airport data to data/airports.rda...")
