@@ -23,7 +23,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">airportr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.3</span>
       </span>
     </div>
 
@@ -67,7 +67,7 @@
 
     <div id="format">
     <h2>Format</h2>
-    <p>A data frame with 7698 rows and 14 variables:</p><dl><dt>OpenFlights ID</dt>
+    <p>A data frame with 7698 rows and 17 variables:</p><dl><dt>OpenFlights ID</dt>
 <dd><p>OpenFlights database ID</p></dd>
 
   <dt>Name</dt>
@@ -77,10 +77,10 @@
 <dd><p>Name of city served by airport</p></dd>
 
   <dt>IATA</dt>
-<dd><p>3-letter IATA code</p></dd>
+<dd><p>3-letter IATA code. <code>"\\N"</code> if the airport has none</p></dd>
 
   <dt>ICAO</dt>
-<dd><p>4-letter ICAO code</p></dd>
+<dd><p>4-letter ICAO code. <code>"\\N"</code> if missing</p></dd>
 
   <dt>Country</dt>
 <dd><p>Country name as in OpenFlights database. Note that country names may not be ISO 3166-1 standard.</p></dd>
@@ -89,10 +89,10 @@
 <dd><p>ISO 3166-1 numeric country code</p></dd>
 
   <dt>Country Code (Alpha-2)</dt>
-<dd><p>Name of city served by airport</p></dd>
+<dd><p>ISO 3166-1 alpha-2 country code. Namibia is the string <code>"NA"</code>, not a missing value</p></dd>
 
   <dt>Country Code (Alpha-3)</dt>
-<dd><p>Name of country where airport is located</p></dd>
+<dd><p>ISO 3166-1 alpha-3 country code</p></dd>
 
   <dt>Latitude</dt>
 <dd><p>Latitude in decimal degrees</p></dd>

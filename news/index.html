@@ -23,7 +23,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">airportr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.3</span>
       </span>
     </div>
 
@@ -56,6 +56,34 @@
       <small>Source: <a href="https://github.com/dshkol/airportr/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="0.2.3" id="airportr-023">airportr 0.2.3<a class="anchor" aria-label="anchor" href="#airportr-023"></a></h2>
+<p>Many thanks to Mark Colley (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>), who found and fixed most of the issues in this release.</p>
+<div class="section level3">
+<h3 id="changes-that-can-affect-your-results-0-2-3">Changes that can affect your results<a class="anchor" aria-label="anchor" href="#changes-that-can-affect-your-results-0-2-3"></a></h3>
+<ul><li>
+<code><a href="../reference/airports_near_airport.html">airports_near_airport()</a></code> and <code><a href="../reference/airports_around.html">airports_around()</a></code> now return only the airports within the requested radius. They used to search a latitude and longitude box, which included airports outside the radius and missed airports on the other side of the 180th meridian. The same call can now return fewer airports (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/16" class="external-link">#16</a>).</li>
+<li>Lookup functions, <code><a href="../reference/city_airports.html">city_airports()</a></code> and <code><a href="../reference/airport_distance.html">airport_distance()</a></code> now give an error if an argument has more than one value. They used to recycle the values and silently return incomplete results. See <code><a href="../reference/airport_lookup.html">?airport_lookup</a></code> for how to look up several codes (<a href="https://github.com/dshkol/airportr/issues/5" class="external-link">#5</a>).</li>
+<li>Lookup functions and <code><a href="../reference/airport_distance.html">airport_distance()</a></code> no longer accept <code>"\\N"</code>, the marker for a missing code in the airports data, as a code. It used to match every airport without a code.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-2-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-2-3"></a></h3>
+<ul><li>All functions work again when the package is not attached, for example as <code>airportr::airport_lookup("YVR")</code> or from another package. The fix in 0.2.2 did not solve this. Lookups are also faster because the data is no longer reloaded in every call (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/15" class="external-link">#15</a>; reported by <a href="https://github.com/rempsyc" class="external-link">@rempsyc</a>, <a href="https://github.com/dshkol/airportr/issues/12" class="external-link">#12</a>).</li>
+<li>Added the missing ISO country codes of 292 airports in Bolivia, Iran, Micronesia, Namibia, the Netherlands, North Korea, Turkey and Venezuela, so that calls such as <code>city_airports("Amsterdam", "NL")</code> work (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/17" class="external-link">#17</a>).</li>
+<li>
+<code><a href="../reference/city_airports.html">city_airports()</a></code> finds airports when a country code covers several country names in the data, such as <code>"MM"</code> for Burma and Myanmar (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/18" class="external-link">#18</a>).</li>
+<li>
+<code><a href="../reference/city_airports.html">city_airports()</a></code> accepts country names with parentheses, such as <code>"Congo (Kinshasa)"</code> (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/19" class="external-link">#19</a>).</li>
+<li>
+<code><a href="../reference/airports_near_airport.html">airports_near_airport()</a></code> gives a clear error if several airports share the name (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/16" class="external-link">#16</a>).</li>
+<li>Corrected the city of Patna airport (PAT), which was “Patina” (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/14" class="external-link">#14</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-0-2-3">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-2-3"></a></h3>
+<ul><li>Corrected the descriptions of the country code columns in <code><a href="../reference/airports.html">?airports</a></code>.</li>
+<li>The documentation now explains how the search radius is measured, which country names and codes <code><a href="../reference/city_airports.html">city_airports()</a></code> accepts, and how to look up several codes.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.2.2" id="airportr-022">airportr 0.2.2<a class="anchor" aria-label="anchor" href="#airportr-022"></a></h2>
 <div class="section level3">

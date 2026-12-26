@@ -37,7 +37,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">airportr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.3</span>
       </span>
     </div>
 
@@ -77,7 +77,7 @@
                         <h4 data-toc-skip class="author">Dmitry
 Shkolnik</h4>
             
-            <h4 data-toc-skip class="date">2026-12-24</h4>
+            <h4 data-toc-skip class="date">2026-12-26</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/dshkol/airportr/blob/master/vignettes/airportr.Rmd" class="external-link"><code>vignettes/airportr.Rmd</code></a></small>
       <div class="hidden name"><code>airportr.Rmd</code></div>
@@ -93,7 +93,7 @@ Shkolnik</h4>
 provide convenience tools for working with airport name and location
 data. These tools include functions to:</p>
 <ul>
-<li>Lookup airports by name, IATA designation, or IACO designation and
+<li>Lookup airports by name, IATA designation, or ICAO designation and
 translate names into designations and vice-versa</li>
 <li>Lookup airports by city or coordinate location</li>
 <li>Lookup airports within vicinity of a specified location</li>
@@ -126,7 +126,7 @@ translating structured airport data from one format into another.</p>
 <h4 id="airport_lookup">airport_lookup<a class="anchor" aria-label="anchor" href="#airport_lookup"></a>
 </h4>
 <p>The <code><a href="../reference/airport_lookup.html">airport_lookup()</a></code> function takes either an IATA code,
-an IACO code, or an airport name, and returns a translated value of
+an ICAO code, or an airport name, and returns a translated value of
 selected output type.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airport_lookup.html">airport_lookup</a></span><span class="op">(</span><span class="st">"YVR"</span>, input_type <span class="op">=</span> <span class="st">"IATA"</span>, output_type <span class="op">=</span> <span class="st">"name"</span><span class="op">)</span></span>
@@ -140,6 +140,12 @@ type. Output type should always be specified; however.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airport_lookup.html">airport_lookup</a></span><span class="op">(</span><span class="st">"YVR"</span>, output_type <span class="op">=</span> <span class="st">"city"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Vancouver"</span></span></code></pre></div>
+<p>Lookup functions take one value at a time. To translate several
+codes, use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply()</a></code>:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"YVR"</span>, <span class="st">"YYZ"</span>, <span class="st">"LHR"</span><span class="op">)</span>, <span class="va">airport_lookup</span>, <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, output_type <span class="op">=</span> <span class="st">"city"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;         YVR         YYZ         LHR </span></span>
+<span><span class="co">#&gt; "Vancouver"   "Toronto"    "London"</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="airport_detail">airport_detail<a class="anchor" aria-label="anchor" href="#airport_detail"></a>
@@ -150,7 +156,7 @@ code as input. The input type can be manually specified, but if nothing
 is provided function will attempt to guess the correct input type. If no
 matches are returned, similarly named objects will be returned as
 suggestions with a warning.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airport_detail.html">airport_detail</a></span><span class="op">(</span><span class="st">"YVR"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 17</span></span></span>
 <span><span class="co">#&gt;   `OpenFlights ID` Name                 City  IATA  ICAO  Country `Country Code`</span></span>
@@ -167,7 +173,7 @@ suggestions with a warning.</p>
 <p>The <code>airport_location</code> function returns longitude/latitude
 coordinate pairs for the location of an airport, using an airport name,
 IATA code, or ICAO code as input argument.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airport_location.html">airport_location</a></span><span class="op">(</span><span class="st">"CYVR"</span>, input_type <span class="op">=</span> <span class="st">"ICAO"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 2</span></span></span>
 <span><span class="co">#&gt;   Latitude Longitude</span></span>
@@ -177,13 +183,13 @@ IATA code, or ICAO code as input argument.</p>
 <div class="section level4">
 <h4 id="city_airports">city_airports<a class="anchor" aria-label="anchor" href="#city_airports"></a>
 </h4>
-<p>The <code>city_airports</code> function takes a city normal city name
-as an input argument and returns all airports associated with that city.
-Airports are typically associated with their local metropolitan area but
-some exceptions may be present in the data. If there are no matching
-results in the data for the city argument, a list of closely named
-alternatives will be suggested with a warning.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p>The <code>city_airports</code> function takes a city name as an input
+argument and returns all airports associated with that city. Airports
+are typically associated with their local metropolitan area but some
+exceptions may be present in the data. If there are no matching results
+in the data for the city argument, a list of closely named alternatives
+will be suggested with a warning.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Display all airports serving a given city</span></span>
 <span><span class="fu"><a href="../reference/city_airports.html">city_airports</a></span><span class="op">(</span><span class="st">"Vancouver"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 17</span></span></span>
@@ -194,6 +200,19 @@ alternatives will be suggested with a warning.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>             <span style="text-decoration: underline;">5</span>500 Vancouver Harbour W… Vanc… <span style="color: #949494;">"</span>CXH<span style="color: #949494;">"</span> CYHC  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>            <span style="text-decoration: underline;">12</span>090 Vancouver Internati… Vanc… <span style="color: #949494;">"</span>\\N<span style="color: #949494;">"</span> CAM9  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>            <span style="text-decoration: underline;">13</span>022 Harbour (Public) He… Vanc… <span style="color: #949494;">"</span>\\N<span style="color: #949494;">"</span> CBC7  Canada  124           </span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   Source &lt;chr&gt;</span></span></span></code></pre></div>
+<p>An optional second argument limits the results to one country. It
+takes a country name or an ISO 3166-1 code in numeric, alpha-2, or
+alpha-3 format.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/city_airports.html">city_airports</a></span><span class="op">(</span><span class="st">"London"</span>, <span class="st">"CA"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 17</span></span></span>
+<span><span class="co">#&gt;   `OpenFlights ID` Name           City   IATA  ICAO  Country `Country Code`</span></span>
+<span><span class="co">#&gt;              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>              174 London Airport London YXU   CYXU  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
@@ -212,7 +231,7 @@ with distances between airports.</p>
 codes as arguments and returns the great circle distance between the two
 airports. Distances are returned in kilometres. Distances are calculated
 using the Haversine formula which assumes a spherical earth.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airport_distance.html">airport_distance</a></span><span class="op">(</span><span class="st">"YVR"</span>,<span class="st">"LHR"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 7580.963</span></span></code></pre></div>
 <p>While the Haversine formula is reasonably accurate for most uses, due
@@ -230,18 +249,19 @@ vicinity of a city or specified location. This is easy to implement with
 the <code><a href="../reference/airports_near_airport.html">airports_near_airport()</a></code> and
 <code><a href="../reference/airports_around.html">airports_around()</a></code> functions.</p>
 <p>The <code>airports_near_airport</code> function takes an airport
-name, IATA code, or IACO code as an input argument, and returns all
-other airports within a 100km radius by default. Other distance ranges
-can be specified by modifying the default <code>distance = 100</code>
+name, IATA code, or ICAO code as an input argument, and returns all
+airports within a 100km radius by default, including the input airport
+itself. The radius is a great circle distance, calculated the same way
+as in <code><a href="../reference/airport_distance.html">airport_distance()</a></code>. Other distance ranges can be
+specified by modifying the default <code>distance = 100</code>
 parameter.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airports_near_airport.html">airports_near_airport</a></span><span class="op">(</span><span class="st">"YEG"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 17</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 17</span></span></span>
 <span><span class="co">#&gt;   `OpenFlights ID` Name                 City  IATA  ICAO  Country `Country Code`</span></span>
 <span><span class="co">#&gt;              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>               49 Edmonton Internatio… Edmo… YEG   CYEG  Canada  124           </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>              131 Rocky Mountain Hous… Rock… YRM   CYRM  Canada  124           </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>              165 Edmonton City Centr… Edmo… YXD   CYXD  Canada  124           </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>              165 Edmonton City Centr… Edmo… YXD   CYXD  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
@@ -254,7 +274,7 @@ parameter.</p>
 latitude coordinate, a longitude coordinate and a specified distance in
 kilometres and lookups all airports within the specified radius around
 the input coordinates.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airports_around.html">airports_around</a></span><span class="op">(</span>lat <span class="op">=</span> <span class="fl">49.2</span>, lon <span class="op">=</span> <span class="op">-</span><span class="fl">123</span>, distance <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 17</span></span></span>
 <span><span class="co">#&gt;   `OpenFlights ID` Name                 City  IATA  ICAO  Country `Country Code`</span></span>

@@ -23,7 +23,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">airportr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.3</span>
       </span>
     </div>
 
@@ -106,6 +106,11 @@ otherwise not specified</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Vancouver Harbour Water Aerodrome</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Vancouver International Seaplane Base</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Functions take one value at a time. To look up several codes:</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"YVR"</span>, <span class="st">"YYZ"</span><span class="op">)</span>, <span class="va">airport_lookup</span>, <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, output_type <span class="op">=</span> <span class="st">"city"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         YVR         YYZ </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "Vancouver"   "Toronto" </span>
 </code></pre></div>
     </div>
   </div>
