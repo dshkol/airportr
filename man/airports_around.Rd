@@ -11,13 +11,13 @@ airports_around(lat, lon, distance = 100)
 
 \item{lon}{Longitude in decimal degrees}
 
-\item{distance}{Distance boundary for nearest airport lookup in kilometres}
+\item{distance}{Search radius in kilometres}
 }
 \value{
 A tibble of airports that fall within the specified range of specified location
 }
 \description{
-A function that returns details of all airports within a user-specified distance of an input coordinate location. Takes as input a longitude and latitude argument.
+A function that returns details of all airports within a user-specified distance of an input coordinate location. Takes as input a latitude and longitude argument. Distances are great circle distances, calculated the same way as in \code{\link{airport_distance}}.
 }
 \examples{
 airports_around(49.2, -123)

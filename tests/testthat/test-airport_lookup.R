@@ -1,3 +1,17 @@
+## Tests for calls without library(airportr)
+
+test_that("functions find the airports data when the package is not attached", {
+  detach("package:airportr")
+  on.exit(attachNamespace("airportr"))
+  expect_equal(airportr::airport_lookup("CYVR"), "Vancouver International Airport")
+  expect_equal(airportr::airport_detail("London Heathrow Airport")$IATA, "LHR")
+  expect_equal(airportr::airport_location("YVR")$Latitude, 49.19, tolerance = 0.001)
+  expect_equal(airportr::city_airports("London", "CA")$IATA, "YXU")
+  expect_equal(airportr::airport_distance("YVR", "LHR"), 7581, tolerance = 0.001)
+  expect_true("YVR" %in% airportr::airports_near_airport("YVR")$IATA)
+  expect_true("YVR" %in% airportr::airports_around(49.2, -123)$IATA)
+})
+
 ## Tests for airport_lookup function
 
 test_that("airport_lookup works with IATA codes", {
@@ -161,6 +175,13 @@ test_that("city_airports works with different country code formats", {
   expect_true(all(result_numeric$Country == "Canada"))
 })
 
+test_that("city_airports finds airports when a code covers several country names", {
+  # ISO 3166-1 MM covers the rows labelled "Burma" and "Myanmar"
+  expect_equal(city_airports("Mandalay", "MM")$ICAO, "VYMD")
+  expect_equal(city_airports("Kalemyo", "MMR")$ICAO, "VYKL")
+  expect_equal(city_airports("Yangon", "104")$ICAO, "VYYY")
+})
+
 test_that("city_airports validates country input type", {
   expect_error(city_airports("London", 124),
                "Country names or codes have to be in character format")
@@ -193,4 +214,40 @@ test_that("airport_lookup and city_airports spell Patna correctly for PAT", {
   result <- city_airports("Patna")
   expect_s3_class(result, "data.frame")
   expect_true("PAT" %in% result$IATA)
+})
+
+test_that("airports have their ISO 3166-1 codes", {
+  expect_false(anyNA(airports[["Country Code"]]))
+  expect_false(anyNA(airports[["Country Code (Alpha-2)"]]))
+  expect_false(anyNA(airports[["Country Code (Alpha-3)"]]))
+  iso <- c(Bolivia = "BO", Iran = "IR", Micronesia = "FM", Namibia = "NA",
+           Netherlands = "NL", `North Korea` = "KP", Turkey = "TR", Venezuela = "VE")
+  rows <- airports[match(names(iso), airports$Country), ]
+  expect_equal(rows[["Country Code (Alpha-2)"]], unname(iso))
+  expect_equal(unique(city_airports("Amsterdam", "NL")$Country), "Netherlands")
+  expect_equal(unique(city_airports("Windhoek", "NA")$Country), "Namibia")
+})
+
+test_that("city_airports accepts country names with parentheses", {
+  expect_equal(city_airports("Brazzaville", "Congo (Brazzaville)")$IATA, "BZV")
+  expect_equal(city_airports("Brazzaville", "congo (brazzaville)")$IATA, "BZV")
+})
+
+test_that("lookups reject several values instead of recycling them", {
+  expect_error(airport_lookup(c("LHR", "CDG"), "IATA", "city"), "single value")
+  expect_error(airport_detail(c("YVR", "LHR")), "single value")
+  expect_error(airport_location(c("YVR", "LHR"), "IATA"), "single value")
+  expect_error(city_airports(c("London", "Paris")), "single value")
+  expect_error(city_airports("London", c("CA", "GB")), "single value")
+  expect_error(airport_lookup(character(0)), "single value")
+  expect_equal(
+    vapply(c("LHR", "CDG"), airport_lookup, character(1), output_type = "city"),
+    c(LHR = "London", CDG = "Paris")
+  )
+})
+
+test_that("lookups do not match the missing code marker", {
+  expect_error(airport_lookup("\\N", "IATA", "name"), "missing code")
+  expect_error(airport_detail("\\N", "ICAO"), "missing code")
+  expect_error(airport_location("\\N", "IATA"), "missing code")
 })

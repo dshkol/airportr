@@ -19,9 +19,14 @@
 #'
 #' # Produces a list of similar named airports
 #' airport_lookup("Vancoover","name","city")
+#'
+#' # Functions take one value at a time. To look up several codes:
+#' vapply(c("YVR", "YYZ"), airport_lookup, character(1), output_type = "city")
 airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
+  check_single_input(input, "input")
+
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Auto-detect input type if not specified
   if(missing(input_type)) {
@@ -93,8 +98,10 @@ airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
 #' airport_detail("YVR")
 #' airport_detail("London Heathrow Airport")
 airport_detail <- function(input, input_type) {
+  check_single_input(input, "input")
+
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Auto-detect input type if not specified
   if(missing(input_type)) {
@@ -140,10 +147,10 @@ airport_detail <- function(input, input_type) {
 
 #' Return all airports serving an input city.
 #'
-#' This function takes a city normal city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a list of closely named alternatives will be suggested with a warning.
+#' This function takes a city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a list of closely named alternatives will be suggested with a warning.
 #'
 #' @param city A city name. If no exact match will attempt to prompt user with suggested alternatives
-#' @param country (Optional) A country name or ISO country code in either numeric, alpha-2, or alpha 3 format. Case insensitive.
+#' @param country (Optional) A country name as used in \code{\link{airports}}, or an ISO 3166-1 country code in either numeric, alpha-2, or alpha-3 format. Case insensitive. Some codes cover several country names in the data: \code{"MM"}, for example, matches both Burma and Myanmar.
 #' @return A \code{Nx17} tibble with airport details where \code{n} is the number of airports serving that city
 #'
 #' @export
@@ -155,9 +162,14 @@ airport_detail <- function(input, input_type) {
 #' city_airports("London","CA")
 #' city_airports("London","CAN")
 #' city_airports("London","124")
+#'
+#' # Country names can contain parentheses
+#' city_airports("Brazzaville", "Congo (Brazzaville)")
 city_airports <- function(city, country) {
+  check_single_input(city, "city")
+
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Filter by city
   if(missing(country)) {
@@ -171,16 +183,18 @@ city_airports <- function(city, country) {
       stop("Country names or codes have to be in character format. If using a numeric country code, wrap it as a string. For example: '036' for Australia", call. = FALSE)
     }
 
+    check_single_input(country, "country")
+
     # Lookup country name from code
     lookup_table <- get_country_lookup()
-    input_country <- lookup_table[apply(lookup_table, 1, function(x) any(grep(paste0("^", country, "$"), x, ignore.case = TRUE))), ]$Country
+    input_country <- lookup_table[apply(lookup_table, 1, function(x) tolower(country) %in% tolower(x)), ]$Country
 
     if(length(input_country) == 0) {
       stop("Invalid country name or code. Please enter a country name or country code in either numeric, Alpha-2, or Alpha-3 format.", call. = FALSE)
     }
 
     match <- airports %>%
-      dplyr::filter(City == city, Country == input_country)
+      dplyr::filter(City == city, Country %in% input_country)
   }
 
   # Handle no matches
@@ -206,7 +220,8 @@ city_airports <- function(city, country) {
 #'
 #' Returns airport location in longitude and latitude coordinates given an input IATA code, ICAO code, or airport name.
 #'
-#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed unless #' explicitly defined
+#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed unless
+#' explicitly defined
 #' @param input_type One of "name", "IATA", or "ICAO". Function will attempt to guess type
 #' if not supplied
 #' @return List of longitude and latitude coordinates
@@ -215,10 +230,12 @@ city_airports <- function(city, country) {
 #'
 #' @examples
 #' airport_location("YVR","IATA")
-#' #' airport_location("Vancouver International Airport","name")
+#' airport_location("Vancouver International Airport","name")
 airport_location <- function(input, input_type) {
+  check_single_input(input, "input")
+
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Auto-detect input type if not specified
   if(missing(input_type)) {

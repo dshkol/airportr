@@ -29,4 +29,7 @@ airport_lookup("YVR",input_type = "IATA", output_type = "city")
 
 # Produces a list of similar named airports
 airport_lookup("Vancoover","name","city")
+
+# Functions take one value at a time. To look up several codes:
+vapply(c("YVR", "YYZ"), airport_lookup, character(1), output_type = "city")
 }

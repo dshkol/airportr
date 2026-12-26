@@ -1,3 +1,46 @@
+# airportr 0.2.3
+
+Many thanks to Mark Colley ([@M-Colley](https://github.com/M-Colley)), who found
+and fixed most of the issues in this release.
+
+## Changes that can affect your results
+
+* `airports_near_airport()` and `airports_around()` now return only the airports
+  within the requested radius. They used to search a latitude and longitude box,
+  which included airports outside the radius and missed airports on the other side
+  of the 180th meridian. The same call can now return fewer airports
+  (@M-Colley, #16).
+* Lookup functions, `city_airports()` and `airport_distance()` now give an error if
+  an argument has more than one value. They used to recycle the values and silently
+  return incomplete results. See `?airport_lookup` for how to look up several codes
+  (#5).
+* Lookup functions and `airport_distance()` no longer accept `"\\N"`, the marker for
+  a missing code in the airports data, as a code. It used to match every airport
+  without a code.
+
+## Bug fixes
+
+* All functions work again when the package is not attached, for example as
+  `airportr::airport_lookup("YVR")` or from another package. The fix in 0.2.2 did
+  not solve this. Lookups are also faster because the data is no longer reloaded in
+  every call (@M-Colley, #15; reported by @rempsyc, #12).
+* Added the missing ISO country codes of 292 airports in Bolivia, Iran, Micronesia,
+  Namibia, the Netherlands, North Korea, Turkey and Venezuela, so that calls such as
+  `city_airports("Amsterdam", "NL")` work (@M-Colley, #17).
+* `city_airports()` finds airports when a country code covers several country names
+  in the data, such as `"MM"` for Burma and Myanmar (@M-Colley, #18).
+* `city_airports()` accepts country names with parentheses, such as
+  `"Congo (Kinshasa)"` (@M-Colley, #19).
+* `airports_near_airport()` gives a clear error if several airports share the name
+  (@M-Colley, #16).
+* Corrected the city of Patna airport (PAT), which was "Patina" (@M-Colley, #14).
+
+## Documentation
+
+* Corrected the descriptions of the country code columns in `?airports`.
+* The documentation now explains how the search radius is measured, which country
+  names and codes `city_airports()` accepts, and how to look up several codes.
+
 # airportr 0.2.2
 
 ## Bug Fixes

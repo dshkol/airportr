@@ -4,7 +4,7 @@ author: "Dmitry Shkolnik"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{airportr}
+  %\VignetteIndexEntry{Getting started with the airportr package}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -21,7 +21,7 @@ library(airportr)
 
 This package uses regularly updated open source airport data to provide convenience tools for working with airport name and location data. These tools include functions to:
 
-- Lookup airports by name, IATA designation, or IACO designation and translate names into designations and vice-versa
+- Lookup airports by name, IATA designation, or ICAO designation and translate names into designations and vice-versa
 - Lookup airports by city or coordinate location
 - Lookup airports within vicinity of a specified location
 - Calculate distances between pairs of airports 
@@ -40,7 +40,7 @@ This packages primary use-case is to facilitate working with and translating str
 
 #### airport_lookup
 
-The `airport_lookup()` function takes either an IATA code, an IACO code, or an airport name, and returns a translated value of selected output type. 
+The `airport_lookup()` function takes either an IATA code, an ICAO code, or an airport name, and returns a translated value of selected output type. 
 ```{r}
 airport_lookup("YVR", input_type = "IATA", output_type = "name")
 ```
@@ -50,6 +50,10 @@ airport_lookup("Vancouver International Airport", input_type = "name", output_ty
 If an input type is unknown or not provided, `airport_lookup` will attempt to guess the appropriate input type. Output type should always be specified; however. 
 ```{r}
 airport_lookup("YVR", output_type = "city")
+```
+Lookup functions take one value at a time. To translate several codes, use `vapply()`: 
+```{r}
+vapply(c("YVR", "YYZ", "LHR"), airport_lookup, character(1), output_type = "city")
 ```
 
 #### airport_detail
@@ -68,10 +72,15 @@ airport_location("CYVR", input_type = "ICAO")
 
 #### city_airports
 
-The `city_airports` function takes a city normal city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a list of closely named alternatives will be suggested with a warning. 
+The `city_airports` function takes a city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a list of closely named alternatives will be suggested with a warning. 
 ```{r}
 # Display all airports serving a given city
 city_airports("Vancouver")
+```
+
+An optional second argument limits the results to one country. It takes a country name or an ISO 3166-1 code in numeric, alpha-2, or alpha-3 format. 
+```{r}
+city_airports("London", "CA")
 ```
 
 ## Distance Functions
@@ -90,7 +99,7 @@ While the Haversine formula is reasonably accurate for most uses, due to the Ear
 
 Another common airport-related task is to locate airports in the vicinity of a city or specified location. This is easy to implement with the `airports_near_airport()` and `airports_around()` functions. 
 
-The `airports_near_airport` function takes an airport name, IATA code, or IACO code as an input argument, and returns all other airports within a 100km radius by default. Other distance ranges can be specified by modifying the default `distance = 100` parameter. 
+The `airports_near_airport` function takes an airport name, IATA code, or ICAO code as an input argument, and returns all airports within a 100km radius by default, including the input airport itself. The radius is a great circle distance, calculated the same way as in `airport_distance()`. Other distance ranges can be specified by modifying the default `distance = 100` parameter. 
 ```{r}
 airports_near_airport("YEG")
 ```

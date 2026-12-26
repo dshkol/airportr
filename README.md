@@ -1,6 +1,5 @@
 # airportr
 [![R-CMD-check](https://github.com/dshkol/airportr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/dshkol/airportr/actions/workflows/R-CMD-check.yaml)
-[![Codecov test coverage](https://codecov.io/gh/dshkol/airportr/branch/master/graph/badge.svg)](https://app.codecov.io/gh/dshkol/airportr?branch=master)
 [![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/airportr)](https://cran.r-project.org/package=airportr)
 [![CRAN_Downloads_Badge](https://cranlogs.r-pkg.org/badges/airportr)](https://cranlogs.r-pkg.org/badges/airportr)
 
@@ -61,6 +60,15 @@ airport_location("CYVR", input_type = "ICAO")
      <dbl>     <dbl>
 1     49.2     -123.
 
+# Translate several codes at once
+vapply(c("YVR", "YYZ"), airport_lookup, character(1), output_type = "city")
+        YVR         YYZ 
+"Vancouver"   "Toronto" 
+
+# Limit a city to one country, by name or ISO 3166-1 code
+city_airports("London", "CA")$IATA
+[1] "YXU"
+
 # Display all airports serving a given city
 city_airports("Vancouver")
 # A tibble: 3 x 14
@@ -80,16 +88,15 @@ This package also includes some convenience functions for working with distances
 airport_distance("YVR","LHR")
 [1] 7580.963
 ```
-Another common airport-related task is to locate airports in the vicinity of a city or specified location. This is easy to implement with the `airports_near_airport()` and `airports_around()` functions: 
+Another common airport-related task is to locate airports in the vicinity of a city or specified location. This is easy to implement with the `airports_near_airport()` and `airports_around()` functions. Both return the airports within a great circle radius in kilometres, 100 by default: 
 
 ```r
 #' airports_near_airport("YEG")
-# A tibble: 3 x 14
+# A tibble: 2 x 14
   `OpenFlights ID` Name            City      Country IATA  ICAO  Latitude Longitude Altitude   UTC DST   Timezone   Type  Source 
              <int> <chr>           <chr>     <chr>   <chr> <chr>    <dbl>     <dbl>    <int> <dbl> <chr> <chr>      <chr> <chr>  
 1               49 Edmonton Inter… Edmonton  Canada  YEG   CYEG      53.3     -114.     2373    -7 A     America/E… airp… OurAir…
-2              131 Rocky Mountain… Rocky Mo… Canada  YRM   CYRM      52.4     -115.     3244    -7 A     America/E… airp… OurAir…
-3              165 Edmonton City … Edmonton  Canada  YXD   CYXD      53.6     -114.     2202    -7 A     America/E… airp… OurAir…
+2              165 Edmonton City … Edmonton  Canada  YXD   CYXD      53.6     -114.     2202    -7 A     America/E… airp… OurAir…
 
 #' airports_around(49.2,-123, distance = 20)
 # A tibble: 3 x 14

@@ -38,6 +38,7 @@ message("Fetching ISO country codes...")
 iso2 <- tryCatch(
   readr::read_csv(
     "https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/slim-2/slim-2.csv",
+    na = "",  # "NA" is the alpha-2 code of Namibia
     show_col_types = FALSE
   ) %>%
     select(country = name, alpha2 = `alpha-2`, country_code = `country-code`),
@@ -79,17 +80,17 @@ airports <- left_join(
         Country == "Czech Republic" ~ "Czechia",
         Country == "Moldova" ~ "Moldova, Republic of",
         Country == "Macedonia" ~ "North Macedonia",
-        Country == "Iran" ~ "Iran (Islamic Republic of)",
+        Country == "Iran" ~ "Iran, Islamic Republic of",
         Country == "West Bank" ~ "Palestine, State of" ,
         Country == "Syria" ~ "Syrian Arab Republic",
         Country == "Midway Islands" ~ "United States Minor Outlying Islands",
         Country == "Wake Island" ~ "United States Minor Outlying Islands",
         Country == "Johnston Atoll" ~ "United States Minor Outlying Islands",
-        Country == "Micronesia" ~ "Micronesia (Federated States of)" ,
+        Country == "Micronesia" ~ "Micronesia, Federated States of" ,
         Country == "Taiwan" ~ "Taiwan, Province of China" ,
         Country == "South Korea" ~ "Korea, Republic of",
-        Country == "Bolivia" ~ "Bolivia (Plurinational State of)",
-        Country == "Venezuela" ~ "Venezuela (Bolivarian Republic of)",
+        Country == "Bolivia" ~ "Bolivia, Plurinational State of",
+        Country == "Venezuela" ~ "Venezuela, Bolivarian Republic of",
         Country == "Virgin Islands" ~ "Virgin Islands (U.S.)",
         Country == "Netherlands Antilles" &
           City == "Kralendijk" ~ "Bonaire, Sint Eustatius and Saba",
@@ -110,11 +111,13 @@ airports <- left_join(
         Country == "Burma" ~ "Myanmar",
         Country == "Brunei" ~ "Brunei Darussalam",
         Country == "East Timor" ~ "Timor-Leste",
-        Country == "North Korea" ~ "Korea (Democratic People's Republic of) ",
+        Country == "North Korea" ~ "Korea, Democratic People's Republic of",
         Country == "United States" ~ "United States of America",
         Country == "Palestine" ~ "Palestine, State of",
         Country == "Svalbard" ~ "Svalbard and Jan Mayen",
         Country == "Falkland Islands" ~ "Falkland Islands (Malvinas)",
+        Country == "Netherlands" ~ "Netherlands, Kingdom of the",
+        Country == "Turkey" ~ "Türkiye",
         TRUE ~ Country
       )
     ),

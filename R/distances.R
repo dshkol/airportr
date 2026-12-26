@@ -23,8 +23,11 @@ airport_distance <- function(airport1, airport2) {
   # For a more robust implementation of distances between coordinates, consider the
   # Vincenty Ellipsoid methods, which are found in the geosphere package
 
+  check_single_input(airport1, "airport1")
+  check_single_input(airport2, "airport2")
+
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Find airports by IATA code
   match1 <- airports %>% dplyr::filter(IATA == airport1)
@@ -34,31 +37,16 @@ airport_distance <- function(airport1, airport2) {
     stop("One or more supplied IATA codes are invalid", call. = FALSE)
   }
 
-  # Convert coordinates to radians
-  lon1 <- match1$Longitude * DEG_TO_RAD
-  lat1 <- match1$Latitude * DEG_TO_RAD
-  lon2 <- match2$Longitude * DEG_TO_RAD
-  lat2 <- match2$Latitude * DEG_TO_RAD
-
-  # Calculate differences
-  dlon <- lon2 - lon1
-  dlat <- lat2 - lat1
-
-  # Haversine formula
-  a <- (sin(dlat / 2))^2 + cos(lat1) * cos(lat2) * (sin(dlon / 2))^2
-  b <- 2 * atan2(sqrt(a), sqrt(1 - a))
-  distance <- EARTH_RADIUS_KM * b
-
-  return(distance)
+  haversine_km(match1$Latitude, match1$Longitude, match2$Latitude, match2$Longitude)
 }
 
 #' Lookup airports nearby other airports
 #'
-#' A function that returns details of airports within a user-specified distance of a given airport.
+#' A function that returns details of airports within a user-specified distance of a given airport. Distances are great circle distances, calculated the same way as in \code{\link{airport_distance}}. The result includes the input airport itself.
 #'
-#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed unless
-#' explicitly defined
-#' @param distance Distance boundary for nearest airport lookup in kilometres
+#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed. If
+#' several airports share a name, use a code instead
+#' @param distance Search radius in kilometres
 #' @return A tibble of airports that fall within the specified range of input airport
 #'
 #' @export
@@ -70,7 +58,7 @@ airport_distance <- function(airport1, airport2) {
 #' airports_near_airport("YVR", distance = 200)
 airports_near_airport <- function(input, distance = 100) {
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Get airport details
   match <- airportr::airport_detail(input)
@@ -79,16 +67,14 @@ airports_near_airport <- function(input, distance = 100) {
     stop("Unable to find airport details for input", call. = FALSE)
   }
 
-  # Calculate lat/lon boundaries
-  latrad <- match$Latitude * DEG_TO_RAD
-  lat_distance <- distance / KM_PER_DEGREE_LAT
-  lon_distance <- distance / (KM_PER_DEGREE_LON_EQUATOR * cos(latrad))
+  if(nrow(match) > 1) {
+    stop("Several airports have this name. Use an IATA or ICAO code.", call. = FALSE)
+  }
 
-  # Find airports within the bounding box
+  # Keep airports within the great circle distance
   matches <- airports %>%
     dplyr::filter(
-      dplyr::between(Latitude, match$Latitude - lat_distance, match$Latitude + lat_distance),
-      dplyr::between(Longitude, match$Longitude - lon_distance, match$Longitude + lon_distance)
+      dplyr::between(haversine_km(match$Latitude, match$Longitude, Latitude, Longitude), 0, distance)
     )
 
   return(matches)
@@ -96,11 +82,11 @@ airports_near_airport <- function(input, distance = 100) {
 
 #' Lookup airports near specified coordinates
 #'
-#' A function that returns details of all airports within a user-specified distance of an input coordinate location. Takes as input a longitude and latitude argument.
+#' A function that returns details of all airports within a user-specified distance of an input coordinate location. Takes as input a latitude and longitude argument. Distances are great circle distances, calculated the same way as in \code{\link{airport_distance}}.
 #'
-#' @param lon Longitude in decimal degrees
 #' @param lat Latitude in decimal degrees
-#' @param distance Distance boundary for nearest airport lookup in kilometres
+#' @param lon Longitude in decimal degrees
+#' @param distance Search radius in kilometres
 #' @return A tibble of airports that fall within the specified range of specified location
 #'
 #' @export
@@ -112,7 +98,7 @@ airports_near_airport <- function(input, distance = 100) {
 #' airports_around(49.2, -123, distance = 200)
 airports_around <- function(lat, lon, distance = 100) {
   # Load airports data
-  data("airports", envir = environment())
+  airports <- airportr::airports
 
   # Validate input coordinates
   if(!is.numeric(lat) || !is.numeric(lon)) {
@@ -127,17 +113,9 @@ airports_around <- function(lat, lon, distance = 100) {
     stop("Longitude must be between -180 and 180 degrees", call. = FALSE)
   }
 
-  # Calculate lat/lon boundaries
-  latrad <- lat * DEG_TO_RAD
-  lat_distance <- distance / KM_PER_DEGREE_LAT
-  lon_distance <- distance / (KM_PER_DEGREE_LON_EQUATOR * cos(latrad))
-
-  # Find airports within the bounding box
+  # Keep airports within the great circle distance
   matches <- airports %>%
-    dplyr::filter(
-      dplyr::between(Latitude, lat - lat_distance, lat + lat_distance),
-      dplyr::between(Longitude, lon - lon_distance, lon + lon_distance)
-    )
+    dplyr::filter(dplyr::between(haversine_km(lat, lon, Latitude, Longitude), 0, distance))
 
   return(matches)
 }

@@ -6,6 +6,4 @@
 #'
 #' @keywords internal
 #' @importFrom dplyr %>%
-#' @importFrom utils data
-#' @import utils
 "_PACKAGE"
