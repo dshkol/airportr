@@ -40,12 +40,23 @@ check_single_input <- function(x, arg) {
   if (toupper(x) %in% MISSING_CODE) {
     stop("`", arg, "` is \"\\\\N\", which marks a missing code in the airports data.", call. = FALSE)
   }
+  if (is.na(x) || !nzchar(as.character(x))) {
+    stop("`", arg, "` is missing or empty.", call. = FALSE)
+  }
+}
+
+# Helper function to reject numbers that would give an unclear error or an empty result
+check_single_number <- function(x, arg, min = -Inf) {
+  if (!is.numeric(x) || length(x) != 1 || is.na(x) || x < min) {
+    stop("`", arg, "` must be a single number", if (min == 0) " of 0 or more", ".", call. = FALSE)
+  }
 }
 
 # Helper function to detect input type based on format
 detect_input_type <- function(input) {
   airports <- airportr::airports
 
+  input <- as.character(input) # nchar() rejects factors
   input_length <- nchar(input)
   is_uppercase <- input == toupper(input)
   # Codes can be in either case. Mixed case such as "Lima" is more likely a name
@@ -67,7 +78,7 @@ detect_input_type <- function(input) {
     }
   }
 
-  if (input_length > ICAO_CODE_LENGTH && !is_uppercase) {
+  if (input_length > ICAO_CODE_LENGTH) {
     return("name")
   }
 
