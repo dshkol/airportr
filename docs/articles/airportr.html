@@ -104,10 +104,14 @@ translate names into designations and vice-versa</li>
 <div class="section level2">
 <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
 </h2>
-<p>Airport data is from the <a href="https://openflights.org/data#airport" class="external-link">OpenFlights Airport
-Database</a> made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" class="external-link">Open Database
-License</a>.</p>
-<p>Disclaimer on the data from OpenFlights:</p>
+<p>Airport data is from <a href="https://ourairports.com/data/" class="external-link">OurAirports</a>, which is in the
+public domain, and the <a href="https://openflights.org/data#airport" class="external-link">OpenFlights Airport
+Database</a>. Time zones are partly from the <a href="https://github.com/evansiroky/timezone-boundary-builder" class="external-link">Timezone
+Boundary Builder</a>. OpenFlights and the Timezone Boundary Builder make
+their data available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" class="external-link">Open Database
+License</a>, which also applies to the data in this package.</p>
+<p>OurAirports data comes with no guarantee of accuracy or fitness for
+use. Disclaimer on the data from OpenFlights:</p>
 <blockquote>
 <p>This data is not suitable for navigation. OpenFlights does not assume
 any responsibility whatsoever for its accuracy, and consequently assumes
@@ -211,9 +215,9 @@ alpha-3 format.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/city_airports.html">city_airports</a></span><span class="op">(</span><span class="st">"London"</span>, <span class="st">"CA"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 17</span></span></span>
-<span><span class="co">#&gt;   `OpenFlights ID` Name           City   IATA  ICAO  Country `Country Code`</span></span>
-<span><span class="co">#&gt;              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>              174 London Airport London YXU   CYXU  Canada  124           </span></span>
+<span><span class="co">#&gt;   `OpenFlights ID` Name                 City  IATA  ICAO  Country `Country Code`</span></span>
+<span><span class="co">#&gt;              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>              174 London Internationa… Lond… YXU   CYXU  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
