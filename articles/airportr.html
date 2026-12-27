@@ -77,7 +77,7 @@
                         <h4 data-toc-skip class="author">Dmitry
 Shkolnik</h4>
             
-            <h4 data-toc-skip class="date">2026-12-26</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/dshkol/airportr/blob/master/vignettes/airportr.Rmd" class="external-link"><code>vignettes/airportr.Rmd</code></a></small>
       <div class="hidden name"><code>airportr.Rmd</code></div>
@@ -153,9 +153,9 @@ codes, use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-li
 <p>The <code>airport_detail</code> function returns all available
 information for an airport given an airport name, IATA code, or ICAO
 code as input. The input type can be manually specified, but if nothing
-is provided function will attempt to guess the correct input type. If no
-matches are returned, similarly named objects will be returned as
-suggestions with a warning.</p>
+is provided function will attempt to guess the correct input type. If
+there are no matches, a warning suggests up to five similarly named
+airports.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airport_detail.html">airport_detail</a></span><span class="op">(</span><span class="st">"YVR"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 17</span></span></span>
@@ -187,8 +187,8 @@ IATA code, or ICAO code as input argument.</p>
 argument and returns all airports associated with that city. Airports
 are typically associated with their local metropolitan area but some
 exceptions may be present in the data. If there are no matching results
-in the data for the city argument, a list of closely named alternatives
-will be suggested with a warning.</p>
+in the data for the city argument, a warning suggests up to five closely
+named alternatives.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Display all airports serving a given city</span></span>
 <span><span class="fu"><a href="../reference/city_airports.html">city_airports</a></span><span class="op">(</span><span class="st">"Vancouver"</span><span class="op">)</span></span>
