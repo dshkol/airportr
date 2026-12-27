@@ -128,9 +128,9 @@ airports_around(49.2,-123, distance = 20)
 
 ## Data and License
 
-Software code is licensed under the MIT license. Airport data is from the [OpenFlights Airport Database](https://openflights.org/data#airport) made available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). A local copy of the license exists in the `inst/extdata` directory. 
+Software code is licensed under the MIT license. Airport data is from [OurAirports](https://ourairports.com/data/), which is in the public domain, and the [OpenFlights Airport Database](https://openflights.org/data#airport). Time zones are partly from the [Timezone Boundary Builder](https://github.com/evansiroky/timezone-boundary-builder). OpenFlights and the Timezone Boundary Builder make their data available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), which also applies to the data in this package. A local copy of the license exists in the `inst/extdata` directory. 
 
-Disclaimer on the data from OpenFlights:
+OurAirports data comes with no guarantee of accuracy or fitness for use. Disclaimer on the data from OpenFlights:
 
 > This data is not suitable for navigation. OpenFlights does not assume any responsibility whatsoever for its accuracy, and consequently assumes no liability whatsoever for results obtained or loss or damage incurred as a result of application of the data. OpenFlights expressly disclaims all warranties, expressed or implied, including but not limited to implied warranties of merchantability and fitness for any particular purpose.
 

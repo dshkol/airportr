@@ -1,0 +1,2107 @@
+type,old,new
+IATA,COX,TZN
+IATA,FRU,BSZ
+IATA,JHQ,WSY
+IATA,KIV,RMO
+IATA,KVD,GNJ
+IATA,PBI,DJT
+IATA,QQT,PQT
+IATA,RKO,RKI
+IATA,SXF,BER
+IATA,TSE,NQZ
+ICAO,BGFH,BGPT
+ICAO,CEB3,CYVL
+ICAO,CFJ2,CYWE
+ICAO,CJX7,CYAB
+ICAO,CNT3,CYKP
+ICAO,CPV7,CYHP
+ICAO,EGDX,EGSY
+ICAO,EGOD,EGFD
+ICAO,EGXG,EGCM
+ICAO,ETEU,EDQG
+ICAO,FAHV,FAGA
+ICAO,FBFT,FBPM
+ICAO,FCPL,FCPD
+ICAO,FGAB,FGAN
+ICAO,FLLI,FLHN
+ICAO,FLLS,FLKK
+ICAO,FVBU,FVJN
+ICAO,FVHA,FVRG
+ICAO,GAKY,GAKD
+ICAO,GMMY,GMMP
+ICAO,HEBA,HEAX
+ICAO,HEMK,HESG
+ICAO,HLGN,HLTQ
+ICAO,HSSJ,HJJJ
+ICAO,HSSS,HSSK
+ICAO,KFTG,KCFO
+ICAO,KNHZ,KBXM
+ICAO,KPBI,KDJT
+ICAO,LEDS,LECH
+ICAO,LELO,LERJ
+ICAO,LSMF,LSZM
+ICAO,LTGP,LTFG
+ICAO,MGTK,MGMM
+ICAO,MHSC,MHPR
+ICAO,MPHO,MPPA
+ICAO,MPRH,MPSM
+ICAO,OJ40,OJMS
+ICAO,OJHF,OJPH
+ICAO,OKBK,OKKK
+ICAO,ORSU,ORSJ
+ICAO,PKSA,SYKA
+ICAO,SBCM,SSIM
+ICAO,SBGU,SSGG
+ICAO,SDZY,SBZM
+ICAO,SETM,SECA
+ICAO,SJDB,SBDB
+ICAO,SJTC,SBAE
+ICAO,SLCH,SLHI
+ICAO,SPIM,SPJC
+ICAO,SSDO,SBDO
+ICAO,SSTL,SBTG
+ICAO,SSZW,SBPG
+ICAO,SWJI,SBJI
+ICAO,SWRD,SBRD
+ICAO,SWRP,SSOU
+ICAO,SWSI,SBSI
+ICAO,SYGO,SYEC
+ICAO,UA30,UCFB
+ICAO,UAFJ,UCFD
+ICAO,UAFL,UCFL
+ICAO,UAFM,UCFM
+ICAO,UAFN,UCFN
+ICAO,UAFO,UCFO
+ICAO,UB13,UBBS
+ICAO,ULBC,ULWC
+ICAO,USHY,USHQ
+ICAO,UTKA,UZFA
+ICAO,UTKF,UZFF
+ICAO,UTKN,UZFN
+ICAO,UTNN,UZNN
+ICAO,UTNU,UZNU
+ICAO,UTSA,UZSA
+ICAO,UTSB,UZSB
+ICAO,UTSL,UZSL
+ICAO,UTSN,UZSN
+ICAO,UTSS,UZSS
+ICAO,UTST,UZST
+ICAO,UTTP,UZTP
+ICAO,UTTT,UZTT
+ICAO,UWKV,UEVV
+ICAO,VA1P,VADU
+ICAO,VABI,VEBU
+ICAO,VABM,VOBM
+ICAO,VAGO,VOGO
+ICAO,VAHB,VOHB
+ICAO,VAKJ,VEKO
+ICAO,VARP,VERP
+ICAO,VEVZ,VOVZ
+ICAO,VGZR,VGHS
+ICAO,VHST,VHSS
+ICAO,VIAL,VEAB
+ICAO,VIBN,VEBN
+ICAO,VICX,VECX
+ICAO,VIRB,VERB
+ICAO,VYEL,VYNT
+ICAO,WA44,WAWC
+ICAO,WABP,WAYY
+ICAO,WADT,WATK
+ICAO,WADW,WATU
+ICAO,WAJB,WAVB
+ICAO,WAJM,WAVA
+ICAO,WALG,WAGD
+ICAO,WALK,WAQT
+ICAO,WALR,WAQQ
+ICAO,WALV,WAQB
+ICAO,WAMK,WAEK
+ICAO,WAML,WAFF
+ICAO,WAMT,WAEE
+ICAO,WAMW,WAFW
+ICAO,WAMY,WAFY
+ICAO,WAOI,WAGI
+ICAO,WAOP,WAGG
+ICAO,WAOS,WAGS
+ICAO,WARB,WADY
+ICAO,WARJ,WAHH
+ICAO,WARQ,WAHQ
+ICAO,WARS,WAHS
+ICAO,WARU,WAHU
+ICAO,WASR,WAUU
+ICAO,WAXX,WASS
+ICAO,WI1A,WICN
+ICAO,WIAT,WILL
+ICAO,WIBR,WIEB
+ICAO,WICB,WIRR
+ICAO,WIDE,WIBG
+ICAO,WIHL,WAHL
+ICAO,WIOD,WIKT
+ICAO,WION,WIDO
+ICAO,WIPA,WIJJ
+ICAO,WIPH,WIJI
+ICAO,WIPI,WIJB
+ICAO,WIPK,WIKK
+ICAO,WIPL,WIGG
+ICAO,WIPR,WIBJ
+ICAO,WIPT,WIEE
+ICAO,WITB,WITN
+ICAO,WITG,WIML
+ICAO,WITM,WIMA
+ICAO,WRLA,WALA
+ICAO,WRLB,WAQJ
+ICAO,WRLF,WAQA
+ICAO,WRLP,WAQL
+ICAO,YBAM,YNPE
+ICAO,YBMC,YBSU
+ICAO,YMUI,YMAE
+ICAO,YPEC,YLMQ
+ICAO,YSCH,YCFS
+ICAO,YSNB,YSNK
+ICAO,YWHI,YSHR
+ICAO,YWOL,YSHL
+ICAO,ZPLX,ZPMS
+ICAO,ZSJA,ZSGS
+ICAO,ZSLD,ZSLO
+ICAO,ZUTC,ZPTC
+ICAO,ZWAX,ZWBL
+ICAO,ZWTP,ZWTL
+ICAO,ZYLS,ZLYS
+name,A 511 Airport,Camp Humphreys (A-511) Desiderio Army Airfield
+name,Aalen-Heidenheim/Elchingen Airport,Aalen Heidenheim Elchingen Airfield
+name,Aarhus Seaplne Terminal,Aarhus Seaplane Terminal
+name,Abaco I Walker C Airport,Walkers Cay Airport
+name,Abadan Airport,Abadan Ayatollah Jami International Airport
+name,Abakan Airport,Abakan International Airport
+name,Abbeville,Abbeville-Buigny Baie de Somme Airfield
+name,Abbotsford Airport,Abbotsford International Airport
+name,Abel Santamaria Airport,Abel Santamaria International Airport
+name,Abemama Atoll Airport,Abemama Airport
+name,Aberdeen Dyce Airport,Aberdeen International Airport
+name,Abha Regional Airport,Abha International Airport
+name,Abu Dhabi International Airport,Zayed International Airport
+name,Achmad Yani Airport,Jenderal Ahmad Yani Airport
+name,Adamovka,Adamovka Airport
+name,Adana Airport,Adana Şakirpaşa Airport
+name,Adi Sumarmo Wiryokusumo Airport,Adisoemarmo International Airport
+name,Adi Sutjipto International Airport,Adisutjipto International Airport
+name,Aeroclube Airport,Helicentro Carcará Heliport
+name,"Aeropuerto ""General Tomas de Heres"". Ciudad Bolivar",General Tomas de Heres Airport
+name,Afonso Pena Airport,Curitiba-Afonso Pena International Airport
+name,Afyon Airport,Afyon Air Base
+name,Agartala Airport,Agartala - Maharaja Bir Bikram Airport
+name,Agen-La Garenne Airport,Agen La Garenne airport
+name,Agra Airport,Agra Airport / Agra Air Force Station
+name,Agrinion Air Base,Dhokimion Airfield
+name,Ahwaz Airport,Qasem Soleimani International Airport
+name,Ain el Beida Airport,Ain Beida Airport
+name,Aire-sur-l'Adour Airport,Aire-sur-l'Adour Airfield
+name,Airport Bamberg-Breitenau,Bamberg-Breitenau Airfield
+name,Aix-en-Provence (BA 114) Airport,Aix Les Milles airport
+name,Ajaccio-Napoléon Bonaparte Airport,Ajaccio Napoléon Bonaparte airport
+name,Ak Bashat Airport,Kyurpyul'dek Airport
+name,Akeno Airport,JGSDF Akeno Airfield
+name,Akhisar Airport,Akhisar Airport / Akhisar Air Base
+name,Aksu Airport,Aksu Hongqipo Airport
+name,Aktau Airport,Aktau International Airport
+name,Aktobe Airport,Aktobe International Airport
+name,Akureyri Airport,Akureyri International Airport
+name,Al Ahsa Airport,Al-Ahsa International Airport
+name,Al Baha Airport,King Saud Bin Abdulaziz (Al Baha) Airport
+name,Al Ghaidah International Airport,Al Ghaydah International Airport
+name,Al Hamra Aux Airport,Al Hamra Auxiliary Airport
+name,Al Qaisumah/Hafr Al Batin Airport,Qaisumah–Hafar Al-Batin International Airport
+name,Al-Jawf Domestic Airport,Al-Jawf International Airport
+name,Alama Iqbal International Airport,Allama Iqbal International Airport
+name,Alashankou Bole (Bortala) airport,Bole Alashankou Airport
+name,Albacete-Los Llanos Airport,Albacete Airport / Los Llanos Air Base
+name,Albert-Bray Airport,Albert Bray airport
+name,Alberto Alcolumbre Airport,Macapá - Alberto Alcolumbre International Airport
+name,Albi-Le Séquestre Airport,Albi Le Sequestre airport
+name,Alessandria Airport,Alessandria Airfield
+name,Alexander the Great International Airport,Kavala Alexander the Great International Airport
+name,Alexandra Airport,Alexandra Aerodrome
+name,Alexandria Airport,Alexandria (Gidas) Airfield
+name,Alicante International Airport,Alicante-Elche Miguel Hernández Airport
+name,Allahabad Airport,Prayagraj Airport
+name,Allendorf/Eder Airport,Allendorf-Eder Airfield
+name,Allstedt Airport,Allstedt Airfield
+name,Almaty Airport,Almaty International Airport
+name,Almería International Airport,Almería Airport
+name,Altamira Airport,Altamira Interstate Airport
+name,Altay Air Base,Altay Xuedu Airport
+name,Altenburg-Nobitz Airport,Leipzig–Altenburg Airport
+name,Alès-Deaux Airport,Aérodrome d'Alès Cévennes
+name,Amarais Airport,Estadual de Campos dos Amarais - Prefeito Francisco Amaral Airport
+name,Ameland Airfield,Ameland Airport Ballum
+name,Amiens-Glisy Airport,Amiens Glisy Airfield
+name,Amigdhaleon Airport,Kavala Amygdaleon Lydia Airfield
+name,Amlikon Glider Airport,Amlikon Airfield
+name,Amman-Marka International Airport,Marka International (Amman Civil) Airport
+name,Anadolu Airport,Hasan Polatkan Airport
+name,Ancenis Airport,Ancenis Airfield
+name,Ancona Falconara Airport,Marche Airport
+name,Andernos Les Bains Airport,Aérodrome d'Andernos
+name,Anderstorp Airport,Anderstorp Airfield
+name,Andizhan Airport,Andijan International Airport
+name,Andøya Airport,"Andøya Airport, Andenes"
+name,Angads Airport,Oujda Angads Airport
+name,Angel S Adami Airport,Ángel S. Adami International Airport
+name,Angers-Loire Airport,Angers Marcé airport
+name,Angoulême-Brie-Champniers Airport,Angoulême Brie-Champniers airport
+name,Anholt Airport,Anholt Airfield
+name,Anklam Airfield,Anklam Otto Lilienthal Airfield
+name,Annecy-Haute-Savoie-Mont Blanc Airport,Annecy Meythet airport
+name,Annemasse Airport,Annemasse Airfield
+name,Anqing Tianzhushan Airport,Anqing Tianzhushan Airport / Anqing North Air Base
+name,Ansbach-Petersdorf Airport,Ansbach-Petersdorf Airfield
+name,Anshan Air Base,Anshan Teng'ao Airport / Anshan Air Base
+name,Antonio Narino Airport,Antonio Nariño Airport
+name,Antonio Roldan Betancourt Airport,Antonio Roldán Betancur Airport
+name,Anuradhapura Air Force Base,Anuradhapura Airport
+name,Aosta Airport,Aosta Corrado Gex Airport
+name,Aqaba King Hussein International Airport,King Hussein International Airport
+name,Araxos Airport,Patras Araxos Agamemnon Airport
+name,Arboga Airport,Arboga Airfield
+name,Arcachon-La Teste-de-Buch Airport,Aérodrome d'Arcachon-La Teste-de-Buch
+name,Arenal Airport,La Fortuna Arenal Airport
+name,Arnbruck Airport,Arnbruck Airfield
+name,Arnsberg-Menden Airport,Arnsberg-Menden Airfield
+name,Arvika Airport,Arvika Airfield
+name,Asahikawa Airfield,JGSDF Camp Asahikawa Airfield
+name,Asaloyeh Airport,Asalouyeh Airport
+name,Aschaffenburg Airport,Aschaffenburg Airfield
+name,Ashiya Airport,JASDF Ashiya Air Base
+name,Aspen-Pitkin Co/Sardy Field,Aspen-Pitkin County Airport (Sardy Field)
+name,Assiut International Airport,Asyut International Airport
+name,Assumption Island Airport,Assomption Airport
+name,Astana International Airport,Nursultan Nazarbayev International Airport
+name,Astrakhan Airport,Astrakhan Narimanovo Boris M. Kustodiev International Airport
+name,Atatürk International Airport,İstanbul Atatürk Airport
+name,Athen Helenikon Airport,Athens Ellinikon International Airport
+name,Atlas Brasil Cantanhede Airport,Atlas Brasil Cantanhede International Airport
+name,Atsugi Naval Air Facility,JMSDF Atsugi Air Base / Naval Air Facility Atsugi
+name,Atyrau Airport,Atyrau International Airport
+name,Aubenas-Ardèche Méridional Airport,Aubenas-South Ardèche Airport
+name,Aubigny-sur-Nère Airport,Aubigny-sur-Nère Airfield
+name,Auch-Lamothe Airport,Auch Gers Airfield
+name,Augusto Severo Airport,Natal Air Force Base
+name,Aurillac Airport,Aurillac airport
+name,Autun-Bellevue Airport,Autun-Bellevue Airfield
+name,Auxerre-Branches Airport,Auxerre Branches airport
+name,Avalon Airport,Melbourne Avalon International Airport
+name,Avignon-Caumont Airport,Avignon Caumont airport
+name,Awang Airport,Cotabato (Awang) Airport
+name,Awassa Airport,Hawassa International Airport
+name,Babelthuap Airport,Roman Tmetuchl International Airport
+name,Babice Airport,Warsaw Babice Airport
+name,Bacolod-Silay Airport,Bacolod-Silay International Airport
+name,Bacău Airport,Bacău George Enescu International  Airport
+name,Bad Dürkheim Airport,Bad Dürkheim Airfield
+name,Baghdad International Airport,Baghdad International Airport / New Al Muthana Air Base
+name,Bagnoles-de-l'Orne-Couterne Airport,Bagnoles-Couterne Airfield
+name,Bagram Air Base,Bagram Airfield
+name,Baie Comeau Airport,Baie-Comeau Airport
+name,Baillif Airport,Basse-Terre Baillif Airport
+name,Baise Youjiang Airport,Baise (Bose) Bama Airport
+name,Baita International Airport,Hohhot Baita International Airport
+name,Bajawa Soa Airport,Bajawa Soa (Turelelo) Airport
+name,Balchik Air Base,Balchik Airfield
+name,Balıkesir Körfez Airport,Balıkesir Koca Seyit Airport
+name,Balıkesir Merkez Airport,Balıkesir Airport
+name,Bamiyan Airport,Bamyan Airport
+name,Banak Airport,"Lakselv Airport, Banak"
+name,Bandar Lengeh Airport,Bandar Lengeh International Airport
+name,Bao'anying Airport,Panzhihua Bao'anying Airport
+name,Baoshan Yunduan Airport,Baoshan Yunrui Airport
+name,Baotou Airport,Baotou Donghe International Airport
+name,Baraboo Wisconsin Dells Airport,Baraboo Wisconsin Dells Regional Airport
+name,Barcelona International Airport,Josep Tarradellas Barcelona-El Prat Airport
+name,Bari Karol Wojtyła Airport,Bari Karol Wojtyła International Airport
+name,Barnaul Airport,Barnaul Gherman Titov International Airport
+name,Barnstable Municipal Boardman Polando Field,Cape Cod Gateway Airport
+name,Barquisimeto International Airport,Jacinto Lara International Airport
+name,Barreiras Airport,Dom Ricardo Weberberger Airport
+name,Barrie-Orillia (Lake Simcoe Regional Airport),Barrie-Lake Simcoe Regional Airport
+name,Barter Island LRRS Airport,Barter Island Long Range Radar Station Airport
+name,Barth Airport,Stralsund-Barth Airport
+name,Bartow Municipal Airport,Bartow Executive Airport
+name,Barysiai Airport,Barysiai Airfield
+name,Basango Mboliasa Airport,Kiri Airport
+name,Base Aérea Airport,Anápolis Airbase
+name,Base Aérea de Santos Airport,Santos Nero Moura Air Base / Guarujá Airport
+name,Base de Aviação de Taubaté Airport,Base de Aviação de Taubaté
+name,Basrah International Airport,Basra International Airport
+name,Bassel Al-Assad International Airport,Latakia International Airport
+name,Bastia-Poretta Airport,Bastia-Poretta International airport
+name,Bata Airport,Bata International Airport
+name,Bateen Airport,Al Bateen Executive Airport
+name,Batna Airport,Batna Mostefa Ben Boulaid Airport
+name,Batticaloa Airport,Batticaloa International Airport
+name,Batu Licin Airport,Bersujud Airport
+name,Batumi International Airport,Alexander Kartveli Batumi International Airport
+name,Bauru - Arealva Airport,Bauru/Arealva–Moussa Nakhal Tobias State Airport
+name,Bay City Municipal Airport,Bay City Regional Airport
+name,Beaufort County Airport,Beaufort Executive Airport
+name,Beaune-Challanges Airport,Beaune-Challanges Airfield
+name,Beccles Airport,Beccles Airfield
+name,Beihai Airport,Beihai Fucheng Airport
+name,Beira Airport,Beira International Airport
+name,Belbek Airport,Sevastopol International Airport / Belbek Air Base
+name,Belgaum Airport,Belagavi Airport
+name,Ben Schoeman Airport,King Phalo Airport
+name,Ben Ya'akov Airport,Rosh Pina Airport
+name,Benazir Bhutto International Airport,PAF Base Nur Khan (Benazir Bhutto International Airport)
+name,Benešov Airport,Benešov Airfield
+name,Bengbu Airport,Bengbu Renheji Airport
+name,Beni Suef Air Base,Bani Sweif Air Base
+name,Bergen Airport Flesland,"Bergen Airport, Flesland"
+name,Bergerac-Roumanière Airport,Bergerac Dordogne-Périgord airport
+name,Berlin-Schönefeld Airport,Berlin Brandenburg Airport
+name,Berlin-Tegel Airport,Berlin-Tegel Otto Lilienthal International Airport
+name,Berlin-Tempelhof International Airport,Berlin Tempelhof International Airport
+name,Bern Belp Airport,Bern Airport
+name,Besançon-La Vèze Airport,Besançon La Vèze Airfield
+name,Beslan Airport,Vladikavkaz Beslan International Airport
+name,Beverly Municipal Airport,Beverly Regional Airport
+name,Biarritz-Anglet-Bayonne Airport,Biarritz Pays Basque airport
+name,Biała Podlaska Airfield,Biała Podlaska Air Base
+name,Biberach a.d. Riß Airfield,Biberach an der Riß Airfield
+name,Bidar Air Force Station,Bidar Airport / Bidar Air Force Station
+name,Biel-Kappelen Airport,Biel-Kappelen Airfield
+name,Biella-Cerrione Airport,Biella-Cerrione Airfield
+name,Bielsko Biala Airport,Bielsko-Biała Aleksandrowice Airfield
+name,Bienenfarm Airport,Bienenfarm Airfield
+name,Biju Patnaik Airport,Biju Patnaik International Airport
+name,Billy Bishop Toronto City Centre Airport,Billy Bishop Toronto City Airport
+name,Bilogai-Sugapa Airport,Bilorai Airport
+name,Bingöl Çeltiksuyu Airport,Bingöl Airport
+name,Birjand Airport,Birjand International Airport
+name,Birmingham International Airport,Birmingham Airport
+name,Birrfeld Airport,Birrfeld Airfield
+name,Biskra Airport,Biskra - Mohamed Khider Airport
+name,Blackpool International Airport,Blackpool Airport
+name,Blimbingsari Airport,Banyuwangi Airport
+name,Blois-Le Breuil Airport,Blois Le Breuil Airfield
+name,Bob Hope Airport,Hollywood Burbank/Bob Hope Airport
+name,Bocas Del Toro International Airport,"Bocas del Toro ""Isla Colón"" International Airport"
+name,Boeing Field King County International Airport,King County International Airport - Boeing Field
+name,Bogashevo Airport,Tomsk Kamov Airport
+name,Boigu Airport,Boigu Island Airport
+name,Boire Field,Nashua Airport / Boire Field
+name,Bol Airport,Brač Airport
+name,Bolivar Airport,Bolívar Airport
+name,Bolshoye Savino Airport,Perm International Airport
+name,Bonn-Hangelar Airport,Bonn-Hangelar Airfield
+name,Boolgeeda,Boolgeeda Airport
+name,Bordeaux-Mérignac Airport,Bordeaux–Mérignac Airport
+name,Borkenberge Airport,Borkenberge Airfield
+name,Borlange Airport,Dala Airport
+name,Bosaso Airport,Bender Qassim International Airport
+name,Boscobel Aerodrome,Ian Fleming International Airport
+name,Bou Chekif Airport,Abdelhafid Boussouf Bou Chekif Airport
+name,Bou Sfer Airport,Bousfer Air Base
+name,Boufarik Airport,Boufarik Air Base
+name,Bourg-Ceyzériat Airport,Bourg-Ceyzériat Airfield
+name,Bourges Airport,Bourges airport
+name,Brampton Airport,Brampton-Caledon Airport
+name,Brandywine Airport,Brandywine Regional Airport
+name,Bredasdorp Airport,Former Bredasdorp Airport
+name,Bremgarten Airport,Bremgarten Airfield
+name,Brescia Airport,Brescia Gabriele d'Annunzio Airport
+name,Bressaucourt Airport,Bressaucourt Airfield
+name,Brest Airport,Brest International Airport
+name,Brest Bretagne Airport,Brest Bretagne airport
+name,Brienne-le-Château Airport,Brienne-le-Château Airfield
+name,Brigadeiro Cabral Airport,Brigadeiro Antônio Cabral Airport
+name,Brigadier Antonio Parodi Airport,Esquel Brigadier Antonio Parodi International Airport
+name,Brilon/Hochsauerlandkreis Airfield,Brilon-Hochsauerland Airfield
+name,Brindisi – Salento Airport,Brindisi Airport
+name,Brive Souillac Airport,Brive Souillac airport
+name,Bromont (Roland Desourdy) Airport,Bromont (Roland Désourdy) Airport
+name,Brunswick County Airport,Cape Fear Regional Jetport / Howie Franklin Field Airport
+name,Brustem Airfield Sint Truiden,Sint-Truiden / Brustem Airfield
+name,Bryansk Airport,Bryansk International Airport
+name,Bryant Army Heliport,Bryant Army Airfield
+name,Brønnøysund Airport,"Brønnøysund Airport, Brønnøy"
+name,Buariki Airport,Aranuka Airport
+name,Bubovice Airport,Bubovice Airfield
+name,Buckley Air Force Base,Buckley Space Force Base
+name,Budel Airfield Kempen,Kempen Airport Budel
+name,Buffalo Spring,Samburu Airport
+name,Bujumbura International Airport,Bujumbura Melchior Ndadaye International Airport
+name,Bukhara Airport,Bukhara International Airport
+name,Buluh Tumbang (H A S Hanandjoeddin) Airport,H A S Hanandjoeddin International Airport
+name,Bumbar Airport,Bumba Airport
+name,Bumi Airport,Bumi Hills Airport
+name,Bungle Bungle Airport,Bungle Heliport
+name,Buol Airport,Buol - Pogogul Airport
+name,Burg Airport,Burg Airfield
+name,Burlington Executive,Burlington Executive Airpark
+name,Burlington International Airport,Patrick Leahy Burlington International Airport
+name,Burnet Municipal Kate Craddock Field,Burnet Municipal Airport/Kate Craddock Field
+name,Bursa Airport,Bursa Yunuseli Airport
+name,Busselton Regional Airport,Busselton Margaret River Regional Airport
+name,Butaritari Atoll Airport,Butaritari Airport
+name,Butterworth Airport,RMAF Butterworth Air Base
+name,Bydgoszcz Ignacy Jan Paderewski Airport,Ignacy Jan Paderewski Bydgoszcz Airport
+name,Béziers-Vias Airport,Béziers Vias airport
+name,Bømoen Airport,Bømoen Airfield
+name,Bălți International Airport,Bălți-Leadoveni International Airport
+name,Băneasa International Airport,Bucharest Băneasa Aurel Vlaicu International Airport
+name,CFB Bagotville,Saguenay-Bagotville Airport
+name,Cable Airport,Upland-Cable Airport
+name,Cabo F.A.A. H. R. Bordón Airport,Ingeniero Jacobacci - Captain H R Bordón Airport
+name,Cachimbo Airport,Campo de Provas Brigadeiro Veloso
+name,Cadjehoun Airport,Cotonou Cadjehoun International Airport
+name,Caen-Carpiquet Airport,Caen Carpiquet airport
+name,Cagayan De Oro Airport,Lumbia Airfield
+name,Cahors-Lalbenque Airport,Cahors Lalbenque airport
+name,Cairo West Airport,Cairo West Air Base
+name,Cakung Airport,Baucau Airport
+name,Calais-Dunkerque Airport,Calais Marck Airport
+name,Calvi-Sainte-Catherine Airport,Calvi Sainte Catherine Airport
+name,Cam Ranh Airport,Cam Ranh International Airport / Cam Ranh Air Base
+name,Cambridge Airport,Cambridge City Airport
+name,Cameri Air Base [MIL],Cameri Air Base
+name,Camilo Ponce Enriquez Airport,Ciudad de Catamayo Airport
+name,Camp Bastion Airport,Camp Shorabak Airfield
+name,Campbell AAF (Fort Campbell) Air Field,Campbell Army Airfield (Fort Campbell)
+name,Campo Fontenelle Airport,Campo Fontenelle
+name,Canberra International Airport,Canberra Airport
+name,Cannes-Mandelieu Airport,Cannes Mandelieu Airport
+name,Canyonlands Field,Canyonlands Regional Airport
+name,Cap Manuel Niño International Airport,Changuinola Captain Manuel Niño International Airport
+name,Capanda Airport,Kapanda Airport
+name,Cape Canaveral AFS Skid Strip,Cape Canaveral SFS Skid Strip
+name,Capitan FAP Carlos Martinez De Pinillos International Airport,Capitán FAP Carlos Martínez de Pinillos International Airport
+name,Capitan FAP Jose A Quinones Gonzales International Airport,Capitán FAP José A. Quiñones González International Airport
+name,Capitan FAP Pedro Canga Rodriguez Airport,Captain Pedro Canga Rodríguez International Airport
+name,Capitan Fuentes Martinez Airport Airport,Captain Fuentes Martinez Airport
+name,Capitan Montes Airport,Captain Victor Montes Arias International Airport
+name,Capitán FAP Guillermo Concha Iberico International Airport,PAF Captain Guillermo Concha Iberico International Airport
+name,Capitán FAP Renán Elías Olivera International Airport,Captain Renán Elías Olivera International Airport
+name,Capitán Manuel Ríos Airbase,Captain Manuel Ríos Air Base
+name,Car Nicobar Air Force Station,Car Nicobar Air Force Base
+name,Carbon County Regional/Buck Davis Field,Carbon County Regional Airport / Buck Davis Field
+name,Carcassonne Airport,Carcassonne Salvaza Airport
+name,Carl R Keller Field,Erie-Ottawa International Airport
+name,Carlisle Airport,Carlisle Lake District Airport
+name,Carlos Miguel Gimenez Airport,Don Carlos Miguel Gimenez Airport
+name,Carpentras Airport,Edgar Soumille Airfield
+name,Carrasco International /General C L Berisso Airport,Carrasco General Cesáreo L. Berisso International Airport
+name,Carriel Sur Airport,Carriel Sur International Airport
+name,Casale Monferrato Airport,Casale Monferrato Airfield
+name,Cascavel Airport,Coronel Adalberto Mendes da Silva Airport
+name,Cassagnes-Bégonhès Airport,Cassagnes-Bégonhès Airfield
+name,Castres-Mazamet Airport,Castres Mazamet Airport
+name,Catamarca Airport,Coronel Felipe Varela International Airport
+name,Cayenne-Rochambeau Airport,Cayenne – Félix Eboué Airport
+name,Caçador Airport,Doctor Carlos Alberto da Costa Neves Airport
+name,Cañal Bajo Carlos - Hott Siebert Airport,Cañal Bajo Carlos Hott Siebert Airport
+name,Celle Airport,Celle Army Airfield
+name,Celle-Arloh Airport,Celle-Arloh Airfield
+name,Cenej Airport,Novi Sad / Čenej Airfield
+name,Centro de Lançamento de Alcântara Airport,Alcântara Space Center Airport
+name,Cerklje Airport,Cerklje ob Krki Air Base
+name,Cesar Lim Rodriguez Airport,Cesar Lim Rodriguez (Taytay-Sandoval) Airport
+name,Cewice Air Base,Cewice Naval Air Base
+name,Chacalluta Airport,Chacalluta International Airport
+name,Chachoán Airport,Chachoán Regional Airport
+name,Chaitén Airport,Chaitén Airfield
+name,Chakcharan Airport,Chaghcharan Airport
+name,Chalgrove Airport,Chalgrove Airfield
+name,Chalon-Champforgeuil Airport,Chalon Champforgeuil Airfield
+name,Chambéry-Challes-les-Eaux Airport,Chambéry Challes-les-Eaux Airfield
+name,Chambéry-Savoie Airport,Chambéry Aix les Bains airport
+name,Chandigarh Airport,Shaheed Bhagat Singh International Airport
+name,Changde Airport,Changde Taohuayuan Airport
+name,Changhai Airport,Changhai Dachangshandao Airport
+name,Changsha Datuopu Airport/AFB,Changsha Datuopu Airport / Changsha Air Base
+name,Changzhi Airport,Changzhi Wangcun Airport
+name,Changzhou Benniu Airport,Changzhou Benniu International Airport
+name,Charleston Air Force Base-International Airport,Charleston International Airport
+name,Charleville-Mézières Airport,Charleville-Mézières Ardennes-Etienne Riché Airfield
+name,Chatham Islands-Tuuta Airport,Inia William Tuuta Memorial Airport
+name,Chelkar Airport,Shalkar Airport
+name,Chelyabinsk Balandino Airport,Kurchatov Chelyabinsk International Airport
+name,Chengjisihan Airport,Zhalantun Genghis Khan Airport
+name,Cheongju International Airport/Cheongju Air Base (K-59/G-513),Cheongju International Airport
+name,Chepelevka Airport,Chepelevka (Uzin) Air Base
+name,Cherbourg-Maupertus Airport,Cherbourg Manche airport
+name,Cheremshanka Airport,Krasnoyarsk Cheremshanka Airport
+name,Chernihiv Shestovitsa Airport,Chernihiv Shestovytsia Airport
+name,Cherry Point MCAS /Cunningham Field/,Cherry Point MCAS / Cunningham Field/
+name,Chesterfield County Airport,Richmond Executive-Chesterfield County Airport
+name,Chhatrapati Shivaji International Airport,Chhatrapati Shivaji Maharaj International Airport
+name,Chi Mei Airport,Qimei Airport
+name,Chiang Rai International Airport,Mae Fah Luang - Chiang Rai International Airport
+name,Chichen Itza International Airport,Chichén Itzá International Airport
+name,Chichester/Goodwood Airport,Goodwood Aerodrome
+name,Chico Municipal Airport,Chico Regional Airport
+name,Chifeng Airport,Former Chifeng Airport
+name,Chilpancingo Airport,Chilpancingo National Airport
+name,Chinggis Khaan International Airport,Buyant-Ukhaa International Airport
+name,Chingozi Airport,Tete Airport
+name,Chita-Kadala Airport,Chita-Kadala International Airport
+name,Chitose Air Base,JASDF Chitose Air Base
+name,Cholet Le Pontreau Airport,Cholet Le Pontreau airfield
+name,Christmas Island Airport,Christmas Island International Airport
+name,Chu Lai International Airport,Chu Lai Airport
+name,Châlons-Vatry Airport,Chalons Vatry airport
+name,Château-Thierry - Belleau Airfield,Château-Thierry-Belleau Airfield
+name,Châteaudun (BA 279) Air Base,Châteaudun Airfield
+name,"Châteauroux-Déols ""Marcel Dassault"" Airport",Châteauroux Déols airport
+name,Cibeureum Airport,Wiriadinata Airport
+name,Circle City /New/ Airport,Circle City (New) Airport
+name,City Airport Manchester,Manchester Barton Aerodrome
+name,City of Colorado Springs Municipal Airport,Colorado Springs Airport
+name,Ciudad Acuña New International Airport,Ciudad Acuña International Airport
+name,Ciudad Constitución Airport,Ciudad Constitución National Airport
+name,Ciudad Real Central Airport,Ciudad Real International Airport
+name,Clayton J Lloyd International Airport,Clayton J. Lloyd International Airport
+name,Clermont-Ferrand Auvergne Airport,Clermont-Ferrand Auvergne airport
+name,Cluj-Napoca International Airport,Avram Iancu Cluj International Airport
+name,Co Ong Airport,Con Dao Airport
+name,Coari Airport,Danilson Municipal Airport
+name,Cobb County-Mc Collum Field,Cobb County International Airport-McCollum Field
+name,Coetivy Airport,Coëtivy Airport
+name,Coeur D'Alene - Pappy Boyington Field,Coeur D'Alene Airport - Pappy Boyington Field
+name,Collin County Regional At Mc Kinney Airport,McKinney National Airport
+name,Collingwood Airport,Collingwood Regional Airport
+name,Colmar-Houssen Airport,Colmar Houssen airport
+name,Colombo Ratmalana Airport,Colombo Ratmalana International Airport
+name,Columbia Gorge Regional the Dalles Municipal Airport,Columbia Gorge Regional Airport
+name,Columbus Metropolitan Airport,Columbus Airport
+name,Colville Lake Airport,Tommy Kochon Airport
+name,Combolcha Airport,Kombolcha Airport
+name,Comox Airport,Comox Valley International Airport / CFB Comox
+name,Conakry International Airport,Ahmed Sékou Touré International Airport
+name,Concórdia Airport,Olavo Cecco Rigon Airport
+name,Congonhas Airport,Congonhas–Deputado Freitas Nobre Airport
+name,Cork Airport,Cork International Airport
+name,Corn Island,Corn Island Airport
+name,Coronel Altino Machado de Oliveira Airport,Coronel Altino Machado Airport
+name,Coronel Enrique Soto Cano Air Base,Palmerola International Airport
+name,Coronel FAP Alfredo Mendivil Duarte Airport,Air Force Colonel Alfredo Mendivil Duarte Airport
+name,Corpus Christi Naval Air Station/Truax Field,Naval Air Station Corpus Christi Truax Field
+name,Corte Airport,Aérodrome de Corte
+name,Coulommiers-Voisins Airport,Coulommiers-Voisins Aerodrome
+name,Courchevel Airport,Courchevel Altiport
+name,Courtelary Airport,Courtelary Airfield
+name,Craiova Airport,Craiova International Airport
+name,Crossville Memorial Whitson Field,Crossville Memorial Airport Whitson Field
+name,Crotone Airport,Crotone Sant'Anna Pythagoras Airport
+name,Cuatro Vientos Airport,Madrid-Cuatro Vientos Airport
+name,Cuers-Pierrefeu Airport,Cuers-Pierrefeu Airfield
+name,Cumaná (Antonio José de Sucre) Airport,Antonio José de Sucre Airport
+name,DCAE Cosford Air Base,RAF Cosford
+name,DLF Airport,Laughlin Air Force Base
+name,Dabolim Airport,Goa Dabolim International Airport
+name,Daegu Airport,Daegu International Airport
+name,Dali Airport,Dali Fengyi Airport
+name,Damblain Airport,Damblain Air Base
+name,Dandong Airport,Dandong Langtou International Airport
+name,Daniel K Inouye International Airport,Daniel K. Inouye International Airport
+name,Daniel Oduber Quiros International Airport,Daniel Oduber Quirós International Airport
+name,Darwin International Airport,Darwin International Airport / RAAF Darwin
+name,Dasht-e Naz Airport,Sari Dasht-e Naz International Airport
+name,Datong Airport,Datong Yungang International Airport
+name,Daugavpils Intrenational Airport,Daugavpils International Airport
+name,Davidson County Airport,Davidson County Executive Airport
+name,Dayong Airport,Zhangjiajie Hehua International Airport
+name,Dayrestan Airport,Qeshm International Airport
+name,Daşoguz Airport,Dashoguz International Airport
+name,De Kooy Airport,De Kooy Airfield / Den Helder Naval Air Station
+name,De La Independencia Airport,La Independencia Airport
+name,Deauville-Saint-Gatien Airport,Deauville Normandie airport
+name,Debra Marcos Airport,Debre Markos Airport
+name,Dehradun Airport,Dehradun Jolly Grant Airport
+name,Deir ez-Zor Air Base,Deir ez-Zor Airport
+name,Del Bajío International Airport,Guanajuato International Airport
+name,Delingha Airport,Haixi Delingha Airport
+name,Dell Flight Strip,Hyak Airbase
+name,Denton Municipal Airport,Denton Enterprise Airport
+name,Dera Ismael Khan Airport,Dera Ismael Khan Airport [IN-ACTIVE]
+name,Destin-Ft Walton Beach Airport,Destin-Fort Walton Beach Airport
+name,Devi Ahilyabai Holkar Airport,Devi Ahilya Bai Holkar International Airport
+name,Dewadaru - Kemujan Island,Dewadaru Airport
+name,Diagoras Airport,"Rhodes International Airport ""Diagoras"""
+name,Diamantina Airport,Juscelino Kubitschek Airport
+name,Diego Aracena Airport,Diego Aracena International Airport
+name,Diego Garcia Naval Support Facility,Naval Support Facility Diego Garcia
+name,Diego Jimenez Torres Airport,Diego Jiménez Torres Airport
+name,Digby (General Hospital) Heliport,Digby General Hospital Heliport
+name,Dijon-Bourgogne Airport,Dijon Longvic airport
+name,Dillingham Airfield,Kawaihapai Airfield
+name,Dimokritos Airport,Alexandroupoli Democritus Airport
+name,Dinard-Pleurtuit-Saint-Malo Airport,Dinard Pleurtuit Saint-Malo airport
+name,Dinslaken/Schwarze Heide Airport,Dinslaken-Schwarze Heide Airfield
+name,Diomício Freitas Airport,Forquilhinha - Criciúma  Airport
+name,Diosdado Macapagal International Airport,Clark International Airport / Clark Air Base
+name,Diqing Airport,Diqing Shangri-La Airport
+name,Diyarbakir Airport,Diyarbakır Airport
+name,Djanet Inedbirene Airport,Tiska Djanet Airport
+name,Dnipropetrovsk International Airport,Dnipro International Airport
+name,Dolbeau St Felicien Airport,Dolbeau-Saint-Felicien Airport
+name,Dole-Tavaux Airport,Dole Tavaux Airport
+name,Dominique Edward Osok Airport,Domine Eduard Osok Airport
+name,Don Miguel Hidalgo Y Costilla International Airport,Guadalajara International Airport
+name,Donaueschingen-Villingen Airport,Donaueschingen-Villingen Airfield
+name,Dongji Aiport,Fuyuan Dongji Airport
+name,Dongshan Airport,Hulunbuir Hailar Airport
+name,Dover Air Force Base,Dover Civil Air Terminal/Dover Air Force Base
+name,Downtown-Manhattan/Wall St Heliport,Downtown Skyport Heliport
+name,Dr Augusto Roberto Fuster International Airport,Dr. Augusto Roberto Fuster International Airport
+name,Dr Ferdinand Lumban Tobing Airport,Dr. Ferdinand Lumban Tobing Airport
+name,Dr. Luis Maria Argaña International Airport,Dr. Luis María Argaña International Airport
+name,Dr.Juan C. Angara Airport,Dr. Juan C. Angara Airport
+name,Drachten Airport,Drachten Airfield
+name,Dubrovnik Airport,Dubrovnik Ruđer Bošković Airport
+name,Dumatumbun Airport,Dumatubin Airport
+name,Dunedin Airport,Dunedin International Airport
+name,Dunhuang Airport,Dunhuang Mogao International Airport
+name,Durham Tees Valley Airport,Teesside International Airport
+name,Dushanbe Airport,Dushanbe International Airport
+name,Dzhankoy Airport,Dzhankoy Air Base
+name,Dzhermuk Airport,Jermuk Airport
+name,Eastern Oregon Regional At Pendleton Airport,Eastern Oregon Regional Airport at Pendleton
+name,Easton Newnam Field,Easton Airport / Newnam Field
+name,Eberswalde-Finow Airport,Eberswalde-Finow Airfield
+name,Ech Cheliff Airport,Chlef Aboubakr Belkaid International Airport
+name,Ecuvillens Airport,Ecuvillens Airfield
+name,Edward Bodden Airfield,Edward Bodden Little Cayman Airfield
+name,Eelde Airport,Groningen Airport Eelde
+name,Eggenfelden Airport,Eggenfelden Airfield
+name,Ejin Banner-Taolai Airport,Ejin Banner Taolai Airport
+name,El Bolson Airport,El Bolsón Airfield
+name,El Bosque Airport,El Bosque Airbase
+name,El Calafate Airport,El Calafate - Commander Armando Tola International Airport
+name,El Gora Airport,El Jora Airport
+name,El Nouzha Airport,El Nuzha Airport
+name,El Obeid Airport,El-Obeid Airport
+name,El Plumerillo Airport,Governor Francisco Gabrielli International Airport
+name,El Tepual Airport,El Tepual International Airport
+name,El Tor Airport,At Tur Airport
+name,El Yopal Airport,El Alcaravan - Yopal Airport
+name,Elefsis Airport,Elefsis Air Base
+name,Eleftherios Venizelos International Airport,Athens Eleftherios Venizelos International Airport
+name,Elkins-Randolph Co-Jennings Randolph Field,Elkins-Randolph County Regional Airport
+name,Ellison Onizuka Kona International At Keahole Airport,Ellison Onizuka Kona International Airport at Keāhole
+name,Elsenthal Grafe Airport,Elsenthal Grafe Airfield
+name,Emalamo Sanana Airport,Emalamo Airport
+name,Encarnación Airport,Teniente Ramon A. Ayub Gonzalez International Airport
+name,Ende (H Hasan Aroeboesman) Airport,H. Hasan Aroeboesman (Ende) Airport
+name,Endelave Flyveplads,Endelave Airfield
+name,Engels heliport,Engels Heliport
+name,Engeløy Airport,Engeløy Airfield
+name,Enghien Moisselles Airfield,Enghien-Moisselles Airfield
+name,Ensenada International Airport,Ensenada International Airport / El Ciprés Air Base
+name,Enshi Airport,Enshi Xujiaping Airport
+name,Erding Airport,Erding Air Base
+name,Erfurt Airport,Erfurt-Weimar Airport
+name,Ernest A. Love Field,Prescott Regional Airport - Ernest A. Love Field
+name,Es Senia Airport,Oran Es-Sénia (Ahmed Ben Bella) International Airport
+name,Esfahan Shahid Beheshti International Airport,Isfahan Shahid Beheshti International Airport
+name,Esler Regional Airport,Esler Army Airfield / Esler Regional Airport
+name,Essen Mulheim Airport,Essen-Mülheim Airport
+name,Estadual Arthur Siqueira Airport,Arthur Siqueira State Airport
+name,Eugene F. Correira International Airport,Eugene F. Correia International Airport
+name,Eura Airport,Eura Airfield
+name,Eurico de Aguiar Salles Airport,Eurico de Aguiar Salles International Airport
+name,EuroAirport Basel-Mulhouse-Freiburg Airport,EuroAirport Basel–Mulhouse–Freiburg
+name,Faa'a International Airport,Fa'a'ā International Airport
+name,Falköping Airport,Falköping Airfield
+name,Fascene Airport,Nosy Be International Airport
+name,Fassberg Air Base,Faßberg Air Base
+name,Faya Largeau Airport,Faya-Largeau Airport
+name,Fayetteville Regional Grannis Field,Fayetteville Regional Airport - Grannis Field
+name,Federico Garcia Lorca Airport,F.G.L. Airport Granada-Jaén Airport
+name,Feringe Airport,Feringe Airfield
+name,Fernando Air Base,Basilio Fernando Air Base
+name,Filippos Airport,Kozani National Airport Filippos
+name,Finsterwalde/Schacksdorf Airport,Finsterwalde-Schacksdorf Airfield
+name,Flugplatz Ballenstedt,Ballenstedt Airfield
+name,Flugplatz Bautzen,Bautzen Airfield
+name,Flugplatz Dahlemer Binz,Dahlemer Binz Airfield
+name,Flugplatz Finsterwalde/Heinrichsruh,Finsterwalde-Heinrichsruh Airfield
+name,Flugplatz Hartenholm,Hartenholm Airfield
+name,Flugplatz Kitzingen,Kitzingen Airfield
+name,Flugplatz Punitz,Punitz-Güssing Airfield
+name,"Foggia ""Gino Lisa"" Airport",Foggia Gino Lisa Airport
+name,Fond-Du-Lac Airport,Fond-du-Lac Airport
+name,Fontaine Airport,Belfort-Fontaine Airfield
+name,Forlì Airport,Forlì-Luigi Ridolfi International Airport
+name,Formosa Airport,Formosa National Airport
+name,Fort McMurray Airport,Fort McMurray International Airport
+name,Fort St John Airport,Fort St John / North Peace Regional Airport
+name,Fort Worth Alliance Airport,Perot Field/Fort Worth Alliance Airport
+name,Francisco B. Reyes Airport,Francisco B. Reyes (Busuanga) Airport
+name,Francisco Beltrão Airport,Paulo Abdala Airport
+name,Francisco De Orellana Airport,Francisco de Orellana Airport
+name,Francisco Sarabia International Airport,Francisco Sarabia Tinoco International Airport
+name,Francisco de Miranda Airport,Generalissimo Francisco de Miranda Air Base
+name,Francistown Airport,Phillip Gaonwe Matante International Airport
+name,Frank Wiley Field,Miles City Airport - Frank Wiley Field
+name,Frankfurt am Main Airport,Frankfurt Main Airport
+name,Fredericton Airport,Fredericton International Airport
+name,Freiburg i. Br. Airport,Freiburg im Breisgau Airfield
+name,Friedrichshafen Airport,Bodensee Airport Friedrichshafen
+name,Fritzlar Airport,Fritzlar Army Airfield
+name,Front Range Airport,Colorado Air and Space Port
+name,Frooba Heliport,Froðba Heliport
+name,Fuentemilanos Airport,Fuentemilanos Airfield
+name,Fuerstenwalde Airport,Fürstenwalde Airport
+name,Galesburg Municipal Airport,Galesburg Regional HW Timmons  Airport
+name,Gallatin Field,Bozeman Yellowstone International Airport
+name,Gamal Abdel Nasser Airport,Tobruk International Airport
+name,Gambella Airport,Gambela Airport
+name,Ganja Airport,Ganja International Airport
+name,Ganzhou Airport,Ganzhou Huangjin Airport
+name,Gao Airport,Gao International Airport
+name,Gardabya Airport,Sirt International Airport / Ghardabiya Airbase
+name,Gariep Dam Airport,Big Water Airport
+name,Gary Chicago International Airport,Gary/Chicago International Airport
+name,Gaspé (Michel-Pouliot) Airport,Michel-Pouliot Gaspé Airport
+name,Gassim Airport,Prince Naif bin Abdulaziz International Airport
+name,Gatton Campus Airport,C H Francis Airstrip
+name,Gautam Buddha Airport,Gautam Buddha International Airport
+name,Gaziantep International Airport,Gaziantep Oğuzeli International Airport
+name,Gaziemir Airport,Gaziemir Air Base
+name,Gazipaşa Airport,Gazipaşa-Alanya Airport
+name,Gelnhausen Airport,Gelnhausen Airfield
+name,General Abelardo L. Rodríguez International Airport,General Abelardo L. Rodriguez International Airport
+name,General E. Mosconi Airport,General Enrique Mosconi International Airport
+name,General Edward Lawrence Logan International Airport,Boston Logan International Airport
+name,General Ignacio P. Garcia International Airport,General Ignacio L. Pesqueira International Airport
+name,General Juan N Alvarez International Airport,General Juan N. Álvarez International Airport
+name,General Mariano Escobedo International Airport,Monterrey International Airport
+name,General Mariano Matamoros Airport,General Mariano Matamoros International Airport
+name,General Rivadeneira Airport,Carlos Concha Torres International Airport
+name,General Ulpiano Paez Airport,General Ulpiano Paez International Airport
+name,General WM J Fox Airfield,General William J Fox Airfield
+name,Geneva Cointrin International Airport,Geneva International Airport
+name,George Bush Intercontinental Houston Airport,George Bush Intercontinental Airport
+name,Georgetown Municipal Airport,Georgetown Executive Airport at Johnny Gantt Field
+name,Gerrard Smith International Airport,Charles Kirkconnell International Airport
+name,Ghadames East Airport,Ghadames Airport
+name,Ghale Morghi Airport,Qaleh Morghi Heliport
+name,Ghazvin Azadi Airport,Qazvin Azadi Airport
+name,Gießen-Lützellinden Airport,Gießen-Lützellinden Airfield
+name,Gillette Campbell County Airport,Northeast Wyoming Regional Airport
+name,Gimpo International Airport,Seoul Gimpo International Airport
+name,Gioia Del Colle Air Base,Gioia del Colle Antonio Ramirez Air Base
+name,Girona Airport,Girona-Costa Brava Airport
+name,Glasgow International Airport,Glasgow Airport
+name,Godthaab / Nuuk Airport,Nuuk International Airport
+name,Goetsenhoven Air Base,Goetsenhoven Airfield
+name,Golog Maqin Airport,Golog Maqên Airport
+name,Goloson International Airport,Golosón International Airport
+name,Gonder Airport,Gondar Airport
+name,Gostomel Airport,Hostomel Airport
+name,Gothenburg City Airport,Säve Airport
+name,Gothenburg-Landvetter Airport,Göteborg Landvetter Airport
+name,Governador Aluízio Alves International Airport,Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves International Airport
+name,Governador Jorge Teixeira de Oliveira Airport,Governador Jorge Teixeira de Oliveira International Airport
+name,Governador José Richa Airport,Governor José Richa Airport
+name,Grafenwohr Army Air Field,Grafenwöhr Army Air Field
+name,Grafton Airport,Clarence Valley Regional Airport
+name,Graulhet-Montdragon Airport,Aérodrome de Graulhet-Montdragon
+name,Greater Moncton International Airport,Greater Moncton Roméo LeBlanc International Airport
+name,Greater Rochester International Airport,Frederick Douglass Greater Rochester International Airport
+name,Greenville Spartanburg International Airport,Greenville-Spartanburg International Airport
+name,Grefrath-Niershorst Airport,Grefrath-Niershorst Airfield
+name,Grenchen Airport,Grenchen Airfield
+name,Grenoble-Isère Airport,Grenoble Alpes Isère Airport
+name,Grobnicko Polje Airport,Grobničko Polje Airfield
+name,Grosseto Air Base,Grosseto Corrado Baccarini Air Base / Grosseto Airport
+name,Grove Municipal Airport,Grove Regional Airport
+name,Großenhain Airport,Großenhain Airfield
+name,Grube Airport,Grube Airfield
+name,Grønholt Hillerød Airport,Grønholt Hillerød Airfield
+name,Gu-Lian Airport,Mohe Gulian Airport
+name,Guangyuan Airport,Guangyuan Panlong Airport
+name,Guangzhou MR Air Base,Guangzhou MR Air Base / Guanghua Airport
+name,Guarani International Airport,Guaraní International Airport
+name,Guararapes - Gilberto Freyre International Airport,Recife/Guararapes - Gilberto Freyre International Airport
+name,Guaratinguetá Airport,Edu Chaves Field
+name,Guardiamarina Zañartu Airport,Guardia Marina Zañartu Airport
+name,Guarulhos - Governador André Franco Montoro International Airport,São Paulo/Guarulhos–Governor André Franco Montoro International Airport
+name,Guasdalito Airport,Guasdualito Airport
+name,Guemar Airport,Guemar Airport - مطار قمار بالوادي
+name,Guiscriff Scaer Airport,Guiscriff Scaer Airfield
+name,Gustaf III Airport,St. Jean Airport
+name,Gvardeyskoe Air Base,Gvardeyskoye (Hvardiiske) Air Base
+name,Gwadar International Airport,Gwadar International Airport (Old)
+name,Gyumri Shirak Airport,Shirak International Airport
+name,Győr-Pér International Airport,Győr-Pér Airport
+name,Gävle Sandviken Airport,Gävle–Sandviken Airport
+name,Ha'il Airport,Hail International Airport
+name,Hachinohe Airport,JMSDF Hachinohe Air Base / Hachinohe Airport
+name,Haguenau Airport,Haguenau Airfield
+name,Haifa International Airport,Uri Michaeli Haifa International Airport
+name,Halifax / CFB Shearwater Heliport,CFB Shearwater Heliport
+name,Halle-Oppin Airport,Halle-Oppin Airfield
+name,Hallviken Airport,Hallviken Airfield
+name,Hamadan Air Base,Nojeh Air Base
+name,Hamamatsu Airport,JASDF Hamamatsu Air Base
+name,Hamburg Airport,Hamburg Helmut Schmidt Airport
+name,Hameenkyro Airport,Hämeenkyrö Airfield
+name,Hameln-Pyrmont Airport,Bad Pyrmont Airfield
+name,Hamid Karzai International Airport,Kabul International Airport
+name,Hamm-Lippewiesen Airport,Hamm-Lippewiesen Airfield
+name,Hanamaki Airport,Iwate Hanamaki Airport
+name,Hanimaadhoo Airport,Hanimaadhoo International Airport
+name,Hanko Airport,Hanko Airfield
+name,Harle Airport,Harle Airfield
+name,"Harstad/Narvik Airport, Evenes",Harstad/Narvik Airport
+name,Hasanuddin International Airport,Sultan Hasanuddin International Airport
+name,Haskovo Malevo Airport,Uzundzhovo Air Base
+name,Hassan I Airport,Laayoune Hassan I International Airport
+name,Haugesund Airport,"Haugesund Airport, Karmøy"
+name,Havre St Pierre Airport,Havre-Saint-Pierre Airport
+name,Haßfurt-Schweinfurt Airport,Haßfurt-Schweinfurt Airfield
+name,Hedlanda Airport,Hedlanda Airfield
+name,Hefei Luogang International Airport,Hefei Luogang Airport
+name,Heihe Airport,Heihe Aihui Airport
+name,Henri Coandă International Airport,Bucharest Henri Coandă International Airport
+name,Henry County Airport,Atlanta Speedway Airport
+name,Henry E Rohlsen Airport,Henry E. Rohlsen Airport
+name,Henry Post Army Air Field (Fort Sill),Henry Post Army Air Field
+name,Herat Airport,Herat - Khwaja Abdullah Ansari International Airport
+name,Hermes Quijada International Airport,Gobernador Ramón Trejo Noel International Airport
+name,Herning Airport,Herning Airfield
+name,Hierro Airport,El Hierro Airport
+name,Hikueru Atoll Airport,Hikueru Airport
+name,Hildesheim Airport,Hildesheim Airfield
+name,Hinton/Jasper-Hinton Airport,Jasper-Hinton Airport
+name,Hiroshimanishi Airport,Hiroshima Heliport
+name,Hissar Airport,Maharaja Agrasen International Airport
+name,Hodeidah International Airport,Hodeida International Airport
+name,Hodenhagen Airport,Hodenhagen Airfield
+name,Hoedspruit Air Force Base Airport,Eastgate Airport / Air Force Base Hoedspruit
+name,Hofu Airport,JASDF Hofu Airfield
+name,Hohenems-Dornbirn Airport,Hohenems-Dornbirn Airfield
+name,Hohenfels Army Air Field,Hohenfels Army Airfield
+name,Homestead ARB Airport,Homestead Air Reserve Base
+name,Hope Airport,Hope Airport / FVRD Regional Airpark
+name,Hotel Transamérica Airport,Una-Comandatuba Airport
+name,Hořovice Airport,Hořovice Airfield
+name,Hualien Airport,Hualien Chiashan Airport
+name,Huangyan Luqiao Airport,Taizhou Luqiao Airport
+name,Hubli Airport,Hubballi Airport
+name,Huesca/Pirineos Airport,Huesca-Pirineos Airport
+name,Huizhou Airport,Huizhou Pingtan Airport
+name,Humberto Delgado Airport (Lisbon Portela Airport),Lisbon Humberto Delgado Airport
+name,Huntsville International Carl T Jones Field,Huntsville International Airport
+name,Hyakuri Airport,Ibaraki Airport
+name,Héroes De Malvinas Airport,Héroes de Malvinas Airport
+name,Höxter-Holzminden Airport,Höxter-Holzminden Airfield
+name,Hüttenbusch Airport,Hüttenbusch Airfield
+name,IAR Gimbav Heliport,IAR Brașov / Airbus Helicopters Heliport
+name,Iaşi Airport,Iaşi International Airport
+name,Ibn Batouta Airport,Tangier Ibn Battuta Airport
+name,Ie Jima Airport,Iejima Airport
+name,Ie Shima Auxiliary Air Base,Iejima Auxiliary Air Base
+name,Ifrane Airport,Ifran Airport
+name,Illaga Airport,Ilaga Airport
+name,Illinois Valley Regional Airport-Walter A Duncan Field,Illinois Valley Regional Airport Walter A Duncan Field
+name,Ilo Airport,General Jorge Fernandez Maldon Airport
+name,Ilorin International Airport,General Tunde Idiagbon International Airport
+name,Immola Airport,Immola Airfield
+name,Imphal Airport,Bir Tikendrajit International Airport
+name,Imsık Airport,Bodrum-Imsık Airport
+name,In Aménas Airport,Zarzaitine - In Aménas Airport
+name,Ingeniero Ambrosio Taravella Airport,Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport
+name,Ingeniero Juan Guillermo Villasana Airport,Engineer Juan Guillermo Villasana National Airport
+name,Ioannina Airport,Ioannina King Pyrrhus National Airport
+name,Ioannis Kapodistrias International Airport,Corfu Ioannis Kapodistrias International Airport
+name,Iran Shahr Airport,Iranshahr Airport
+name,Ireland West Knock Airport,Ireland West Airport Knock
+name,Irkutsk Airport,Irkutsk International Airport
+name,Isla Mujeres Airport,Isla Mujeres National Airport
+name,Islas Malvinas Airport,Rosario Islas Malvinas International Airport
+name,Isle of Wight / Sandown Airport,Isle of Wight/Sandown Airport
+name,Istanbul Airport,İstanbul Airport
+name,Istres Le Tubé/Istres Air Base (BA 125) Airport,Istres-Le Tubé Air Base
+name,Iswahyudi Airport,Iswahjudi Air Base
+name,Itbayat Airport,Itbayat Jorge Abad Airport
+name,Itzehoe/Hungriger Wolf Airport,Itzehoe Hungriger Wolf Airfield
+name,Ivato Airport,Ivato International Airport
+name,Iwakuni Marine Corps Air Station,Iwakuni Kintaikyo Airport
+name,Iwo Jima Airport,Ioto (Iwo Jima) Airbase
+name,Ixtapa Zihuatanejo International Airport,Ixtapa-Zihuatanejo International Airport
+name,Ixtepec Airport,General Antonio Cárdenas Rodríguez National Airport / Ixtepec Air Base
+name,Izumo Airport,Izumo Enmusubi Airport
+name,Jack Edwards Airport,Jack Edwards National Airport
+name,Jackson County Reynolds Field,Jackson County Airport/Reynolds Field
+name,Jakabszállás Airport,Jakabszállás Airfield
+name,James M Cox Dayton International Airport,James M. Cox Dayton International Airport
+name,Jasper County Airport-Bell Field,Jasper County Airport Bell Field
+name,Jastarnia Airport,Jastarnia Airfield
+name,Jebel Dhana Airport,Jebel Dhanna Airport
+name,Jelenia Góra Glider Airport,Jelenia Góra Airfield
+name,Jeon Ju Airport (G-703),Jeonju (G 703) Air Base
+name,Jerusalem Airport,Jerusalem Airport Helipad
+name,Jesús Terán Paredo International Airport,Aguascalientes International Airport
+name,Jiagedaqi Airport,Daxing'anling Elunchun Airport
+name,Jiamusi Airport,Jiamusi Songjiang International Airport
+name,Jiansanjiang Airport,Jiansanjiang Shidi Airport
+name,Jiayuguan Airport,Jiayuguan International Airport
+name,Jinchuan Airport,Jinchang Jinchuan Airport
+name,Jingdezhen Airport,Jingdezhen Luojia Airport
+name,Jinhae Airbase/Airport (G-813/K-10),Jinhae Air Base
+name,Jinzhou Airport,Jinzhou Xiaolingzi Air Base
+name,Jiuhuashan Airport,Chizhou Jiuhuashan Airport
+name,Jizan Regional Airport,Jizan Regional Airport / King Abdullah bin Abdulaziz Airport
+name,Joe Foss Field Airport,Sioux Falls Regional Airport
+name,John F Kennedy International Airport,John F. Kennedy International Airport
+name,John Wayne Airport-Orange County Airport,John Wayne Orange County International Airport
+name,Joigny Airport,Joigny Airfield
+name,Joint Base Balad,Balad Southeast Airport / Joint Base Balad
+name,Jokkmokk Airport,Jokkmokk Airfield
+name,Jorge Newbery Airpark,Aeroparque Jorge Newbery
+name,Juan Casiano Airport,Guapi Airport
+name,Juan De Ayolas Airport,Juan de Ayolas National Airport
+name,Juan Manuel Galvez International Airport,Juan Manuel Gálvez International Airport
+name,Juan Mendoza Airport,Juan Mendoza International Airport
+name,Juan Santamaria International Airport,Juan Santamaría International Airport
+name,Juana Azurduy De Padilla Airport,Juana Azurduy de Padilla Air Force Base
+name,Juwata Airport,Juwata International Airport / Suharnoko Harbani AFB
+name,Jyvaskyla Airport,Jyväskylä Airport
+name,Kabri Dehar Airport,Kebri Dahar Airport
+name,Kadanwari Airport,[Duplicate] Kadanwari Airport
+name,Kaduna Airport,Kaduna International Airport
+name,Kahului Airport,Kahului International Airport
+name,Kaieteur International Airport,Kaieteur Airport
+name,Kaili Airport,Kaili Huangping Airport
+name,Kaimana Airport,Utarom Airport
+name,Kalamazoo Battle Creek International Airport,Kalamazoo/Battle Creek International Airport
+name,Kalixfors Airport,Kalixfors Airfield
+name,Kalocsa/Foktő Airport,Kalocsa-Foktő Airfield
+name,Kalundborg Airport,Kalundborg Airfield
+name,Kamenz Airport,Kamenz Airfield
+name,Kamina Base Airport,Kamina Air Base
+name,Kamishly Airport,Qamishli International Airport
+name,Kamloops Airport,Kamloops John Moose Fulton Field Regional Airport
+name,Kanas Airport,Burqin Kanas Airport
+name,Kandahar Airport,Ahmad Shah Baba International Airport
+name,Kangerlussuaq Airport,Kangerlussuaq International Airport
+name,Kankesanturai Airport,Jaffna International Airport
+name,Kanoya Airport,JMSDF Kanoya Air Base
+name,Kanpur Civil Airport,Kanpur Civil Airport (Old)
+name,Kao Airport,Kuabang Airport
+name,Kariba International Airport,Kariba Airport
+name,Karlovy Vary International Airport,Karlovy Vary Airport
+name,Karlshöfen Airport,Karlshöfen Airfield
+name,Karshi Khanabad Airport,Karshi-Khanabad Air Base
+name,Karup Airport,Midtjyllands Airport / Air Base Karup
+name,Kasane Airport,Kasane International Airport
+name,Kashgar Airport,Kashgar Laining International Airport
+name,Kassel-Calden Airport,Kassel Airport
+name,Kasteli Airport,(*)Kasteli Hellenic Air Force Base
+name,Kastner Army Heliport,Camp Zama Kastner Army Heliport
+name,Kastoria National Airport,Kastoria National Airport Aristotle
+name,Katowice International Airport,Katowice Wojciech Korfanty International Airport
+name,Kauhajoki Airport,Kauhajoki Airfield
+name,Kauhava Airport,Kauhava Airfield
+name,Kautokeino Air Base,Kautokeino Airfield
+name,Kawartha Lakes (Lindsay) Airport,Kawartha Lakes Municipal Airport
+name,Kayseri Erkilet Airport,Kayseri Erkilet International Airport
+name,Kbely Air Base,Prague–Kbely Air Base
+name,Kecskemét Airport,Kecskemét Air Base
+name,Kefallinia Airport,"Kefalonia International Airport ""Anna Pollatou"""
+name,Kegaska Airport,Kégashka Airport
+name,Kemerovo Airport,Alexei Leonov Kemerovo International Airport
+name,Kemijarvi Airport,Kemijärvi Airfield
+name,Kempegowda International Airport,Kempegowda International Airport Bengaluru
+name,Kendall-Tamiami Executive Airport,Miami Executive Airport
+name,Kenebetsu JASDF Airfield,JASDF Kenebetsu Airfield
+name,Kenitra Airport,Kenitra Air Base
+name,Kenneth Kaunda International Airport Lusaka,Kenneth Kaunda International Airport
+name,Kent International Airport,Manston Airport
+name,Kerman Airport,Ayatollah Hashemi Rafsanjani International Airport
+name,Kerrville Municipal Louis Schreiner Field,Kerrville / Kerr County Airport at Louis Schreiner Field
+name,Ketapang(Rahadi Usman) Airport,Rahadi Osman Airport
+name,Key Field,Key Field / Meridian Regional Airport
+name,Khabarovsk Airport,Khabarovsk MVL Airport
+name,Khabarovsk-Novy Airport,Khabarovsk Novy Airport
+name,Khark Island Airport,Khark Airport
+name,Khasab Air Base,Khasab Airport
+name,Khost Airport,Salerno South Airport
+name,Khudzhand Airport,Khujand International Airport
+name,Kiev Zhuliany International Airport,Igor Sikorsky Kyiv International Airport (Zhuliany)
+name,Kiikala Airport,Kiikala Airfield
+name,Kilwa Masoko Airport,Kilwa Airport
+name,Kimbe Airport,Hoskins Airport
+name,King Khaled Air Base,King Khalid Air Base
+name,King Khaled International Airport,King Khalid International Airport
+name,Kirkenes Airport (Høybuktmoen),"Kirkenes Airport, Høybuktmoen"
+name,Kirkuk Air Base,Kirkuk International Airport
+name,Kisarazu Airport,JGSDF Kisarazu Airfield
+name,Kishangarh Airport,Kishangarh Airport Ajmer
+name,Kisimayu Airport,Kismayo Airport
+name,Kisumu Airport,Kisumu International Airport
+name,Kitakyūshū Airport,Kitakyushu Airport
+name,Kitona Base Airport,Kitona Air Base
+name,Kittilä Airport,Kittilä International Airport
+name,Kjeller Airport,"Lillestrøm Airfield, Kjeller"
+name,Klaipėda Airport,Klaipėda Airfield
+name,Klaksvik Heliport,Klaksvík Heliport
+name,Klatovy Airport,Klatovy - Josef Hubáč Airfield
+name,Klietz/Scharlibbe Airport,Klietz-Scharlibbe Airfield
+name,Kokonau Airport,Kokonao Airport
+name,Kokshetau Airport,Kokshetau International Airport
+name,Kolda North Airport,Kolda Airport
+name,Komatsu Airport,Komatsu Airport / JASDF Komatsu Air Base
+name,Konarak Airport,Chabahar Konarak International Airport
+name,Konduz Airport,Kunduz Airport
+name,Kopitnari Airport,David the Builder Kutaisi International Airport
+name,Korla Airport,Korla Licheng Airport
+name,Kos Airport,"Kos International Airport ""Ippokratis"""
+name,Kostanay West Airport,Kostanay International Airport
+name,Kostomuksha Airport,Kostomuksha Airfield
+name,Kotakoli Airport,Kotakoli Airbase
+name,Kozyrevsk Airport,Kozyrevsk Heliport
+name,Košice Airport,Košice International Airport
+name,Krabi Airport,Krabi International Airport
+name,Krainiy Airport,Baikonur Krayniy International Airport
+name,Kramfors Sollefteå Airport,Kramfors-Sollefteå Höga Kusten Airport
+name,Krefeld-Egelsberg Airport,Krefeld-Egelsberg Airfield
+name,Krems Airport,Krems/Langenlois Airfield
+name,Kristiansund Airport (Kvernberget),"Kristiansund Airport, Kvernberget"
+name,Kruså-Padborg Airport,Kruså-Padborg Airfield
+name,Kubin Airport,Kubin Island Airport
+name,Kuchyňa Air Base,Malacky/Kuchyňa Air Base
+name,Kukës Airport,Kukës International Airport
+name,Kulob Airport,Kulob International Airport
+name,Kumasi Airport,Prempeh I International Airport
+name,Kunsan Air Base,Gunsan Airport / Gunsan Air Base
+name,Kununurra Airport,East Kimberley Regional (Kununurra) Airport
+name,Kuqa Airport,Kuqa Qiuci Airport
+name,Kushke Nosrat Airport,Manzariyeh Air Base
+name,Kvarkeno,Kvarkeno Airport
+name,Kymi Airport,Kymi Airfield
+name,Kyritz Airport,Kyritz Airfield
+name,Kzyl-Orda Southwest Airport,Korkyt Ata International Airport
+name,Kōchi Ryōma Airport,Kochi Ryoma Airport
+name,L'Espérance Airport,Grand Case-l'Espérance Airport
+name,L.F. Wade International International Airport,L.F. Wade International Airport
+name,La Abraq Airport,Al Abraq International Airport
+name,La Araucanía Airport,La Araucanía International Airport
+name,La Aurora Airport,La Aurora International Airport
+name,La Cerdanya Airport,La Cerdanya Airfield
+name,La Crosse Municipal Airport,La Crosse Regional Airport
+name,La Côte Airport,La Côte Airfield
+name,La Ferté Alais Airfield,Cerny-La Ferté Alais Airfield
+name,La Grand'combe Airport,La Grand'combe Airfield
+name,La Guardia Airport,LaGuardia Airport
+name,La Macaza / Mont-Tremblant International Inc Airport,Mont-Tremblant International Airport
+name,La Roche-sur-Yon Airport,La Roche-sur-Yon Les Ajoncs Airport
+name,La Rochelle-Île de Ré Airport,La Rochelle Île de Ré Airport
+name,Lac Du Bonnet Airport,Lac du Bonnet Airport
+name,Ladd AAF Airfield,Ladd Army Airfield
+name,Laghouat Airport,Laghouat - Molay Ahmed Medeghri Airport
+name,Lago Vista Tx Rusty Allen Airport,Lago Vista Texas Rusty Allen Airport
+name,Lagoa Santa Airport,Lagoa Santa Air Base
+name,Laguindingan Airport,Laguindingan International Airport
+name,Laguna de Los Patos International Airport,Colonia Laguna de Los Patos International Airport
+name,Lahti Vesivehmaa Airport,Lahti Vesivehmaa Airfield
+name,Lake Hood Airport,Lake Hood Seaplane Base
+name,Lakeland-Noble F. Lee Memorial field,Lakeland Airport Noble F Lee Memorial Field
+name,Lal Bahadur Shastri Airport,Lal Bahadur Shastri International Airport
+name,Lalibella Airport,Lalibela Airport
+name,Lamar Municipal Airport,Southeast Colorado Regional Airport
+name,Lamezia Terme Airport,Lamezia Terme Sant'Eufemia International Airport
+name,Landsberg Lech Air Base,Landsberg am Lech Air Base
+name,Landshut Airport,Landshut Airfield
+name,Landskrona Airport,Landskrona Enoch Thulins Airfield
+name,Langebaanweg Airport,Langebaanweg Air Force Base
+name,Lannion-Côte de Granit Airport,Lannion Airport
+name,Lanseria Airport,Lanseria International Airport
+name,Lanzarote Airport,César Manrique-Lanzarote Airport
+name,Lanzhou Zhongchuan Airport,Lanzhou Zhongchuan International Airport
+name,Larisa Airport,Larissa Air Base
+name,Lasham Airport,Lasham Airfield
+name,Lashenden (Headcorn) Airfield,Headcorn Aerodrome
+name,Lask Military Air Base,Łask Air Base
+name,Lauenbrück Airport,Lauenbrück Airfield
+name,Lausanne-Blécherette Airport,Lausanne la Blécherette Airport
+name,Lauterbach Airport,Lauterbach Airfield
+name,Lavan Island Airport,Lavan Airport
+name,Lawson Army Air Field (Fort Benning),Lawson Army Air Field
+name,Le Havre Octeville Airport,Le Havre-Octeville Airport
+name,Le Luc-Le Cannet Airport,Le Luc-Le Cannet Airfield
+name,Le Puy-Loudes Airport,Le Puy-Loudes Airfield
+name,Lecce Galatina Air Base,Lecce Galatina Air Base / Galatina Fortunato Cesari Airport
+name,Leczyca Military Air Base,Leźnica Wielka Air Base
+name,Leeming Airport,RAF Leeming
+name,Leer-Papenburg Airport,Flugplatz Leer-Papenburg
+name,Lefkoniko Airport,Geçitkale Airbase
+name,Leirin Airport,"Fagernes Airport, Leirin"
+name,Leon Airport,León Airport
+name,Leonard M Thompson International Airport,Leonard M. Thompson International Airport
+name,Leonardo da Vinci–Fiumicino Airport,Rome–Fiumicino Leonardo da Vinci International Airport
+name,Les Bases Airport,Marie-Galante Airport
+name,Les Cayes Airport,Antoine-Simon International Airport
+name,Lester B. Pearson International Airport,Toronto Pearson International Airport
+name,Letiště Vysoké Mýto,Vysoké Mýto Airfield
+name,Leutkirch-Unterzeil Airport,Leutkirch-Unterzeil Airfield
+name,Leverkusen Airport,Leverkusen Airfield
+name,Lhasa Gonggar Airport,Lhasa Gonggar International Airport
+name,Lianshui Airport,Huai'an Lianshui Airport
+name,Lianyungang Airport,Baitabu Air Base
+name,Libourne-Artigues-de-Lussac Airport,Libourne-Artigues-de-Lussac Airfield
+name,Licenciado Adolfo Lopez Mateos International Airport,Adolfo López Mateos International Airport
+name,Licenciado Benito Juarez International Airport,Mexico City Benito Juárez International Airport
+name,Licenciado Gustavo Díaz Ordaz International Airport,Puerto Vallarta International Airport
+name,Licenciado Manuel Crescencio Rejon Int Airport,Manuel Crescencio Rejón International Airport
+name,Licenciado Miguel de la Madrid Airport,Licenciado Miguel de la Madrid International Airport
+name,Licenciado y General Ignacio Lopez Rayon Airport,Uruapan - Licenciado y General Ignacio Lopez Rayon International Airport
+name,Lijiang Airport,Lijiang Sanyi International Airport
+name,Lille-Lesquin Airport,Lille Airport
+name,Lille/Marcq-en-Baroeul Airport,Marcq-en-Baroeul Airfield
+name,Lilongwe International Airport,Kamuzu International Airport
+name,Limon International Airport,Limón International Airport
+name,Limpopo Valley Airport,Tuli Lodge Airport
+name,Lindu Airport,Yichun Lindu Airport
+name,Linfen Qiaoli Airport,Linfen Yaodu Airport
+name,Lingling Airport,Yongzhou Lingling Airport
+name,Linkenheim Airport,Linkenheim Airfield
+name,Lintsang Airfield,Lincang Boshang Airport
+name,Linz Hörsching Airport,Linz-Hörsching Airport
+name,Liuting Airport,Qingdao Liuting International Airport
+name,Liuzhou Bailian Airport,Liuzhou Bailian Airport / Bailian Air Base
+name,Livingstone Airport,Harry Mwanga Nkumbula International Airport
+name,Ljungbyhed Airport,Ljungbyhed Airfield
+name,Llanbedr Airport,Llanbedr Airfield
+name,Lognes Emerainville Airport,Lognes Emerainville Airfield
+name,Lok Nayak Jayaprakash Airport,Jay Prakash Narayan Airport
+name,Lokichoggio Airport,Lokichogio Airport
+name,Lomé-Tokoin Airport,Lomé–Tokoin International Airport
+name,London Airport,London International Airport
+name,Long Bawan Airport,Yuvai Semaring Airport
+name,Long Beach /Daugherty Field/ Airport,Long Beach International Airport
+name,Long Island Mac Arthur Airport,Long Island MacArthur Airport
+name,Longdongbao Airport,Guiyang Longdongbao International Airport
+name,Longjia Airport,Changchun Longjia International Airport
+name,Longyan Guanzhishan Airport,Liancheng Guanzhishan Airport
+name,Lotnisko Korne,Korne Airfield
+name,Louisville International Standiford Field,Louisville Muhammad Ali International Airport
+name,Lourdes de Blanc Sablon Airport,Lourdes-de-Blanc-Sablon Airport
+name,Lovell Field,Chattanooga Metropolitan Airport (Lovell Field)
+name,Lošinj Island Airport,Lošinj Airport
+name,Lubango Airport,Lubango Mukanka International Airport
+name,Lukla Airport,Tenzing-Hillary Airport
+name,Lunéville-Croismare Airport,Lunéville-Croismare Airfield
+name,Luoyang Airport,Luoyang Beijiao Airport
+name,Luzern-Beromunster Airport,Luzern-Beromünster Airfield
+name,Luzhou Airport,Luzhou Lantian Airport
+name,Lydd Airport,Lydd London Ashford Airport
+name,Lympne Airport,RAF Lympne / Lympne Airport
+name,Lynchburg Regional Preston Glenn Field,Lynchburg Regional Airport - Preston Glenn Field
+name,Lyon-Bron Airport,Lyon Bron Airport
+name,Lyudao Airport,Lüdao Airport
+name,Lüchow-Rehbeck Airport,Lüchow-Rehbeck Airfield
+name,Lüliang Airport,Lüliang Dawu Airport
+name,Lüsse Airport,Lüsse Airfield
+name,Mac Dill Air Force Base,MacDill Air Force Base
+name,Macaé Airport,Macaé Benedito Lacerda Airport
+name,Madeira Airport,Cristiano Ronaldo International Airport
+name,Maestro Wilson Fonseca Airport,Santarém - Maestro Wilson Fonseca International Airport
+name,Mafia Island Airport,Mafia Airport
+name,"Magdeburg ""City"" Airport",Magdeburg City Airfield
+name,Mahlon Sweet Field,Eugene Airport
+name,Maimana Airport,Maymana Zahiraddin Faryabi Airport
+name,Mainz-Finthen Airport,Mainz-Finthen Airfield
+name,Majeed Bin Abdulaziz Airport,Al-Ula International Airport
+name,Makung Airport,Penghu Magong Airport
+name,Malabo Airport,Malabo International Airport
+name,Malacca Airport,Malacca International Airport
+name,Malakal Airport,Malakal International Airport
+name,Malbork Military Air Base,Malbork Królewo Air Base
+name,Malcolm McKinnon Airport,St Simons Island Airport
+name,Mali Airport,Alor Island - Mali Airport
+name,Malindi Airport,Malindi International Airport
+name,Mallam Aminu International Airport,Mallam Aminu Kano International Airport
+name,Malpensa International Airport,Milan Malpensa International Airport
+name,Malvinas Argentinas Airport,Ushuaia - Malvinas Argentinas International Airport
+name,Malé International Airport,Velana International Airport
+name,Manassas Regional Airport/Harry P. Davis Field,Washington Manassas Harry P. Davis Field
+name,Manda Airstrip,Manda Airport
+name,Mangalore International Airport,Mangaluru International Airport
+name,Mangshi Airport,Dehong Mangshi International Airport
+name,Manistee Co Blacker Airport,Manistee County Blacker Airport
+name,Marambio Base,Gustavo Marambio Airport
+name,Marburg-Schönstadt Airport,Marburg-Schönstadt Airfield
+name,March ARB Airport,March Air Reserve Base
+name,Marechal Rondon Airport,Várzea Grande–Marechal Rondon International Airport
+name,Maribor Airport,Maribor Edvard Rusjan Airport
+name,Marina Di Campo Airport,Marina di Campo Airport
+name,Marion County Brown Field,Marion County Airport - Brown Field
+name,Maritsa Airport,Maritsa Air Base
+name,Markham Airport,Toronto Markham Airport
+name,Marmande-Virazeil Airport,Marmande – Virazeil Airfield
+name,Marsa Brega Airport,Marsa al Brega Airport
+name,Martin Miguel De Guemes International Airport,Martín Miguel de Güemes International Airport
+name,Mary Airport,Mary International Airport
+name,Masirah Air Base,RAFO Masirah
+name,Massena International Richards Field,Massena International Airport Richards Field
+name,Mataveri Airport,Mataveri International Airport
+name,Matsapha Airport,Matsapha International Airport
+name,Matsumoto Airport,Shinshu-Matsumoto Airport
+name,Matsushima Air Base,JASDF Matsushima Air Base
+name,Maturín Airport,José Tadeo Monagas International Airport
+name,Maubeuge-Élesmes Airport,Maubeuge-Élesmes Airfield
+name,Maumere(Wai Oti) Airport,Frans Xavier Seda Airport
+name,Maun Airport,Maun International Airport
+name,Mauterndorf Airport,Mauterndorf Airfield
+name,Maximo Gomez Airport,Máximo Gómez Airport
+name,Maya-Maya Airport,Maya-Maya International Airport
+name,Maygatka Airport.,Sovetskaya Gavan (Maygatka) Airport
+name,Mazar I Sharif Airport,Mazar-i-Sharif International Airport
+name,Mc Allen Miller International Airport,McAllen Miller International Airport
+name,Mc Clellan Airfield,McClellan Airfield
+name,Mc Clellan-Palomar Airport,McClellan-Palomar Airport
+name,Mc Comb/Pike County Airport/John E Lewis Field,McComb-Pike County Airport / John E Lewis Field
+name,Mc Connell Air Force Base,McConnell Air Force Base
+name,Mc Cook Ben Nelson Regional Airport,McCook Ben Nelson Regional Airport
+name,Mc Minnville Municipal Airport,McMinnville Municipal Airport
+name,McCarran International Airport,Harry Reid International Airport
+name,McKinley National Park Airport,Denali National Park Airport
+name,Meaux Esbly Airport,Meaux-Esbly Airfield
+name,Medicine Hat Airport,Medicine Hat Regional Airport
+name,Megara Airport,Megara Air Base
+name,Megève Airport,Megève Altiport
+name,Meinerzhagen Airport,Meinerzhagen Airfield
+name,Meiringen Airport,Meiringen Air Base
+name,Meixian Airport,Meizhou Meixian Changgangji International Airport
+name,Mejametalana Airbase,Mejametalana Air Base
+name,Mekele Airport,Mekele Alula Aba Nega Airport
+name,Melun-Villaroche Air Base,Melun-Villaroche Airfield
+name,Memorial Field,Memorial Field Airport
+name,Memphis International Airport,Frederick W. Smith International Airport
+name,Menara Airport,Marrakesh Menara Airport
+name,Mendeleyevo Airport,Yuzhno-Kurilsk Mendeleyevo Airport
+name,Mengen-Hohentengen Airport,Mengen-Hohentengen Airfield
+name,Menkijarvi Airport,Menkijärvi Airfield
+name,Menominee Regional Airport,Menominee–Marinette Twin County Airport
+name,Mercedita Airport,Mercedita International Airport
+name,Meridian Naval Air Station,Naval Air Station Meridian / McCain Field
+name,Merowe New Airport,Merowe Airport
+name,Mersa Matruh Airport,Mersa Matruh International Airport
+name,Merseburg Airport,Merseburg Airfield
+name,Meschede-Schüren Airport,Meschede-Schüren Airfield
+name,Metropolitan Oakland International Airport,Oakland San Francisco Bay Airport
+name,Metropolitano Airport,Metropolitano International Airport
+name,Mezen Airport,Mezen Airfield
+name,Mfuwe Airport,Mfuwe International Airport
+name,Mianyang Airport,Mianyang Nanjiao Airport
+name,Midden-Zeeland Airport,Midden-Zeeland Airfield
+name,Midland International Airport,Midland International Air and Space Port
+name,Mielec Airport,Mielec Airfield
+name,Miho Yonago Airport,Yonago Kitaro Airport / JASDF Miho Air Base
+name,Mikonos Airport,Mykonos Island National Airport
+name,Mimizan Airport,Aérodrome de Mimizan
+name,Minami Torishima Airport,JMSDF Minami Torishima Air Base
+name,Minami-Daito Airport,Minamidaito Airport
+name,Minatitlán/Coatzacoalcos National Airport,Minatitlán/Coatzacoalcos International Airport
+name,Mineral Wells Airport,Mineral Wells Regional Airport
+name,Mineralnyye Vody Airport,Mineralnye Vody Airport
+name,Ministro Pistarini International Airport,Ezeiza International Airport - Ministro Pistarini
+name,Minneapolis-St Paul International/Wold-Chamberlain Airport,Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field
+name,Misawa Air Base,Misawa Airport / Misawa Air Base
+name,Missoula International Airport,Missoula Montana Airport
+name,Mitiga Airport,Mitiga International Airport
+name,Mmabatho International Airport,George Dick Montshioa Airport
+name,MoD Boscombe Down Airport,MoD Boscombe Down
+name,MoD St. Athan,MOD St Athan
+name,Mobile Airport,Bishop Airfield
+name,Modlin Airport,Warsaw Modlin Airport
+name,Mogador Airport,Essaouira-Mogador Airport
+name,Mojave Airport,Mojave Air &  Space Port
+name,Mokpo Heliport,Mokpo Air Base
+name,Molde Airport,"Molde Airport, Årø"
+name,Mollis Airport,Mollis Airfield
+name,Mombasa Moi International Airport,Moi International Airport
+name,Monseñor Óscar Arnulfo Romero International Airport,El Salvador International Airport Saint Óscar Arnulfo Romero y Galdámez
+name,Montauban Airport,Aérodrome Morin - Védrines
+name,Monte Dourado Airport,Monte Dourado - Serra do Areão Airport
+name,Monterey Peninsula Airport,Monterey Regional Airport
+name,Montluçon-Domérat Airport,Montluçon-Domérat Airfield
+name,Montreal International (Mirabel) Airport,Montreal Mirabel International Airport
+name,Montréal / Saint-Hubert Airport,Montréal / Saint-Hubert Metropolitan Airport
+name,Moorea Airport,Moorea Temae Airport
+name,Mopah Airport,Mopah International Airport
+name,Morgantown Municipal Walter L. Bill Hart Field,Morgantown Municipal Airport Walter L. (Bill) Hart Field
+name,Moron Airport,Morón Airport
+name,Morrisville Stowe State Airport,Morrisville-Stowe State Airport
+name,Moses Kilangin Airport,Mozes Kilangin Airport
+name,Mosjøen Airport (Kjærstad),"Mosjøen Airport, Kjærstad"
+name,Moulins-Montbeugny Airport,Moulins-Montbeugny Airfield
+name,Mount Pleasant Airport,Mount Pleasant Airport / RAF Mount Pleasant
+name,Mount Weld Airport,Granny Smith Airport
+name,Mt Pleasant Regional-Faison field,Mount Pleasant Regional Airport Faison Field
+name,Muchowiec Airport,Katowice-Muchowiec Airfield
+name,Muhammad Salahuddin Airport,Sultan Muhammad Salahuddin Airport
+name,Mukalla International Airport,Riyan International Airport
+name,Muret-Lherm Airport,Aérodrome de Muret - Lherm
+name,Murmansk Airport,Emperor Nicholas II Murmansk Airport
+name,Mutiara Airport,Mutiara - SIS Al-Jufrie Airport
+name,Mwanza Airport,Mwanza International Airport
+name,Myachkovo Airport,Myachkovo Airfield
+name,Mykolaiv International Airport,Mykolaiv International Airport [CLOSED]
+name,Málaga Airport,Málaga-Costa del Sol Airport
+name,Mário Pereira Lopes–São Carlos Airport,Mário Pereira Lopes–São Carlos International Airport
+name,Mâcon-Charnay Airport,Mâcon-Charnay Airfield
+name,Münster-Telgte Airport,Münster-Telgte Airfield
+name,Mărculeşti International Airport,Mărculești Air Base
+name,NAS Fort Worth JRB/Carswell Field,NAS Fort Worth JRB / Carswell Field
+name,Na-San Airport,Na San Airport
+name,Nabern/Teck Airport,Nabern-Teck Airfield
+name,Nabire Airport,Old Nabire Airport
+name,Nacala Airport,Nacala International Airport
+name,Nador International Airport,Nador Al Aaroui International Airport
+name,Nadzab Airport,Nadzab Tomodachi International Airport
+name,Nagoya Airport,Nagoya Airport / JASDF Komaki Air Base
+name,Nagurskoye,Nagurskoye Airfield
+name,Nakhchivan Airport,Nakhchivan International Airport
+name,Namangan Airport,Namangan International Airport
+name,Namibe Airport,Welwitschia Mirabilis International Airport
+name,Namsos Høknesøra Airport,Namsos Airport
+name,Nanaimo Harbour Water Airport,Nanaimo Harbour Water Aerodrome
+name,Nanchong Airport,Nanchong Gaoping Airport
+name,Nangis-Les Loges Airport,Nangis-Les Loges Aerodrome
+name,Nanjing Lukou Airport,Nanjing Lukou International Airport
+name,Nannhausen Airport,Nannhausen Airfield
+name,Nanning Wuxu Airport,Nanning Wuxu International Airport
+name,Nanyuki Airport,Nanyuki Civil Airport
+name,Narsaq Kujalleq Heliport,Narsarmijit Heliport
+name,Nasa Shuttle Landing Facility Airport,Space Florida Launch and Landing Facility
+name,Nashik Airport,Nashik International Airport
+name,Naval Station Mayport (Admiral David L. Mcdonald Field),Naval Station Mayport / Admiral David L McDonald Field
+name,Navoi Airport,Navoi International Airport
+name,Naxos Airport,Naxos Island National Airport
+name,Naypyidaw Airport,Nay Pyi Taw International Airport
+name,Nea Anchialos Airport,Nea Anchialos National Airport
+name,Nejran Airport,Najran Domestic Airport
+name,Neubrandenburg Airport,Neubrandenburg Trollenhagen Airport
+name,Neuburg AFB,Neuburg Air Base
+name,Neuchatel Airport,Neuchâtel Airfield
+name,Neustadt-Glewe Airport,Neustadt-Glewe Airfield
+name,New Castle Airport,Wilmington Airport
+name,New Castle Henry Co. Municipal Airport,New Castle-Henry County Municipal Airport
+name,New Century Aircenter Airport,New Century AirCenter Airport
+name,New Islamabad International Airport,Islamabad International Airport
+name,New River MCAS /H/ /Mccutcheon Fld/ Airport,MCAS New River / McCutcheon Field
+name,Newquay Cornwall Airport,Cornwall Airport Newquay
+name,Ngurah Rai (Bali) International Airport,Denpasar I Gusti Ngurah Rai International Airport
+name,Niederoeblarn Airport,Niederöblarn Airfield
+name,Nienburg-Holzbalge Airport,Nienburg-Holzbalge Airfield
+name,Nieuw Nickerie Airport,Nieuw Nickerie - Major Henk Fernandes Airport
+name,Niort-Souché Airport,Niort - Marais Poitevin Airport
+name,Nis Airport,Niš Constantine the Great Airport
+name,Nittenau-Bruck Airport,Nittenau-Bruck Airfield
+name,Nizhneangarsk Airport,Nizhneangarsk International Airport
+name,Nizhny Novgorod Strigino International Airport,Nizhny Novgorod / Strigino International Airport
+name,Nop Goliat Airport,Nop Goliat Dekai Airport
+name,Nordborg Flyveplads,Nordborg Pøl Airfield
+name,Nordholz Naval Airbase,Sea-Airport Cuxhaven/Nordholz / Nordholz Naval Airbase
+name,Norilsk-Alykel Airport,Alykel International Airport
+name,Norman Y. Mineta San Jose International Airport,Mineta San Jose International Airport
+name,North Lakhimpur Airport,Lilabari North Lakhimpur Airport
+name,North Weald Airport,North Weald Airfield
+name,Northeim Airport,Northeim Airfield
+name,Northern Maine Regional Airport at Presque Isle,Presque Isle International Airport
+name,Northwest Arkansas Regional Airport,Northwest Arkansas National Airport
+name,Norwich International Airport,Norwich Airport
+name,Noshahr Airport,Nowshahr Airport
+name,Noto Airport,Noto Satoyama Airport
+name,Nottingham Airport,Nottingham City Airport
+name,Nova Lisboa Airport,Albano Machado Airport
+name,Novi Ligure Airport,Novi Ligure Eugenio Mossi Airfield
+name,Novosibirsk North Airport,Gorodskoy Aeroport Airfield
+name,Nowra Airport,Naval Air Station Nowra - HMAS Albatross
+name,Nuevo Casas Grandes Airport,Aeropuerto Municipal de Nuevo Casas Grandes
+name,Nukus Airport,Nukus International Airport
+name,Nummela Airport,Nummela Airfield
+name,Ny-Ålesund Airport (Hamnerabben),"Ny-Ålesund Airport, Hamnerabben"
+name,Nyingchi Airport,Nyingchi Mainling Airport
+name,Nypari Airport,Nyapari Airport
+name,Nyutabaru Airport,JASDF Nyūtabaru Air Base
+name,Nyíregyháza Airport,Nyíregyháza Airfield
+name,Nötsch Im Gailtal Airport,Nötsch im Gailtal Airfield
+name,OR Tambo International Airport,O.R. Tambo International Airport
+name,Oakey Airport,Oakey Army Aviation Centre
+name,Obando Airport,Obando Cesar Gaviria Trujillo Airport
+name,Obermehler-Schlotheim Airport,Obermehler-Schlotheim Airfield
+name,Oberschleißheim Airfield,Schleissheim Airfield
+name,Ocaña Airport,Ocaña Airfield
+name,Odense Airport,Odense Hans Christian Andersen Airport
+name,Odessa International Airport,Odesa International Airport
+name,Oerlinghausen Airport,Oerlinghausen Airfield
+name,Ohio University Snyder Field,Ohio University Airport
+name,Okadama Airport,Sapporo Okadama Airport
+name,Okayama Airport,Okayama Momotaro Airport
+name,Oki Airport,Oki Global Geopark Airport
+name,Okierabu Airport,Okinoerabu Airport
+name,Oksywie Military Air Base,Oksywie Air Base / Gdynia-Kosakowo Airfield
+name,Old Arctic Bay Airport,Arctic Bay Airport
+name,Old Rhinebeck Airport,Old Rhinebeck Aerodrome
+name,Olhos D`água Airport,Frederico Carlos Müller Airport
+name,Olten Airport,Olten Airfield
+name,Omboue Hopital Airport,Omboue Hospital Airport
+name,Opa-locka Executive Airport,Miami-Opa Locka Executive Airport
+name,Optand Airport,Optand Airfield
+name,Orang Airport,Orang (Chongjin) Airport
+name,Ordos Ejin Horo Airport,Ordos Ejin Horo International Airport
+name,Ordu Giresun Airport,Ordu–Giresun Airport
+name,Orillia Airport,Orillia-Rama Regional Airport
+name,Orlampa Inc Airport,Orlampa Inc Airport / Fantasy of Flight
+name,Orléans-Saint-Denis-de-l'Hôtel Airport,Orléans–Saint-Denis-de-l'Hôtel Airport
+name,Orsa Airport,Orsa Airfield
+name,Osaka International Airport,Osaka Itami International Airport
+name,Oscar Machado Zuluaga Airport,Caracas Óscar Machado Zuloaga International Airport
+name,Osh Airport,Osh International Airport
+name,Oslo Lufthavn,Oslo Airport
+name,Osnabrück-Atterheide Airport,Atterheide Airfield
+name,Ostrava Leos Janáček Airport,Leoš Janáček Airport Ostrava
+name,Ouagadougou Airport,Ouagadougou Thomas Sankara International Airport
+name,Ouarzazate Airport,Ouarzazate International Airport
+name,Oued Irara Airport,Hassi Messaoud-Oued Irara Krim Belkacem Airport
+name,Outer Skerries Airport,Out Skerries Airfield
+name,Ovda International Airport,Ovda Airport
+name,Oxford (Kidlington) Airport,London Oxford Airport
+name,Ozuki Airport,Ozuki Airfield
+name,Paamiut Heliport,Paamiut Airport
+name,Padova Airport,Padova Gino Allegri Airfield
+name,Palm Beach International Airport,President Donald J. Trump International Airport
+name,Palma De Mallorca Airport,Palma de Mallorca Airport
+name,Palmdale Regional/USAF Plant 42 Airport,Palmdale Regional Airport / USAF Plant 42 Airport
+name,Palo Alto Airport of Santa Clara County,Palo Alto Airport
+name,"Paloich Airport, Heliport",Paloich Airport
+name,Paluknys Airport,Paluknys Airfield
+name,Pamiers-Les Pujols Airport,Aérodrome de Pamiers - Les Pujols
+name,Panama Pacific International Airport,Panamá Pacífico International Airport
+name,Pangkal Pinang (Depati Amir) Airport,Depati Amir Airport
+name,Paracatu Airport,Pedro Rabelo de Souza Airport
+name,Parati Airport,Paraty Airport
+name,Paris Beauvais Tillé Airport,Beauvais-Tillé airport
+name,Paris-Le Bourget Airport,Paris-Le Bourget International Airport
+name,Paro Airport,Paro International Airport
+name,Parsabade Moghan Airport,Parsabad-Moghan Airport
+name,Pasir Pangaraan Airport,Tuanku Tambusai Airport
+name,Patrick Air Force Base,Patrick Space Force Base
+name,"Pattimura Airport, Ambon",Pattimura International Airport
+name,Pavlodar Airport,Pavlodar International Airport
+name,Paz De Ariporo Airport,Paz de Ariporo Airport
+name,Pdte. Carlos Ibañez del Campo Airport,President Carlos Ibáñez International Airport
+name,Peine-Eddesse Airport,Flugplatz Peine-Eddesse
+name,Penggung Airport,Cakrabhuwana  Airport
+name,Pensacola Naval Air Station/Forrest Sherman Field,Naval Air Station Pensacola Forrest Sherman Field
+name,Pensacola Regional Airport,Pensacola International Airport
+name,Penticton Airport,Penticton Regional Airport
+name,Peretola Airport,"Florence Airport, Peretola"
+name,Perito Moreno Airport,Perito Moreno Jalil Hamer Airport
+name,Person County Airport,Raleigh Regional Airport at Person County
+name,Pertominsk Airport,Pertominsk Airstrip
+name,Pescara International Airport,Abruzzo Airport
+name,Peshawar International Airport,Bacha Khan International Airport
+name,Peski Airport,Peski Airfield
+name,Petawawa Airport,Petawawa Heliport
+name,Peterborough Airport,Peterborough Regional Airport
+name,Petropavlosk South Airport,Petropavl International Airport
+name,Phillip Island Airport,Phillip Island Heliport
+name,Phoenix-Mesa-Gateway Airport,Mesa Gateway Airport
+name,Phu Bai Airport,Phu Bai International Airport
+name,Phu Quoc International Airport,Phú Quốc International Airport
+name,Pierre Van Ryneveld Airport,Upington Airport
+name,Pierrefonds Airport,Saint-Pierre Pierrefonds Airport
+name,Piikajarvi Airport,Piikajarvi Airfield
+name,Pike County-Hatcher Field,Pike County Airport Hatcher Field
+name,Piloto Civil N. Fernández Airport,Piloto Civil Norberto Fernández International Airport
+name,Pingtung North Airport,Pingtung Air Force Base North
+name,Pingtung South Airport,Pingtung Air Force Base
+name,Piteå Airport,Piteå Airfield
+name,Pitt Greenville Airport,Pitt-Greenville Airport
+name,Pitt Meadows Airport,Pitt Meadows Regional Airport
+name,Plan De Guadalupe International Airport,Plan de Guadalupe International Airport
+name,Playa De Oro International Airport,Playa de Oro International Airport
+name,Plácido de Castro Airport,Rio Branco-Plácido de Castro International Airport
+name,Podgorica Airport,Podgorica Airport / Podgorica Golubovci Airbase
+name,Point Salines International Airport,Maurice Bishop International Airport
+name,Pointe Noire Airport,Antonio Agostinho-Neto International Airport
+name,Pointe-à-Pitre Le Raizet,Maryse Condé International Airport
+name,Pokhara Airport,Pokhara Domestic Airport
+name,Pont Sur Yonne Airfield,Pont-sur-Yonne Airfield
+name,Ponta Pelada Airport,Ponta Pelada Airport / Manaus Air Base
+name,Pontarlier Airport,Pontarlier Airfield
+name,Ponte de Sor Airport,Aeródromo Municipal de Ponte de Sor
+name,Pontivy Airport,Pontivy Airfield
+name,Pontoise - Cormeilles-en-Vexin Airport,Pontoise-Cormeilles Aerodrome
+name,Port Bouet Airport,Félix-Houphouët-Boigny International Airport
+name,Port Elizabeth Airport,Chief Dawid Stuurman International Airport
+name,Port Gentil Airport,Port Gentil International Airport
+name,Port Menier Airport,Port-Menier Airport
+name,Port O'Connor Private Heliport,Port O'Connor Private Airport
+name,Port Said Airport,Port Said International Airport
+name,Porta Westfalica Airport,Porta Westfalica Airfield
+name,Portland International Jetport Airport,Portland International Jetport
+name,Porto Seguro Airport,Porto Seguro International Airport
+name,Portoroz Airport,Portorož Airport
+name,Portsmouth International at Pease Airport,Portsmouth International Airport at Pease
+name,Praia International Airport,Nelson Mandela International Airport
+name,Prainha Airport,Apuí Airport
+name,Praslin Airport,Praslin Island Airport
+name,Pratica Di Mare Air Base,Pratica di Mare Air Base
+name,Prefeito Doutor João Silva Filho Airport,Parnaíba - Prefeito Doutor João Silva Filho International Airport
+name,Presidente General Don Oscar D. Gestido International Airport,Pres. Gral. Óscar D. Gestido Binational Airport
+name,Presidente Juscelino Kubistschek International Airport,Presidente Juscelino Kubitschek International Airport
+name,Presidente Néstor Kirchner Regionsl Airport,Presidente Néstor Kirchner Regional Airport
+name,Presidente Peron Airport,Presidente Perón International Airport
+name,Pribram Airport,Příbram Airfield
+name,Prince Abdulmohsin Bin Abdulaziz Airport,Prince Abdulmohsen Bin Abdulaziz International Airport
+name,Prince George Airport,Prince George (International) Airport
+name,Priština International Airport,Priština Adem Jashari International Airport
+name,Providenciales Airport,Providenciales International Airport
+name,Pruszcz Gdanski Air Base,Pruszcz Gdański Air Base
+name,Pskov Airport,Princess Olga Pskov International Airport
+name,Pudasjärvi Airport,Pudasjärvi Airfield
+name,Puerto Obaldia Airport,Puerto Obaldía Airport
+name,Puerto Princesa Airport,Puerto Princesa International Airport / PAF Antonio Bautista Air Base
+name,Pukarua Airport,Pukaruha Airport
+name,Pulau Tioman Airport,Tioman Airport
+name,Pullman Moscow Regional Airport,Pullman-Moscow Regional Airport
+name,Pune Airport,Pune International Airport
+name,Pyhäsalmi Airport,Pyhäsalmi Airfield
+name,Pécs-Pogány Airport,Pécs-Pogány International Airport
+name,Péronne-Saint-Quentin Airport,Péronne Saint-Quentin Airfield
+name,Qasim Airport,Dhamial Army Airbase
+name,Qingyang Airport,Qingyang Xifeng Airport
+name,Quantico MCAF /Turner field,Quantico Marine Corps Airfield / Turner Field
+name,Quatro de Fevereiro Airport,Quatro de Fevereiro International Airport
+name,Quincy Regional Baldwin Field,Quincy Regional Airport Baldwin Field
+name,Qurghonteppa International Airport,Bokhtar International Airport
+name,RAF Dishforth,Dishforth Airfield
+name,RAF Leuchars,Leuchars Station Airfield
+name,RAF Linton-On-Ouse,RAF Linton-on-Ouse
+name,RAF Ternhill,Tern Hill Airfield
+name,RAF Wattisham,Wattisham Airfield
+name,Raahe Pattijoki Airport,Raahe Pattijoki Airfield
+name,Rabah Bitat Airport,Annaba Rabah Bitat Airport
+name,Rabil Airport,Aristides Pereira International Airport
+name,Radin Inten II (Branti) Airport,Radin Inten II International Airport
+name,Radom Airport,Warsaw Radom Airport
+name,Rafael Hernandez Airport,Rafael Hernández International Airport
+name,Raipur Airport,Swami Vivekananda Airport
+name,Rakkestad Astorp Airport,Rakkestad Astorp Airfield
+name,Raleigh Durham International Airport,Raleigh-Durham International Airport
+name,Ramon Airport,Ramon International Airport
+name,Rantasalmi Airport,Rantasalmi Airfield
+name,Raron Airport,Raron Airfield
+name,Ras Lanuf Oil Airport,Ras Lanuf Airport
+name,Raton Municipal-Crews Field,Raton Municipal Airport / Crews Field
+name,Rayskala Airport,Räyskälä Airfield
+name,Reading Regional Carl A Spaatz Field,Reading Regional Airport (Carl A Spaatz Field)
+name,Rechlin-Lärz Airport,Müritz Airpark
+name,Redzikowo Air Base,Redzikowo Air Base / Słupsk-Redzikowo Airport
+name,Regensburg-Oberhub Airport,Regensburg-Oberhub Airfield
+name,Reggane Airport,Reggane Air Base
+name,Regional de Maringá - Sílvio Nane Junior Airport,Regional de Maringá - Sílvio Name Júnior Airport
+name,Región de Murcia International Airport,Region of Murcia International Airport
+name,Reichelsheim Airport,Reichelsheim Airfield
+name,Reims-Prunay Airport,Reims-Prunay Airfield
+name,Rendsburg-Schachtholm Airport,Rendsburg-Schachtholm Airfield
+name,Renner Field-Goodland Municipal Airport,Goodland Municipal Airport
+name,Repulse Bay Airport,Naujaat Airport
+name,Rerik-Zweedorf Airport,Rerik-Zweedorf Airfield
+name,Reus Air Base,Reus Airport
+name,Reykjahlíð Airport,Mývatn Airport
+name,Reykjavik Airport,Reykjavík Domestic Airport
+name,Rheine Bentlage Air Base,Rheine-Bentlage Airfield
+name,Richard Lloyd Jones Jr Airport,Tulsa Riverside Airport
+name,Rinteln Airport,Rinteln Airfield
+name,Rio Galeão – Tom Jobim International Airport,Rio de Janeiro Galeão – Tom Jobim International Airport
+name,Riverside Airport,Malelane Airport
+name,Riverton Regional Airport,Central Wyoming Regional Airport
+name,Rivolto Air Base,Udine-Rivolto Air Base
+name,Robert Gray  Army Air Field Airport,Killeen Regional Airport / Robert Gray Army Airfield
+name,Robin Hood Doncaster Sheffield Airport,Doncaster Sheffield Airport
+name,Rock Sound Airport,Rock Sound International Airport
+name,Rodez-Marcillac Airport,Rodez–Aveyron Airport
+name,Rogue Valley International Medford Airport,Rogue Valley International-Medford Airport
+name,Rokot Airport,Mentawai Airport
+name,Roswell International Air Center Airport,Roswell Air Center Airport
+name,Rotenburg (Wümme) Airport,Rotenburg (Wümme) Airfield
+name,Roth Airport,Roth Airfield
+name,Rothenburg/Görlitz Airport,Rothenburg/Görlitz Airfield
+name,Roudnice Airport,Roudnice nad Labem Airfield
+name,Rouen Airport,Rouen Vallée de Seine Airport
+name,Royal Marines Base Chivenor Airport,Royal Marines Base Chivenor
+name,Rum Cay Airport,Rum Cay International Airport
+name,Rurenabaque Airport,Rurrenabaque Airport
+name,Rustaq Airport,Mussanah Airport
+name,Saanen Airport,Saanen Airfield
+name,Saarmund Airport,Saarmund Airfield
+name,Sabadell Airport,Sabadell Airfield
+name,Sabiha Gökçen International Airport,Istanbul Sabiha Gökçen International Airport
+name,Sacheon Air Base/Airport,Sacheon Airport / Sacheon Air Base
+name,Saertu Airport,Daqing Sartu Airport
+name,Saga Airport,Kyushu Saga International Airport
+name,Saint-Affrique-Belmont Airport,Saint-Affrique-Belmont Airfield
+name,Saint-Dizier-Robinson (BA 113) Air Base,Saint-Dizier – Robinson Air Base
+name,Saint-Flour-Coltines Airport,Saint-Flour-Coltines Airfield
+name,Saint-Girons-Antichan Airport,Aérodrome de Saint-Girons - Antichan
+name,Saki Air Base,Saky Air Base
+name,Salalah Airport,Salalah International Airport
+name,Saldanha /Vredenburg Airport,Saldanha/Vredenburg Airport
+name,Salem Municipal Airport/McNary Field,Salem-Willamette Valley Airport/McNary Field
+name,Salgado Filho Airport,Porto Alegre-Salgado Filho International Airport
+name,Salzgitter-Drütte Airport,Salzgitter-Drütte Airfield
+name,Sam Mbakwe International Airport,Sam Mbakwe International Cargo Airport
+name,Sam Ratulangi Airport,Sam Ratulangi International Airport
+name,Samandıra Air Base,İstanbul Samandıra Army Air Base
+name,Samarkand Airport,Samarkand International Airport
+name,Samedan Airport,Engadin Airport
+name,Sampit(Hasan) Airport,Sampit (H.Asan) Airport
+name,Samsun Çarşamba Airport,Samsun-Çarşamba Airport
+name,Samsø Airport,Samsø Airfield
+name,Samui Airport,Samui International Airport
+name,San Antonio De Los Banos Airport,San Antonio de los Baños Airfield
+name,San Antonio Del Tachira Airport,Juan Vicente Gómez International Airport
+name,San Carlos De Bariloche Airport,Teniente Luis Candelaria International Airport
+name,San Cristobal de las Casas Airport,San Cristóbal de las Casas National Airport
+name,San Fernando De Apure Airport,San Fernando de Apure Las Flecheras National Airport
+name,San Julian Air Base,San Julián Air Base
+name,San Luis Valley Regional Bergman Field,San Luis Valley Regional Airport/Bergman Field
+name,San Nicolas De Bari Airport,San Nicolás de Bari Airport
+name,San Salvador Airport,San Salvador International Airport
+name,San Vito De Java Airport,San Vito de Java Airport
+name,Sana'a International Airport,Sanaa International Airport
+name,Sandane Airport (Anda),"Sandane Airport, Anda"
+name,Sandnessjøen Airport (Stokka),"Sandnessjøen Airport, Stokka"
+name,Sanggata/Sangkimah Airport,Sangkimah Airport
+name,Saniat R'mel Airport,Sania Ramel Airport
+name,Santa Bárbara del Zulia Airport,Miguel Urdaneta Fernández Airport
+name,Santa Cruz del Quiche Airport,Quiché Airport
+name,Santa Elena de Uairen Airport,Santa Elena de Uairén Airport
+name,Santa Genoveva Airport,Santa Genoveva International Airport
+name,Santa Maria Pub/Capt G Allan Hancock Field,Santa Maria Public Airport Captain G Allan Hancock Field
+name,Santa Rosa International Airport,Santa Rosa - Artillery Colonel Victor Larrea International Airport
+name,Santander Airport,Seve Ballesteros-Santander Airport
+name,Santiago de Compostela Airport,Santiago-Rosalía de Castro Airport
+name,Santorini Airport,Santorini International Airport
+name,Saransk Airport,Saransk International Airport
+name,Saravane Airport,Salavan Airport
+name,Sardar Vallabhbhai Patel International Airport,Sardar Vallabh Patel International Airport
+name,Sarzana-Luni Air Base,Sarzana-Luni Bartolomeo Arrigoni Airport
+name,Satu Mare Airport,Satu Mare International Airport
+name,Saulieu Liernais Airfield,Saulieu-Liernais Airfield
+name,Saumur-Saint-Florent Airport,Aérodrome de Saumur - Saint-Florent
+name,Sawyer International Airport,Marquette Sawyer Regional Airport
+name,Sayun International Airport,Seiyun Hadhramaut International Airport
+name,Sazená Airport,Sazená Airfield
+name,Saïss Airport,Fes Saïss International Airport
+name,Saúl Airport,Saül Airport
+name,Schwerin Parchim Airport,Schwerin Parchim International Airport
+name,Schönhagen Airport,Schönhagen Airfield
+name,Seattle Tacoma International Airport,Seattle–Tacoma International Airport
+name,Segeletz Airport,Sonderlandeplatz Segeletz
+name,Sei Bati Airport,Raja Haji Abdullah Airport
+name,Selanpaa Airport,Selanpaa Airfield
+name,Selayar/Aroepala Airport,Selayar - Haji Aroeppala Airport
+name,Semipalatinsk Airport,Semei International Airport
+name,Semur En Auxois Airfield,Semur-en-Auxois Airfield
+name,Sentani International Airport,Dortheys Hiyo Eluay International Airport
+name,Seppe Airfield,Breda International Airport
+name,Seunagan Airport,Cut Nyak Dhien Airport
+name,Severo-Eniseysk Airport,Severo-Yeniseysk Airport
+name,Sevilla Airport,Seville Airport
+name,Seymour Airport,Seymour Galapagos Ecological Airport
+name,Shah Mokhdum Airport,Shah Makhdum Airport
+name,Shahid Asyaee Airport,Shahid Asiyaee Airport
+name,Shahid Vatan Pour Air Base,Shahid Vatanpour Army Air Base
+name,Shahroud Airport,Shahrud International Airport
+name,Shanhaiguan Airport,Qinhuangdao Shanhaiguan Airport
+name,Shark El Oweinat International Airport,El Owainat East International Airport
+name,Sharurah Airport,Sharurah Domestic Airport
+name,Shaxian Airport,Sanming Shaxian Airport
+name,Sheffield City Heliport,Sheffield City Airport
+name,Sheikh ul Alam Airport,Srinagar International Airport
+name,Sheppard Air Force Base-Wichita Falls Municipal Airport,Wichita Falls Municipal Airport / Sheppard Air Force Base
+name,Sherburn-In-Elmet Airfield,Sherburn-in-Elmet Airfield
+name,Shigatse Air Base,Xigaze Peace Airport / Shigatse Air Base
+name,Shijiazhuang Daguocun International Airport,Shijiazhuang Zhengding International Airport
+name,Shimofusa Airport,JMSDF Shimofusa Air Base
+name,Shindand Airport,Shindand Air Base
+name,Shirdi Airport,Shirdi International Airport
+name,Shizuhama Airport,JASDF Shizuhama Air Base
+name,Shobdon Aerodrome,Shobdon Airfield
+name,Shoreham Airport,Brighton City Airport
+name,Shubuling Airport,Linyi Qiyang Airport
+name,Shymkent Airport,Shymkent International Airport
+name,Sialkot Airport,Sialkot International Airport
+name,Sidi Ahmed Air Base,Bizerte Sidi Ahmed Air Base
+name,Sidney Municipal-Lloyd W Carr Field,Sidney Municipal Airport Lloyd W Carr Field
+name,Sierra Maestra Airport,Sierra Maestra International Airport
+name,Sierra Vista Municipal Libby Army Air Field,Sierra Vista Municipal Airport / Libby Army Air Field
+name,Sihanoukville International Airport,Sihanouk International Airport
+name,Sintang(Susilo) Airport,Susilo Airport
+name,Sioux Gateway Col. Bud Day Field,Sioux Gateway Airport / Brigadier General Bud Day Field
+name,Sir Abubakar Tafawa Balewa International Airport,Sir Abubakar Tafawa Balewa Bauchi State International Airport
+name,Sir Grantley Adams International Airport,Grantley Adams International Airport
+name,Sirri Island Airport,Siri Airport
+name,Skardu Airport,Skardu International Airport
+name,Skopje Alexander the Great Airport,Skopje International Airport
+name,Skå-Edeby Airport,Skå-Edeby Airfield
+name,Sleap Airport,Sleap Airfield
+name,Slovenj Gradec Airport,Slovenj Gradec Airfield
+name,Snohomish County (Paine Field) Airport,Seattle Paine Field International Airport
+name,Sobral Airport,Sobral Public Airport
+name,Socotra International Airport,Socotra Airport
+name,Sogndal Airport,"Sogndal Airport, Haukåsen"
+name,Sohag International Airport,Suhaj International Airport
+name,Sohar Airport,Suhar International Airport
+name,Sokcho Airport,Sokcho (Mulchi Airfield) (G-407/K-50) Airport
+name,Son Bonet Airport,Son Bonet Airfield
+name,Sortavala Airport,Sortavala Airstrip
+name,Soummam Airport,Soummam–Abane Ramdane Airport
+name,South Arkansas Regional At Goodwin Field,South Arkansas Regional Airport at Goodwin Field
+name,South Bend Regional Airport,South Bend International Airport
+name,South Naknek Nr 2 Airport,South Naknek Number 2 Airport
+name,South Pole Station Airport,Amundsen–Scott South Pole Station Airport
+name,Southeast Texas Regional Airport,Jack Brooks Regional Airport
+name,Southend Airport,London Southend Airport
+name,Southport Airport,Portage-la-Prairie / Southport Airport
+name,Spa (la Sauvenière) Airfield,Spa-La Sauvenière Airfield
+name,Sparti Airport,Sparti Airfield
+name,Speck-Fehraltorf Airport,Speck-Fehraltorf Airfield
+name,Split Airport,Split Saint Jerome Airport
+name,Spremberg-Welzow Airport,Spremberg-Welzow Airfield
+name,Sri Guru Ram Dass Jee International Airport,Sri Guru Ram Das Ji International Airport
+name,Srr Ahmadu Bello International Airport,Sir Ahmadu Bello International Airport
+name,St Angelo Airport,Enniskillen/St Angelo Airport
+name,St Catherine International Airport,Saint Catherine International Airport
+name,St Cloud Regional Airport,Saint Cloud Regional Airport
+name,St Florentin Cheu Airfield,Saint-Florentin - Chéu Airfield
+name,St Gallen Altenrhein Airport,Sankt Gallen Altenrhein Airport
+name,St George Municipal Airport,St George Regional Airport
+name,St Georges Airport,Saint-Georges Airport
+name,St Leonard Airport,Saint-Léonard Airport
+name,St Louis Lambert International Airport,St. Louis Lambert International Airport
+name,St Lucie County International Airport,Treasure Coast International Airport
+name,St Paul Downtown Holman Field,Saint Paul Downtown Holman Field
+name,St Petersburg Clearwater International Airport,St. Petersburg Clearwater International Airport
+name,St Pierre Airport,Saint-Pierre Pointe-Blanche Airport
+name,St Stephan Airport,Sankt Stephan Airfield
+name,St. Helena Airport,Saint Helena International Airport
+name,St. Johann In Tirol Airport,Sankt Johann Airfield
+name,St. Michaelisdonn Airport,Sankt Michaelisdonn Airfield
+name,St. Peter-Ording Airport,Sankt Peter-Ording Airport
+name,Stade Airport,Stade Airfield
+name,Stadtlohn-Vreden Airport,Stadtlohn-Vreden Airfield
+name,Stafsberg Airport,"Hamar Lufthavn, Stavsberg"
+name,Stary Oskol Airport,Stary Oskol Airfield
+name,Stauning Airport,Stauning Vestjylland  Airport
+name,Stavanger Airport Sola,"Stavanger Airport, Sola"
+name,Stendal-Borstel Airport,Stendal-Borstel Airfield
+name,Stepanakert Air Base,Khojaly Airport
+name,Stephenville Airport,Stephenville Dymond International Airport
+name,Stewart International Airport,New York Stewart International Airport
+name,Stockerau Airport,Stockerau Airfield
+name,Stokmarknes Skagen Airport,"Stokmarknes Airport, Skagen"
+name,Stord Airport,"Stord Airport, Sørstokken"
+name,Strausberg Airport,Strausberg Airfield
+name,Suai Airport,"Commander in Chief of FALINTIL, Kay Rala Xanana Gusmão, International Airport"
+name,Subic Bay International Airport,Subic Bay International Airport / Naval Air Station Cubi Point
+name,Suceava Stefan cel Mare Airport,Suceava Ștefan cel Mare International Airport
+name,Suffield Heliport,Canadian Forces Base Suffield Heliport
+name,Sukhumi Dranda Airport,Vladislav Ardzinba Sukhum International Airport
+name,Sukkur Airport,Begum Nusrat Bhutto International Airport Sukkur
+name,Sulayel Airport,As-Sulayyil Airport
+name,Sulaymaniyah International Airport,Jalal Talabani International Airport
+name,Sultan Aji Muhamad Sulaiman Airport,Sultan Aji Muhammad Sulaiman Sepinggan International Airport
+name,Sultan Khairun Babullah Airport,Sultan Babullah Airport
+name,Sultan Syarif Kasim Ii (Simpang Tiga) Airport,Sultan Syarif Kasim II International Airport / Roesmin Nurjadin AFB
+name,Sumbawa Besar Airport,Sultan Muhammad Kaharuddin III Airport
+name,Supadio Airport,Supadio International Airport
+name,Surat Airport,Surat International Airport
+name,Surgut Airport,Surgut International Airport
+name,Sussex County Airport,Delaware Coastal Airport
+name,Suwałki Airport,Suwałki Airfield
+name,Svolvær Helle Airport,"Svolvær Airport, Helle"
+name,Swakopmund Airport,Swakopmund Municipal Aerodrome
+name,Syamsudin Noor Airport,Syamsudin Noor International Airport
+name,Szczecin-Dąbie Airport,Szczecin-Dąbie Airfield
+name,"Szczecin-Goleniów ""Solidarność"" Airport",Solidarity Szczecin–Goleniów Airport
+name,Szentkirályszabadja Airport,Szentkirályszabadja Airfield
+name,Sármellék International Airport,Hévíz–Balaton Airport
+name,São Jacinto Airport,São Jacinto Airfield
+name,São Miguel do Oeste Airport,São Miguel do Oeste Hélio Wasum Airport
+name,São Pedro Airport,Cesaria Evora International Airport
+name,São Pedro da Aldeia Airport,Tenente Jorge Henrique Möller Airport
+name,Ta'izz International Airport,Taiz International Airport
+name,Tabarka 7 Novembre Airport,Tabarka-Aïn Draham International Airport
+name,Tabatinga Airport,Tabatinga International Airport
+name,Tabuk Airport,Prince Sultan bin Abdulaziz International Airport
+name,Tacheng Airport,Tacheng Qianquan Airport
+name,Tafaraoui Airport,Oran Tafraoui Airport
+name,Taichung Airport,Taichung Shuinan Airport
+name,Taichung Ching Chuang Kang Airport,Taichung International Airport / Ching Chuang Kang Air Base
+name,Tainan Airport,Tainan International Airport / Tainan Air Base
+name,Taipei Songshan Airport,Taipei Songshan International Airport
+name,Taiping Airport,Harbin Taiping International Airport
+name,Taiyuan Wusu Airport,Taiyuan Wusu International Airport
+name,Tajima Airport,Konotori Tajima Airport
+name,Takhli Airport,Takhli Royal Thai Air Force Base
+name,Tallahassee Regional Airport,Tallahassee International Airport
+name,Tamale Airport,Yakubu Tali International Airport
+name,Tamuin Airport,Tamuín National Airport
+name,Tanjore Air Force Base,Thanjavur Air Force Station
+name,Tanna Airport,Whitegrass Airport
+name,Taoxian Airport,Shenyang Taoxian International Airport
+name,"Taranto-Grottaglie ""Marcello Arlotta"" Airport",Taranto-Grottaglie Marcello Arlotta Airport
+name,Taraz Airport,Taraz International Airport
+name,Tarempa Airport,Matak Airport
+name,Tarin Kowt Airport,Tarinkot Airport
+name,Tashkent East Airport,Tashkent-Humo International Airport
+name,Tateyama Airport,JMSDF Tateyama Air Base
+name,Taura Airport,Taura Air Base
+name,Tautii Magheraus Airport,Maramureș International Airport
+name,Ta’if Regional Airport,Taif International Airport
+name,Tehuacan Airport,Tehuacán National Airport
+name,Teisko Airport,Teisko Airfield
+name,Temindung Airport,Samarinda Temingdun Airport
+name,Tenerife Norte Airport,Tenerife Norte-Ciudad de La Laguna Airport
+name,Tenerife South Airport,Tenerife Sur Airport
+name,Teniente Benjamin Matienzo Airport,Teniente Benjamín Matienzo International Airport
+name,Teniente Col Carmelo Peralta Airport,Lieutenant Colonel Carmelo Peralta National Airport
+name,Teniente Coronel Luis a Mantilla Airport,Lieutenant Colonel Luis A. Mantilla International Airport
+name,Teniente FAP Jaime A De Montreuil Morales Airport,FAP Lieutenant Jaime Andres de Montreuil Morales Airport
+name,Teniente Rodolfo Marsh Martin Base,Teniente Rodolfo Marsh Martin Airport
+name,Terlet Glider Field,Terlet Glidersite
+name,Texarkana Regional Webb Field,Texarkana Regional Airport (Webb Field)
+name,Texel Airfield,Texel International Airport
+name,Thalmässing-Waizenhofen Airport,Thalmässing-Waizenhofen Airfield
+name,The Florida Keys Marathon Airport,Florida Keys Marathon International Airport
+name,Theodore Francis Green State Airport,Rhode Island T. F. Green International Airport
+name,Thornhill Air Base,Josiah Tungamirai Air Force Base
+name,Thorshofn Airport,Þórshöfn Airport
+name,Thule Air Base,Pituffik Space Base
+name,Thun Airport,Thun Airfield
+name,Thunder Bay Airport,Thunder Bay International Airport
+name,Timbuktu Airport,Tombouktou Airport
+name,Timişoara Traian Vuia Airport,Timișoara Traian Vuia International Airport
+name,Tinian International Airport,Francisco Manglona Borja / Tinian International Airport
+name,Tipton Airport,Fort Meade Executive Airport
+name,Tiraspol Airport,Tiraspol Airfield
+name,Tiriós Airport,Óbidos/Tiriós Airport
+name,Tiruchirapally Civil Airport Airport,Tiruchirappalli International Airport
+name,Tirupati Airport,Tirupati International Airport
+name,Tlaxcala Airport,Estación No. 9 de la Fuerza Aérea Mexicana
+name,Toamasina Airport,Toamasina Ambalamanasy Airport
+name,Tobago-Crown Point Airport,A.N.R. Robinson International Airport
+name,Tobias Bolanos International Airport,Tobías Bolaños International Airport
+name,Tokushima Airport/JMSDF Air Base,Tokushima Awaodori Airport / JMSDF Tokushima Air Base
+name,Toledo Airport,Toledo - Luiz Dalcanale Filho Municipal Airport
+name,Toledo Express Airport,Eugene F. Kranz Toledo Express Airport
+name,Tolmachevo Airport,Novosibirsk Tolmachevo Airport
+name,Tolwin Observatory Airport,Tolhuin Lago Fagnano Airport
+name,Tomaszow Mazowiecki Military Air Base,Tomaszów Mazowiecki Military Air Base
+name,Toncontín International Airport,Toncontín Airport
+name,Topeka Regional Airport - Forbes Field,Topeka Regional Airport
+name,Torgau-Beilrode Airport,Torgau-Beilrode Airfield
+name,Toronto/Oshawa Executive Airport,Oshawa Executive Airport
+name,Torrejón Airport,Madrid–Torrejón Airport / Torrejón Air Base
+name,Tottori Airport,Tottori Sand Dunes Conan Airport
+name,Touat Cheikh Sidi Mohamed Belkebir Airport,Touat-Cheikh Sidi Mohamed Belkebir Airport
+name,Toulouse-Lasbordes Airport,Toulouse-Lasbordes Airfield
+name,Tours-Val-de-Loire Airport,Tours Val de Loire Airport
+name,Townsville Airport,Townsville Airport / RAAF Base Townsville
+name,Toyama Airport,Toyama Kitokito Airport
+name,Trail Airport,Trail Regional Airport
+name,Transilvania Târgu Mureş International Airport,Târgu Mureş Transilvania International Airport
+name,Trenčín Airport,Trenčín Airfield
+name,Tres Esquinas Air Base,Captain Ernesto Esguerra Cubides Air Base
+name,Treviso-Sant'Angelo Airport,Treviso Airport
+name,Tri-State/Milton J. Ferguson Field,Tri-State Airport / Milton J. Ferguson Field
+name,Triengen Airport,Triengen Airfield
+name,Trier-Föhren Airport,Trier-Föhren Airfield
+name,Trieste–Friuli Venezia Giulia Airport,Trieste Airport
+name,Tripolis Airport,Tripolis Air Base
+name,Trivandrum International Airport,Thiruvananthapuram International Airport
+name,"Tromsø Airport,",Tromsø Airport
+name,Trondheim Airport Værnes,"Trondheim Airport, Værnes"
+name,Truth Or Consequences Municipal Airport,Truth or Consequences Municipal Airport
+name,Tsuiki Air Field,JASDF Tsuiki Air Base
+name,Tte. Julio Gallardo Airport,Lieutenant Julio Gallardo Airport
+name,Tuktoyaktuk Airport,Tuktoyaktuk / James Gruben Airport
+name,Tulcea Airport,Tulcea Danube Delta Airport
+name,Tulip City Airport,West Michigan Regional Airport
+name,Tumut Airport,Tumut Aerodrome
+name,Tunoshna Airport,Golden Ring Yaroslavl International Airport
+name,Tunxi International Airport,Huangshan Tunxi International Airport
+name,Turkey Mountain Estates Airport,Turkey Mountain Airport
+name,Turkmenabat Airport,Türkmenabat Old Airport
+name,Turkmenbashi Airport,Turkmenbaşy International Airport
+name,Turweston Airport,Turweston Aerodrome
+name,Tuscaloosa Regional Airport,Tuscaloosa National Airport
+name,Tutow Airport,Tutow-Betriebs Airfield
+name,Tuzla Romania Airport,Tuzla Airport
+name,Twentynine Palms (Self) Airport,Twentynine Palms Strategic Expeditionary Landing Field
+name,Tórshavn/Bodanes Heliport,Boðanes Heliport
+name,Tønder Airport,Tønder Airfield
+name,U-Tapao International Airport,U-Tapao–Rayong–Pattaya International Airport
+name,Ubatuba Airport,Ubatuba Gastão Madeira State Airport
+name,Udbina Air Base,Udbina Airfield
+name,Udon Thani Airport,Udon Thani International Airport
+name,Uelzen Airport,Uelzen Airfield
+name,Uetersen/Heist Airport,Uetersen-Heist Airfield
+name,Ugolny Airport,Ugolny Yuri Ryktheu Airport
+name,Ulan-Ude Airport (Mukhino),Baikal International Airport
+name,Ulanhot Airport,Ulanhot Yilelite Airport
+name,Ulgii Mongolei Airport,Ölgii Mongolei International Airport
+name,Ulyanovsk East Airport,Ulyanovsk Vostochny Airport
+name,Umuarama Airport,Orlando de Carvalho Airport
+name,Unalaska Airport,Tom Madsen (Dutch Harbor) Airport
+name,University Park Airport,State College Regional Airport
+name,Unst Airport,Unst Airfield
+name,Uppsala Airport,Ärna Air Base
+name,Uralsk Airport,Manshuk Mametova International Airport
+name,Urbe Airport,Rome Urbe Airport
+name,Urgench Airport,Urgench International Airport
+name,Ussel-Thalamy Airport,Ussel-Thalamy Airfield
+name,Ust-Kamchatsk Airport,Ust'-Kamchatsk Airport
+name,Ust-Kamennogorsk Airport,Oskemen International Airport
+name,Utsunomiya Airport,Utsunomiya Air Field
+name,Uytash Airport,Makhachkala Uytash International Airport
+name,Uyuni Airport,Joya Andina International Airport
+name,V.C. Bird International Airport,V. C. Bird International Airport
+name,Vadodara Airport,Vadodara International Airport
+name,Vagar Airport,Vágar Airport
+name,Valan Airport,"Honningsvåg Airport, Valan"
+name,Valenciennes-Denain Airport,Valenciennes-Denain Airfield
+name,Vandenberg Air Force Base,Vandenberg Space Force Base
+name,Varaždin Airport,Varaždin Airfield
+name,Venice-Lido Airport,Venice-Lido Giovanni Nicelli Airfield
+name,Vernon Airport,Vernon Regional Airport
+name,Verona Villafranca Airport,Verona Villafranca Valerio Catullo Airport
+name,Verona-Boscomantico Airport,Verona-Boscomantico Airfield
+name,Vesoul-Frotey Airport,Vesoul-Frotey Airfield
+name,Vesthimmerlands Flyveplads,Vesthimmerland Airfield
+name,Vijayanagar Aerodrome (JSW),Jindal Vijaynagar Airport
+name,Vijayawada Airport,Vijayawada International Airport
+name,Vilhelmina Airport,Vilhelmina South Lapland Airport
+name,Villa Airport,Villa International Airport Maamigili
+name,Villacoublay-Vélizy (BA 107) Air Base,Vélizy-Villacoublay Air Base
+name,Villanova D'Albenga International Airport,Riviera Villanova d'Albenga International Airport
+name,Villefranche-Tarare Airport,Villefranche-Tarare Airfield
+name,Villeneuve-sur-Lot Airport,Villeneuve-sur-Lot Airfield
+name,Vilshofen Airport,Vilshofen Airfield
+name,Vinnytsia/Gavyryshivka Airport,Vinnytsia/Gavyryshivka International Airport
+name,Vir Savarkar International Airport,Veer Savarkar International Airport / INS Utkrosh
+name,Virden/R.J. (Bob) Andrew Field Regional Aerodrome,Virden / RJ (Bob) Andrew Field Regional Aerodrome
+name,Vishakhapatnam Airport,INS Dega Airport (visakhapatnam international airport)
+name,Vitoria/Foronda Airport,Vitoria Airport
+name,Vitória da Conquista Airport,Pedro Otacílio Figueiredo Airport
+name,Viña del mar Airport,Viña del Mar Airport
+name,Vogtareuth Airport,Vogtareuth Airfield
+name,Vohimarina Airport,Vohemar Airport
+name,Vrsar Crljenka Airport,Vrsar Crljenka Airfield
+name,Vršac International Airport,Vršac Airfield
+name,Vängsö Airport,Vängsö Airfield
+name,Vöslau Airport,Vöslau-Kottingbrunn Airfield
+name,W K Kellogg Airport,Battle Creek Executive Airport at Kellogg Field
+name,Wadi Al Dawasir Airport,Wadi Al Dawasir Domestic Airport
+name,Wagga Wagga City Airport,Wagga Wagga Airport
+name,Waiheke Reeve Airport,Waiheke Island Aerodrome
+name,Walvis Bay Airport,Walvis Bay International Airport
+name,Wang-an Airport,Wang'an Airport
+name,Wangen-Lachen Airport,Wangen-Lachen Airfield
+name,Wanxian Airport,Wanzhou Wuqiao Airport
+name,Warton Airport,Warton Aerodrome
+name,Waterloo Airport,Region of Waterloo International Airport
+name,Waynesville-St. Robert Regional Forney field,Waynesville-St. Robert Regional Airport-Forney Field
+name,Weeze Airport,Weeze (Niederrhein) Airport
+name,Weifang Airport,Weifang Nanyuan Airport
+name,Weihai Airport,Weihai Dashuibo Airport
+name,Weinheim/Bergstraße Airport,Weinheim/Bergstraße Airfield
+name,Wellesbourne Mountford Airport,Wellesbourne Mountford Airfield
+name,Wels Airport,Wels Airfield
+name,Weser-Wümme Airport,Weser-Wümme Airfield
+name,West 30th St. Heliport,West 30th Street Heliport
+name,West Georgia Regional O V Gray Field,West Georgia Regional Airport / O V Gray Field
+name,Westkapelle heliport,Westkapelle Heliport
+name,Westover ARB/Metropolitan Airport,Westover Metropolitan Airport / Westover Air Reserve Base
+name,Wevelgem Airport,Kortrijk-Wevelgem International Airport
+name,Whakatane Airport,Whakatāne Airport
+name,Whitsunday Island Airport,Shute Harbour/Whitsunday Airport
+name,Wichita Eisenhower National Airport,Wichita Dwight D. Eisenhower National Airport
+name,Wick Airport,Wick John O'Groats Airport
+name,Wilhelmshaven-Mariensiel Airport,JadeWeser Airport
+name,Wilkes Barre Scranton International Airport,Wilkes-Barre/Scranton International Airport
+name,Will Rogers World Airport,OKC Will Rogers World Airport
+name,William Creek Airport,William Creek Aerodrome
+name,William P Hobby Airport,William P. Hobby Airport
+name,Williams Field,Williams Field Skiway
+name,Williamson County Regional Airport,Veterans Airport of Southern Illinois
+name,Willoughby Lost Nation Municipal Airport,Lake County Executive Airport
+name,Willow Grove Naval Air Station/Joint Reserve Base,NAS/JRB Willow Grove
+name,Wilwal International Airport,Gerad Wilwal International Airport
+name,Windsor Airport,Windsor International Airport
+name,Wipperfürth-Neye Airport,Wipperfürth-Neye Airfield
+name,Wittmundhafen Airport,Wittmundhafen Air Base
+name,Wokal Field Glasgow International Airport,Glasgow Valley County Airport Wokal Field
+name,Wollongong Airport,Shellharbour Airport
+name,Wolter Monginsidi Airport,Haluoleo Airport
+name,Wonju/Hoengseong Air Base (K-38/K-46),Wonju Airport / Hoengseong Air Base (K-38/K-46)
+name,Wonsan Kalma International Airport,Wonsan Kalma Airport
+name,Worms Airport,Worms Airfield
+name,Wright AAF (Fort Stewart)/Midcoast Regional Airport,MidCoast Regional Airport at Wright Army Airfield
+name,Wuhu Air Base,Wuhu Wanli Airport / Wuhu Air Base
+name,Würzburg-Schenkenturm Airport,Würzburg-Schenkenturm Airfield
+name,Xingyi Airport,Xingyi Wanfenglin Airport
+name,Xining Caojiabu Airport,Xining Caojiabao International Airport
+name,Xishuangbanna Gasa Airport,Xishuangbanna Gasa International Airport
+name,Xuzhou Guanyin Airport,Xuzhou Guanyin International Airport
+name,Yakutsk Airport,Platon Oyunsky Yakutsk International Airport
+name,Yalova Airport,Yalova Air Base
+name,Yamoussoukro Airport,Yamoussoukro International Airport
+name,Yancheng Airport,Yancheng Nanyang International Airport
+name,Yaoqiang Airport,Jinan Yaoqiang International Airport
+name,Yaoundé Airport,Yaoundé Ville Airport
+name,Yasouj Airport,Yasuj Airport
+name,Yeerqiang Airport,Shache Airport
+name,Yellowknife Airport,Yellowknife International Airport
+name,Yemelyanovo Airport,Krasnoyarsk International Airport
+name,Yermolino Airport,Yermolino Air Base
+name,Yinchuan Airport,Yinchuan Helanshan Air Base
+name,Yining Airport,Ili Yining International Airport
+name,Yuma MCAS/Yuma International Airport,Yuma International Airport / Marine Corps Air Station Yuma
+name,Yuncheng Guangong Airport,Yuncheng Yanhu International Airport
+name,Yuzhno-Sakhalinsk Airport,Yuzhno-Sakhalinsk International Airport
+name,Yverdon-les-Bains Airport,Yverdon-les-Bains Airfield
+name,Zagreb Airport,Zagreb Franjo Tuđman International Airport
+name,Zapopan Airport,Zapopan Air Force Base
+name,Zaragoza Air Base,Zaragoza Airport
+name,Zell Am See Airport,Zell am See Airfield
+name,Zerbst Airport,Zerbst Airfield
+name,Zhanjiang Airport,Zhanjiang Xintang Airport
+name,Zhaotong Airport,Zhaotong Airport (Old)
+name,Zhezkazgan Airport,Zhezkazgan National Airport
+name,Zhijiang Airport,Huaihua Zhijiang Airport
+name,Zhoushan Airport,Zhoushan Putuoshan International Airport
+name,Zhoushuizi Airport,Dalian Zhoushuizi International Airport
+name,Zoersel (Oostmalle) Airfield,Oostmalle Airfield
+name,Zona da Mata Regional Airport,Presidente Itamar Franco Airport
+name,Zonguldak Airport,Zonguldak Çaycuma Airport
+name,Zumbi dos Palmares Airport,Zumbi dos Palmares International Airport
+name,[Duplicate] Giebelstadt Army Air Field,Giebelstadt Airport
+name,Ærø Airport,Ærø Airfield
+name,Çiğli Airport,Çiğli Airbase
+name,Épinal-Mirecourt Airport,Épinal Mirecourt Airport
+name,Étain-Rouvres Air Base,Lieutenant Étienne Mantoux Air Base
+name,Évora Airport,Évora Airfield
+name,Ürümqi Diwopu International Airport,Ürümqi Tianshan International Airport
+name,České Budějovice Airport,České Budějovice South Bohemian Airport
+name,Őcsény Airport,Őcsény Airfield
+name,Žilina Airport,Žilina-Dolný Hričov Airport

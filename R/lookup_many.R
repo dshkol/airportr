@@ -28,6 +28,7 @@ lookup_many <- function(input, input_type, output_type) {
     values[values %in% values[duplicated(values)]] <- NA
     selected <- which(type == column & !is.na(input))
     wanted <- if (column == "name") input[selected] else toupper(input[selected])
+    wanted <- current_value(wanted, column)
     row[selected] <- match(wanted, values)
   }
 

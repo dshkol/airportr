@@ -5,6 +5,19 @@ and fixed most of the issues in this release.
 
 ## Changes that can affect your results
 
+* The `airports` data is now based on [OurAirports](https://ourairports.com/data/),
+  which is updated every day. OpenFlights, the previous source, takes its airports from
+  there as well, but last updated them in 2019. The data has 8136 airports
+  (builds on work by @M-Colley, #26; #9):
+    - All airports with scheduled flights and a code are included, such as Berlin
+      Brandenburg (BER) and Western Sydney (WSI).
+    - About a quarter of the airport names changed, and airports that moved have their
+      new location, such as Qingdao (TAO).
+    - Former codes and names still work: `airport_lookup("KIV")` finds Chisinau, now RMO.
+      If another airport has the code today, you get that airport. For example, AAP was
+      a field in Houston and is now in Samarinda, Indonesia.
+    - Twenty cities have their current or corrected name, such as Chennai (was Madras)
+      and Milan for Malpensa (was Milano).
 * `airports_near_airport()` and `airports_around()` now return only the airports
   within the requested radius. They used to search a latitude and longitude box,
   which included airports outside the radius and missed airports on the other side

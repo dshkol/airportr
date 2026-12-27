@@ -7,6 +7,8 @@ released on CRAN; their changes are listed below and in NEWS.md.
   `data()`. This is how the reverse dependencies call the package.
 * `airports_near_airport()` and `airports_around()` return only the airports within
   the requested great circle radius
+* Updated the `airports` data from OurAirports, the current source of the airports in
+  OpenFlights. Former codes and names still work
 * Corrected the `airports` data: missing ISO country codes, wrong countries and cities,
   and missing or outdated time zones and UTC offsets
 * Fixed country matching in `city_airports()`

@@ -30,8 +30,8 @@ airport_distance <- function(airport1, airport2) {
   airports <- airportr::airports
 
   # Find airports by IATA code
-  match1 <- airports %>% dplyr::filter(IATA == toupper(airport1))
-  match2 <- airports %>% dplyr::filter(IATA == toupper(airport2))
+  match1 <- airports %>% dplyr::filter(IATA == current_value(toupper(airport1), "IATA"))
+  match2 <- airports %>% dplyr::filter(IATA == current_value(toupper(airport2), "IATA"))
 
   if(nrow(match1) == 0 || nrow(match2) == 0) {
     stop("One or more supplied IATA codes are invalid", call. = FALSE)

@@ -32,6 +32,14 @@ missing_code_to_na <- function(x) {
   x
 }
 
+# Helper function to replace codes and names that changed, such as KIV of Chisinau, now RMO
+# former is a data frame in R/sysdata.rda, see data-raw/data_read.R
+current_value <- function(x, type) {
+  former <- former[former$type == type, ]
+  changed <- match(x, former$old)
+  ifelse(is.na(changed), x, former$new[changed])
+}
+
 # Helper function to reject input that would match the wrong rows
 check_single_input <- function(x, arg) {
   if (length(x) != 1) {
@@ -63,7 +71,7 @@ detect_input_type <- function(input) {
   is_code_case <- is_uppercase || input == tolower(input)
 
   if (input_length == IATA_CODE_LENGTH && is_code_case) {
-    if (toupper(input) %in% airports$IATA) {
+    if (current_value(toupper(input), "IATA") %in% airports$IATA) {
       return("IATA")
     } else {
       stop("Invalid IATA code", call. = FALSE)
@@ -71,7 +79,7 @@ detect_input_type <- function(input) {
   }
 
   if (input_length == ICAO_CODE_LENGTH && is_code_case) {
-    if (toupper(input) %in% airports$ICAO) {
+    if (current_value(toupper(input), "ICAO") %in% airports$ICAO) {
       return("ICAO")
     } else {
       stop("Invalid ICAO code", call. = FALSE)
@@ -129,6 +137,7 @@ find_airport <- function(input, input_type) {
   if (input_type != "name") {
     input <- toupper(input)
   }
+  input <- current_value(as.character(input), input_type)
 
   column <- c(IATA = "IATA", ICAO = "ICAO", name = "Name")[[input_type]]
   match <- airports %>% dplyr::filter(airports[[column]] == input)
