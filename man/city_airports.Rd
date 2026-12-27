@@ -4,12 +4,15 @@
 \alias{city_airports}
 \title{Return all airports serving an input city.}
 \usage{
-city_airports(city, country)
+city_airports(city, country, passengers = FALSE)
 }
 \arguments{
 \item{city}{A city name. If no exact match will attempt to prompt user with suggested alternatives}
 
 \item{country}{(Optional) A country name as used in \code{\link{airports}}, or an ISO 3166-1 country code in either numeric, alpha-2, or alpha-3 format. Case insensitive. Some codes cover several country names in the data: \code{"MM"}, for example, matches both Burma and Myanmar.}
+
+\item{passengers}{If \code{TRUE}, add the columns \code{Passengers} and \code{Passengers Year} from
+\code{\link{airport_passengers}} and sort the airports by passenger number, largest first}
 }
 \value{
 A \code{Nx17} tibble with airport details where \code{n} is the number of airports serving that city
@@ -28,4 +31,7 @@ city_airports("London","124")
 
 # Country names can contain parentheses
 city_airports("Brazzaville", "Congo (Brazzaville)")
+
+# The airport with the most passengers comes first
+city_airports("London", "GB", passengers = TRUE)$IATA[1]
 }

@@ -47,6 +47,8 @@ airport_distance <- function(airport1, airport2) {
 #' @param input An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed. If
 #' several airports share a name, use a code instead
 #' @param distance Search radius in kilometres
+#' @param passengers If \code{TRUE}, add the columns \code{Passengers} and \code{Passengers Year} from
+#' \code{\link{airport_passengers}} and sort the airports by passenger number, largest first
 #' @return A tibble of airports that fall within the specified range of input airport
 #'
 #' @export
@@ -56,7 +58,10 @@ airport_distance <- function(airport1, airport2) {
 #'
 #' # Or with a user specified distance in kilometres
 #' airports_near_airport("YVR", distance = 200)
-airports_near_airport <- function(input, distance = 100) {
+#'
+#' # The airport with the most passengers comes first
+#' airports_near_airport("YVR", passengers = TRUE)
+airports_near_airport <- function(input, distance = 100, passengers = FALSE) {
   # Load airports data
   airports <- airportr::airports
 
@@ -79,6 +84,10 @@ airports_near_airport <- function(input, distance = 100) {
       dplyr::between(haversine_km(match$Latitude, match$Longitude, Latitude, Longitude), 0, distance)
     )
 
+  if(passengers) {
+    matches <- add_passengers(matches)
+  }
+
   return(matches)
 }
 
@@ -89,6 +98,8 @@ airports_near_airport <- function(input, distance = 100) {
 #' @param lat Latitude in decimal degrees
 #' @param lon Longitude in decimal degrees
 #' @param distance Search radius in kilometres
+#' @param passengers If \code{TRUE}, add the columns \code{Passengers} and \code{Passengers Year} from
+#' \code{\link{airport_passengers}} and sort the airports by passenger number, largest first
 #' @return A tibble of airports that fall within the specified range of specified location
 #'
 #' @export
@@ -98,7 +109,10 @@ airports_near_airport <- function(input, distance = 100) {
 #'
 #' # Or with a user specified distance in kilometres
 #' airports_around(49.2, -123, distance = 200)
-airports_around <- function(lat, lon, distance = 100) {
+#'
+#' # The airport with the most passengers within 50 km of Los Angeles
+#' airports_around(34.05, -118.24, distance = 50, passengers = TRUE)$Name[1]
+airports_around <- function(lat, lon, distance = 100, passengers = FALSE) {
   # Load airports data
   airports <- airportr::airports
 
@@ -121,6 +135,10 @@ airports_around <- function(lat, lon, distance = 100) {
   # Keep airports within the great circle distance
   matches <- airports %>%
     dplyr::filter(dplyr::between(haversine_km(lat, lon, Latitude, Longitude), 0, distance))
+
+  if(passengers) {
+    matches <- add_passengers(matches)
+  }
 
   return(matches)
 }

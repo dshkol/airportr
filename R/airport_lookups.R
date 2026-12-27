@@ -106,6 +106,8 @@ airport_detail <- function(input, input_type) {
 #'
 #' @param city A city name. If no exact match will attempt to prompt user with suggested alternatives
 #' @param country (Optional) A country name as used in \code{\link{airports}}, or an ISO 3166-1 country code in either numeric, alpha-2, or alpha-3 format. Case insensitive. Some codes cover several country names in the data: \code{"MM"}, for example, matches both Burma and Myanmar.
+#' @param passengers If \code{TRUE}, add the columns \code{Passengers} and \code{Passengers Year} from
+#' \code{\link{airport_passengers}} and sort the airports by passenger number, largest first
 #' @return A \code{Nx17} tibble with airport details where \code{n} is the number of airports serving that city
 #'
 #' @export
@@ -121,7 +123,10 @@ airport_detail <- function(input, input_type) {
 #'
 #' # Country names can contain parentheses
 #' city_airports("Brazzaville", "Congo (Brazzaville)")
-city_airports <- function(city, country) {
+#'
+#' # The airport with the most passengers comes first
+#' city_airports("London", "GB", passengers = TRUE)$IATA[1]
+city_airports <- function(city, country, passengers = FALSE) {
   check_single_input(city, "city")
 
   # Load airports data
@@ -167,6 +172,10 @@ city_airports <- function(city, country) {
     } else {
       stop("Unable to find matching or similar names in database.", call. = FALSE)
     }
+  }
+
+  if(passengers) {
+    match <- add_passengers(match)
   }
 
   return(match)
