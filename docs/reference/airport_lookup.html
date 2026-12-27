@@ -70,7 +70,7 @@
 
 
 <dl><dt id="arg-input">input<a class="anchor" aria-label="anchor" href="#arg-input"></a></dt>
-<dd><p>An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed unless explicitly defined</p></dd>
+<dd><p>An airport name, IATA code, or ICAO code, or a vector of them. Codes are case insensitive. Input type will be guessed for each value unless explicitly defined</p></dd>
 
 
 <dt id="arg-input-type">input_type<a class="anchor" aria-label="anchor" href="#arg-input-type"></a></dt>
@@ -85,7 +85,10 @@ otherwise not specified</p></dd>
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>The appropriate city, airport name, IATA code, or ICAO code for that airport. <code>NA</code> if the airport has no such code</p>
+    <p>The appropriate city, airport name, IATA code, or ICAO code for that airport. <code>NA</code> if the airport has no such code.</p>
+<p>A single code without a match is an error. In a vector of several values it gives <code>NA</code> instead, so that one bad
+code does not stop the others, and a warning lists the values without a match. The same applies to names that match no
+airport or several airports. The result has the same length as the input, and missing values stay <code>NA</code>.</p>
     </div>
 
     <div id="ref-examples">
@@ -107,10 +110,32 @@ otherwise not specified</p></dd>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span>   Vancouver International Seaplane Base</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Functions take one value at a time. To look up several codes:</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"YVR"</span>, <span class="st">"YYZ"</span><span class="op">)</span>, <span class="va">airport_lookup</span>, <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, output_type <span class="op">=</span> <span class="st">"city"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         YVR         YYZ </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "Vancouver"   "Toronto" </span>
+<span class="r-in"><span><span class="co"># Several codes at once, for example a column of a data frame</span></span></span>
+<span class="r-in"><span><span class="fu">airport_lookup</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"YVR"</span>, <span class="st">"YYZ"</span>, <span class="st">"LHR"</span><span class="op">)</span>, output_type <span class="op">=</span> <span class="st">"city"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Vancouver" "Toronto"   "London"   </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># The other functions take one value at a time</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"YVR"</span>, <span class="st">"YYZ"</span><span class="op">)</span>, <span class="va">airport_detail</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 17</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   `OpenFlights ID` Name                 City  IATA  ICAO  Country `Country Code`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>              156 Vancouver Internati… Vanc… YVR   CYVR  Canada  124           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   Source &lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [[2]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 17</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   `OpenFlights ID` Name                 City  IATA  ICAO  Country `Country Code`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>              193 Lester B. Pearson I… Toro… YYZ   CYYZ  Canada  124           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   Source &lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>
   </div>
