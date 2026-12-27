@@ -69,9 +69,8 @@ airport_location("CYVR", input_type = "ICAO")
 1     49.2     -123.
 
 # Translate several codes at once
-vapply(c("YVR", "YYZ"), airport_lookup, character(1), output_type = "city")
-        YVR         YYZ 
-"Vancouver"   "Toronto" 
+airport_lookup(c("YVR", "YYZ"), output_type = "city")
+[1] "Vancouver" "Toronto"  
 
 # Limit a city to one country, by name or ISO 3166-1 code
 city_airports("London", "CA")$IATA
