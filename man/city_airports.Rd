@@ -22,6 +22,7 @@ city_airports("Vancouver")
 city_airports("London")
 city_airports("London","Canada")
 city_airports("London","CA")
+city_airports("London","UK") # the ISO code "GB" works as well
 city_airports("London","CAN")
 city_airports("London","124")
 
