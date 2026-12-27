@@ -60,13 +60,43 @@ iso3 <- tryCatch(
 
 iso_codes <- full_join(iso2, iso3, by = "country") %>% select(country, country_code, alpha2, alpha3)
 
+# Correct cells that are wrong or malformed in OpenFlights
+is_upper <- function(x) !is.na(x) & grepl("[A-Z]{2}", x) & x == toupper(x)
+title_case <- function(x) {
+  x <- tools::toTitleCase(tolower(x))
+  x <- gsub("D'oeste", "D'Oeste", x, fixed = TRUE)
+  gsub(" Do ", " do ", x, fixed = TRUE)
+}
+
+airports <- airports %>%
+  mutate(
+    # Apostrophes are written as \\' in some city names
+    City = gsub("\\'", "'", City, fixed = TRUE),
+    City = if_else(is_upper(City), title_case(City), City),
+    City = if_else(IATA == "PAT" & City == "Patina", "Patna", City),
+    # Offsets of three airports are written as hours and minutes
+    UTC = case_when(
+      UTC == "4.3" ~ "4.5",
+      UTC == "5.3" ~ "5.5",
+      UTC == "5.45" ~ "5.75",
+      TRUE ~ UTC
+    ),
+    # Offsets are numbers, "\\N" marks a missing one
+    UTC = as.numeric(na_if(UTC, "\\N"))
+  )
+
+# Corrections of single airports by ICAO code, an empty cell means no change
+corrections <- readr::read_csv("data-raw/corrections.csv", col_types = "ccccdd")
+rows <- match(corrections$ICAO, airports$ICAO)
+stopifnot(!anyNA(rows))
+for (column in setdiff(names(corrections), "ICAO")) {
+  value <- corrections[[column]]
+  airports[[column]][rows[!is.na(value)]] <- value[!is.na(value)]
+}
+
 airports <- left_join(
   airports %>%
     mutate(
-      City = case_when(
-        IATA == "PAT" & City == "Patina" ~ "Patna",
-        TRUE ~ City
-      ),
       Country2 = Country,
       Country = case_when(
         Country == "Cote d'Ivoire" ~ "Côte d'Ivoire",
@@ -143,6 +173,12 @@ airports <- left_join(
     Type,
     Source
   )
+
+# The ISO table renames countries from time to time
+no_code <- unique(airports$Country[is.na(airports$`Country Code (Alpha-2)`)])
+if (length(no_code) > 0) {
+  stop("No ISO 3166-1 code found for: ", paste(no_code, collapse = ", "))
+}
 
 # Save the processed data
 message("Saving airport data to data/airports.rda...")

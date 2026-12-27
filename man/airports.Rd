@@ -19,10 +19,10 @@ A data frame with 7698 rows and 17 variables:
   \item{Latitude}{Latitude in decimal degrees}
   \item{Longitude}{Longitude in decimal degrees}
   \item{Altitude}{Altitude in feet}
-  \item{UTC}{Hours offset from UTC}
+  \item{UTC}{Hours offset from UTC as a number. \code{NA} if unknown}
   \item{DST}{Daylight savings time. One of E (Europe), A (US/Canada), S (South America), O
-  (Australia), Z (New Zealand), N (None) or U (Unknown)}
-  \item{Timezone}{Timezone in Olson format}
+  (Australia), Z (New Zealand), N (None) or U (Unknown). \code{"\\\\N"} if missing}
+  \item{Timezone}{Timezone in Olson format. \code{"\\\\N"} if missing}
   \item{Type}{Type of airport}
   \item{Source}{Source of data. Airport data generally sourced from OurAirports}
 }
