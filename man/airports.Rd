@@ -5,7 +5,7 @@
 \alias{airports}
 \title{Table of airport detail data}
 \format{
-A data frame with 7698 rows and 17 variables:
+A data frame with 7697 rows and 17 variables:
 \describe{
   \item{OpenFlights ID}{OpenFlights database ID}
   \item{Name}{Airport name, sometimes contains name of the city}
@@ -19,16 +19,19 @@ A data frame with 7698 rows and 17 variables:
   \item{Latitude}{Latitude in decimal degrees}
   \item{Longitude}{Longitude in decimal degrees}
   \item{Altitude}{Altitude in feet}
-  \item{UTC}{Hours offset from UTC as a number. \code{NA} if unknown}
-  \item{DST}{Daylight savings time. One of E (Europe), A (US/Canada), S (South America), O
-  (Australia), Z (New Zealand), N (None) or U (Unknown). \code{"\\\\N"} if missing}
-  \item{Timezone}{Timezone in Olson format. \code{"\\\\N"} if missing}
+  \item{UTC}{Hours offset from UTC without daylight saving time, as a number. Derived from \code{Timezone}
+  with the tz database (version 2026f), so later rule changes are missing. For the offset at a given time, use
+  \code{Timezone}}
+  \item{DST}{Daylight savings time in the coming year. One of E (Europe), A (US/Canada), S (South America), O
+  (Australia), Z (New Zealand) or N (None)}
+  \item{Timezone}{Timezone in Olson format, as in \code{\link{OlsonNames}}}
   \item{Type}{Type of airport}
   \item{Source}{Source of data. Airport data generally sourced from OurAirports}
 }
 }
 \source{
-\url{https://openflights.org/data#airport}
+\url{https://openflights.org/data#airport}. Missing and outdated time zones are from the
+  Timezone Boundary Builder, \url{https://github.com/evansiroky/timezone-boundary-builder}
 }
 \usage{
 airports
