@@ -16,6 +16,7 @@ test_that("airport_lookup gives the same result for a vector as for single value
   for (output in c("name", "city", "ICAO")) {
     single <- vapply(codes, airport_lookup, character(1), "IATA", output, USE.NAMES = FALSE)
     expect_identical(airport_lookup(codes, "IATA", output), single)
+    expect_identical(airport_lookup(tolower(codes), "IATA", output), single)
   }
 })
 
@@ -36,4 +37,22 @@ test_that("airport_lookup checks the types for a vector", {
   expect_error(airport_lookup(c("LHR", "CDG"), output_type = "invalid"), "Output type must be one of")
   expect_error(airport_lookup(c("LHR", "CDG"), "IATA", "IATA"), "Nothing to do")
   expect_error(airport_lookup(c("LHR", "London Heathrow Airport")), "Output type needs to be specified")
+})
+
+test_that("airport_lookup returns NA in a vector when an airport has no code", {
+  # CAQ3 has no IATA code. The airport is found, so there is no warning
+  expect_silent(result <- airport_lookup(c("CAQ3", "CYVR"), output_type = "IATA"))
+  expect_identical(result, c(NA, "YVR"))
+})
+
+test_that("codes in a vector work in lowercase", {
+  expect_equal(airport_lookup(c("yvr", "cyyz", "LHR"), output_type = "city"), c("Vancouver", "Toronto", "London"))
+  # LIMA is an ICAO code in Italy, "Lima" is a city name
+  expect_warning(result <- airport_lookup(c("Lima", "lima"), output_type = "IATA"), "\"Lima\"$")
+  expect_identical(result[1], NA_character_)
+})
+
+test_that("values that can be no code or name do not stop the others", {
+  expect_warning(result <- airport_lookup(c("YVR", "", "X")), "\"\", \"X\"")
+  expect_equal(result, c("Vancouver International Airport", NA, NA))
 })

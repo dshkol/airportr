@@ -7,9 +7,13 @@ lookup_many <- function(input, input_type, output_type) {
 
   validate_types(if (is.null(input_type)) "name" else input_type, output_type)
   if (is.null(input_type)) {
-    # All codes have 3 or 4 characters and all names have more
-    type <- ifelse(nchar(input) == IATA_CODE_LENGTH, "IATA",
-                   ifelse(nchar(input) == ICAO_CODE_LENGTH, "ICAO", "name"))
+    # All codes have 3 or 4 characters and all names have more. The type stays NA for
+    # values that can be neither, such as "" or "Lima" (see detect_input_type())
+    is_code_case <- input == toupper(input) | input == tolower(input)
+    type <- rep(NA_character_, length(input))
+    type[is_code_case & nchar(input) == IATA_CODE_LENGTH] <- "IATA"
+    type[is_code_case & nchar(input) == ICAO_CODE_LENGTH] <- "ICAO"
+    type[!is.na(input) & nchar(input) > ICAO_CODE_LENGTH] <- "name"
     if (output_type == "name" && any(type == "name", na.rm = TRUE)) {
       stop("Output type needs to be specified if airport name is supplied where code is expected.", call. = FALSE)
     }
@@ -18,12 +22,13 @@ lookup_many <- function(input, input_type, output_type) {
   }
 
   row <- rep(NA_integer_, length(input))
-  for (column in unique(type[!is.na(input)])) {
+  for (column in unique(type[!is.na(input) & !is.na(type)])) {
     values <- airports[[if (column == "name") "Name" else column]]
     # A name of several airports has no unique result
     values[values %in% values[duplicated(values)]] <- NA
     selected <- which(type == column & !is.na(input))
-    row[selected] <- match(input[selected], values)
+    wanted <- if (column == "name") input[selected] else toupper(input[selected])
+    row[selected] <- match(wanted, values)
   }
 
   unmatched <- unique(input[is.na(row) & !is.na(input)])
@@ -36,5 +41,5 @@ lookup_many <- function(input, input_type, output_type) {
   }
 
   column <- switch(output_type, name = "Name", city = "City", output_type)
-  airports[[column]][row]
+  missing_code_to_na(airports[[column]][row])
 }

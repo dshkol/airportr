@@ -10,14 +10,12 @@ and fixed most of the issues in this release.
   which included airports outside the radius and missed airports on the other side
   of the 180th meridian. The same call can now return fewer airports
   (@M-Colley, #16).
-* Lookup functions, `city_airports()` and `airport_distance()` now give an error if
-  an argument has more than one value. They used to recycle the values and silently
-  return incomplete results. See `?airport_lookup` for how to look up several codes
-  (#5).
+* `airport_detail()`, `airport_location()`, `city_airports()` and
+  `airport_distance()` now give an error if an argument has more than one value. They
+  used to recycle the values and silently return incomplete results.
 * Lookup functions and `airport_distance()` no longer accept `"\\N"`, the marker for
   a missing code in the airports data, as a code. It used to match every airport
   without a code.
-
 * `airport_lookup()` returns `NA` if an airport has no IATA or ICAO code. It used to
   return the text `"\\N"`. The `airports` data itself is unchanged.
 * Suggestions for misspelled names and cities are now part of the warning, limited to
@@ -26,6 +24,9 @@ and fixed most of the issues in this release.
 
 ## Improvements
 
+* `airport_lookup()` accepts a vector, such as a column of a data frame. Values
+  without a match give `NA` and one warning that lists them. A single code without a
+  match is still an error (@M-Colley, #24; #5).
 * Lookup and distance functions accept codes in lowercase, such as
   `airport_lookup("yvr")`.
 
