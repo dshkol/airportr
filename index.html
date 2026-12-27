@@ -138,27 +138,26 @@
 <span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a><span class="dv">1</span>     <span class="fl">49.2</span>     <span class="sc">-</span><span class="fl">123.</span></span>
 <span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a></span>
 <span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a><span class="co"># Translate several codes at once</span></span>
-<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="st">"YVR"</span>, <span class="st">"YYZ"</span>), airport_lookup, <span class="fu">character</span>(<span class="dv">1</span>), <span class="at">output_type =</span> <span class="st">"city"</span>)</span>
-<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>        YVR         YYZ </span>
-<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a><span class="st">"Vancouver"</span>   <span class="st">"Toronto"</span> </span>
-<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a></span>
-<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="co"># Limit a city to one country, by name or ISO 3166-1 code</span></span>
-<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a><span class="fu">city_airports</span>(<span class="st">"London"</span>, <span class="st">"CA"</span>)<span class="sc">$</span>IATA</span>
-<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a>[<span class="dv">1</span>] <span class="st">"YXU"</span></span>
-<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a></span>
-<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="co"># Display all airports serving a given city</span></span>
-<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="fu">city_airports</span>(<span class="st">"Vancouver"</span>)</span>
-<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a><span class="co"># A tibble: 5 × 17</span></span>
-<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a>  <span class="st">`</span><span class="at">OpenFlights ID</span><span class="st">`</span> Name         City  IATA  ICAO  Country <span class="st">`</span><span class="at">Country Code</span><span class="st">`</span> Country <span class="fu">Code</span> (Alpha<span class="sc">-</span>…¹</span>
-<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a>             <span class="sc">&lt;</span>dbl<span class="sc">&gt;</span> <span class="er">&lt;</span>chr<span class="sc">&gt;</span>        <span class="er">&lt;</span>chr<span class="sc">&gt;</span> <span class="er">&lt;</span>chr<span class="sc">&gt;</span> <span class="er">&lt;</span>chr<span class="sc">&gt;</span> <span class="er">&lt;</span>chr<span class="sc">&gt;</span>   <span class="er">&lt;</span>chr<span class="sc">&gt;</span>          <span class="er">&lt;</span>chr<span class="sc">&gt;</span>                 </span>
-<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a><span class="dv">1</span>              <span class="dv">156</span> Vancouver I… Vanc… <span class="st">"YVR"</span> CYVR  Canada  <span class="dv">124</span>            CA                    </span>
-<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a><span class="dv">2</span>             <span class="dv">4107</span> Coal Harbou… Vanc… <span class="st">"</span><span class="sc">\\</span><span class="st">N"</span> CAQ3  Canada  <span class="dv">124</span>            CA                    </span>
-<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a><span class="dv">3</span>             <span class="dv">5500</span> Vancouver H… Vanc… <span class="st">"CXH"</span> CYHC  Canada  <span class="dv">124</span>            CA                    </span>
-<span id="cb3-60"><a href="#cb3-60" tabindex="-1"></a><span class="dv">4</span>            <span class="dv">12090</span> Vancouver I… Vanc… <span class="st">"</span><span class="sc">\\</span><span class="st">N"</span> CAM9  Canada  <span class="dv">124</span>            CA                    </span>
-<span id="cb3-61"><a href="#cb3-61" tabindex="-1"></a><span class="dv">5</span>            <span class="dv">13022</span> <span class="fu">Harbour</span> (Pu… Vanc… <span class="st">"</span><span class="sc">\\</span><span class="st">N"</span> CBC7  Canada  <span class="dv">124</span>            CA                    </span>
-<span id="cb3-62"><a href="#cb3-62" tabindex="-1"></a><span class="co"># ℹ abbreviated name: ¹​`Country Code (Alpha-2)`</span></span>
-<span id="cb3-63"><a href="#cb3-63" tabindex="-1"></a><span class="co"># ℹ 9 more variables: `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span>
-<span id="cb3-64"><a href="#cb3-64" tabindex="-1"></a><span class="co">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;, Source &lt;chr&gt;</span></span></code></pre></div>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a><span class="fu">airport_lookup</span>(<span class="fu">c</span>(<span class="st">"YVR"</span>, <span class="st">"YYZ"</span>), <span class="at">output_type =</span> <span class="st">"city"</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>[<span class="dv">1</span>] <span class="st">"Vancouver"</span> <span class="st">"Toronto"</span>  </span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a><span class="co"># Limit a city to one country, by name or ISO 3166-1 code</span></span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="fu">city_airports</span>(<span class="st">"London"</span>, <span class="st">"CA"</span>)<span class="sc">$</span>IATA</span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a>[<span class="dv">1</span>] <span class="st">"YXU"</span></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a></span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co"># Display all airports serving a given city</span></span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="fu">city_airports</span>(<span class="st">"Vancouver"</span>)</span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="co"># A tibble: 5 × 17</span></span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a>  <span class="st">`</span><span class="at">OpenFlights ID</span><span class="st">`</span> Name         City  IATA  ICAO  Country <span class="st">`</span><span class="at">Country Code</span><span class="st">`</span> Country <span class="fu">Code</span> (Alpha<span class="sc">-</span>…¹</span>
+<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a>             <span class="sc">&lt;</span>dbl<span class="sc">&gt;</span> <span class="er">&lt;</span>chr<span class="sc">&gt;</span>        <span class="er">&lt;</span>chr<span class="sc">&gt;</span> <span class="er">&lt;</span>chr<span class="sc">&gt;</span> <span class="er">&lt;</span>chr<span class="sc">&gt;</span> <span class="er">&lt;</span>chr<span class="sc">&gt;</span>   <span class="er">&lt;</span>chr<span class="sc">&gt;</span>          <span class="er">&lt;</span>chr<span class="sc">&gt;</span>                 </span>
+<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a><span class="dv">1</span>              <span class="dv">156</span> Vancouver I… Vanc… <span class="st">"YVR"</span> CYVR  Canada  <span class="dv">124</span>            CA                    </span>
+<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a><span class="dv">2</span>             <span class="dv">4107</span> Coal Harbou… Vanc… <span class="st">"</span><span class="sc">\\</span><span class="st">N"</span> CAQ3  Canada  <span class="dv">124</span>            CA                    </span>
+<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a><span class="dv">3</span>             <span class="dv">5500</span> Vancouver H… Vanc… <span class="st">"CXH"</span> CYHC  Canada  <span class="dv">124</span>            CA                    </span>
+<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a><span class="dv">4</span>            <span class="dv">12090</span> Vancouver I… Vanc… <span class="st">"</span><span class="sc">\\</span><span class="st">N"</span> CAM9  Canada  <span class="dv">124</span>            CA                    </span>
+<span id="cb3-60"><a href="#cb3-60" tabindex="-1"></a><span class="dv">5</span>            <span class="dv">13022</span> <span class="fu">Harbour</span> (Pu… Vanc… <span class="st">"</span><span class="sc">\\</span><span class="st">N"</span> CBC7  Canada  <span class="dv">124</span>            CA                    </span>
+<span id="cb3-61"><a href="#cb3-61" tabindex="-1"></a><span class="co"># ℹ abbreviated name: ¹​`Country Code (Alpha-2)`</span></span>
+<span id="cb3-62"><a href="#cb3-62" tabindex="-1"></a><span class="co"># ℹ 9 more variables: `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span>
+<span id="cb3-63"><a href="#cb3-63" tabindex="-1"></a><span class="co">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;, Source &lt;chr&gt;</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="example-usage-distance-functions">Example Usage: Distance functions<a class="anchor" aria-label="anchor" href="#example-usage-distance-functions"></a>

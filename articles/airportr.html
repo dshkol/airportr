@@ -140,12 +140,12 @@ type. Output type should always be specified; however.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/airport_lookup.html">airport_lookup</a></span><span class="op">(</span><span class="st">"YVR"</span>, output_type <span class="op">=</span> <span class="st">"city"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Vancouver"</span></span></code></pre></div>
-<p>Lookup functions take one value at a time. To translate several
-codes, use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply()</a></code>:</p>
+<p>The input can be a vector, for example a column of a data frame.
+Values without a match give <code>NA</code> and a warning:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"YVR"</span>, <span class="st">"YYZ"</span>, <span class="st">"LHR"</span><span class="op">)</span>, <span class="va">airport_lookup</span>, <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, output_type <span class="op">=</span> <span class="st">"city"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;         YVR         YYZ         LHR </span></span>
-<span><span class="co">#&gt; "Vancouver"   "Toronto"    "London"</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/airport_lookup.html">airport_lookup</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"YVR"</span>, <span class="st">"YYZ"</span>, <span class="st">"LHR"</span><span class="op">)</span>, output_type <span class="op">=</span> <span class="st">"city"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Vancouver" "Toronto"   "London"</span></span></code></pre></div>
+<p>The other lookup functions take one value at a time.</p>
 </div>
 <div class="section level4">
 <h4 id="airport_detail">airport_detail<a class="anchor" aria-label="anchor" href="#airport_detail"></a>
@@ -164,7 +164,7 @@ airports.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>              156 Vancouver Internati… Vanc… YVR   CYVR  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   Source &lt;chr&gt;</span></span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -202,7 +202,7 @@ named alternatives.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>            <span style="text-decoration: underline;">13</span>022 Harbour (Public) He… Vanc… <span style="color: #949494;">"</span>\\N<span style="color: #949494;">"</span> CBC7  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   Source &lt;chr&gt;</span></span></span></code></pre></div>
 <p>An optional second argument limits the results to one country. It
 takes a country name or an ISO 3166-1 code in numeric, alpha-2, or
@@ -215,7 +215,7 @@ alpha-3 format.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>              174 London Airport London YXU   CYXU  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   Source &lt;chr&gt;</span></span></span></code></pre></div>
 </div>
 </div>
@@ -264,7 +264,7 @@ parameter.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>              165 Edmonton City Centr… Edmo… YXD   CYXD  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   Source &lt;chr&gt;</span></span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -286,7 +286,7 @@ the input coordinates.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>            <span style="text-decoration: underline;">13</span>022 Harbour (Public) He… Vanc… <span style="color: #949494;">"</span>\\N<span style="color: #949494;">"</span> CBC7  Canada  124           </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Country Code (Alpha-2)` &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;chr&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   Source &lt;chr&gt;</span></span></span></code></pre></div>
 <p>This package does not include tools for working with online geocoding
 or gazeteer lookups by design to keep dependencies as minimal as

@@ -67,7 +67,7 @@
 
     <div id="format">
     <h2>Format</h2>
-    <p>A data frame with 7698 rows and 17 variables:</p><dl><dt>OpenFlights ID</dt>
+    <p>A data frame with 7697 rows and 17 variables:</p><dl><dt>OpenFlights ID</dt>
 <dd><p>OpenFlights database ID</p></dd>
 
   <dt>Name</dt>
@@ -104,14 +104,16 @@
 <dd><p>Altitude in feet</p></dd>
 
   <dt>UTC</dt>
-<dd><p>Hours offset from UTC</p></dd>
+<dd><p>Hours offset from UTC without daylight saving time, as a number. Derived from <code>Timezone</code>
+  with the tz database (version 2026f), so later rule changes are missing. For the offset at a given time, use
+  <code>Timezone</code></p></dd>
 
   <dt>DST</dt>
-<dd><p>Daylight savings time. One of E (Europe), A (US/Canada), S (South America), O
-  (Australia), Z (New Zealand), N (None) or U (Unknown)</p></dd>
+<dd><p>Daylight savings time in the coming year. One of E (Europe), A (US/Canada), S (South America), O
+  (Australia), Z (New Zealand) or N (None)</p></dd>
 
   <dt>Timezone</dt>
-<dd><p>Timezone in Olson format</p></dd>
+<dd><p>Timezone in Olson format, as in <code><a href="https://rdrr.io/r/base/timezones.html" class="external-link">OlsonNames</a></code></p></dd>
 
   <dt>Type</dt>
 <dd><p>Type of airport</p></dd>
@@ -123,7 +125,8 @@
 </dl></div>
     <div id="source">
     <h2>Source</h2>
-    <p><a href="https://openflights.org/data#airport" class="external-link">https://openflights.org/data#airport</a></p>
+    <p><a href="https://openflights.org/data#airport" class="external-link">https://openflights.org/data#airport</a>. Missing and outdated time zones are from the
+  Timezone Boundary Builder, <a href="https://github.com/evansiroky/timezone-boundary-builder" class="external-link">https://github.com/evansiroky/timezone-boundary-builder</a></p>
     </div>
 
   </div>

@@ -61,15 +61,20 @@
 <p>Many thanks to Mark Colley (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>), who found and fixed most of the issues in this release.</p>
 <div class="section level3">
 <h3 id="changes-that-can-affect-your-results-0-2-3">Changes that can affect your results<a class="anchor" aria-label="anchor" href="#changes-that-can-affect-your-results-0-2-3"></a></h3>
-<ul><li><p><code><a href="../reference/airports_near_airport.html">airports_near_airport()</a></code> and <code><a href="../reference/airports_around.html">airports_around()</a></code> now return only the airports within the requested radius. They used to search a latitude and longitude box, which included airports outside the radius and missed airports on the other side of the 180th meridian. The same call can now return fewer airports (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/16" class="external-link">#16</a>).</p></li>
-<li><p>Lookup functions, <code><a href="../reference/city_airports.html">city_airports()</a></code> and <code><a href="../reference/airport_distance.html">airport_distance()</a></code> now give an error if an argument has more than one value. They used to recycle the values and silently return incomplete results. See <code><a href="../reference/airport_lookup.html">?airport_lookup</a></code> for how to look up several codes (<a href="https://github.com/dshkol/airportr/issues/5" class="external-link">#5</a>).</p></li>
-<li><p>Lookup functions and <code><a href="../reference/airport_distance.html">airport_distance()</a></code> no longer accept <code>"\\N"</code>, the marker for a missing code in the airports data, as a code. It used to match every airport without a code.</p></li>
-<li><p><code><a href="../reference/airport_lookup.html">airport_lookup()</a></code> returns <code>NA</code> if an airport has no IATA or ICAO code. It used to return the text <code>"\\N"</code>. The <code>airports</code> data itself is unchanged.</p></li>
-<li><p>Suggestions for misspelled names and cities are now part of the warning, limited to the five closest. They used to be printed separately, so <code><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings()</a></code> did not hide them.</p></li>
+<ul><li>
+<code><a href="../reference/airports_near_airport.html">airports_near_airport()</a></code> and <code><a href="../reference/airports_around.html">airports_around()</a></code> now return only the airports within the requested radius. They used to search a latitude and longitude box, which included airports outside the radius and missed airports on the other side of the 180th meridian. The same call can now return fewer airports (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/16" class="external-link">#16</a>).</li>
+<li>
+<code><a href="../reference/airport_detail.html">airport_detail()</a></code>, <code><a href="../reference/airport_location.html">airport_location()</a></code>, <code><a href="../reference/city_airports.html">city_airports()</a></code> and <code><a href="../reference/airport_distance.html">airport_distance()</a></code> now give an error if an argument has more than one value. They used to recycle the values and silently return incomplete results.</li>
+<li>Lookup functions and <code><a href="../reference/airport_distance.html">airport_distance()</a></code> no longer accept <code>"\\N"</code>, the marker for a missing code in the airports data, as a code. It used to match every airport without a code.</li>
+<li>
+<code><a href="../reference/airport_lookup.html">airport_lookup()</a></code> returns <code>NA</code> if an airport has no IATA or ICAO code. It used to return the text <code>"\\N"</code>. The <code>airports</code> data itself is unchanged.</li>
+<li>Suggestions for misspelled names and cities are now part of the warning, limited to the five closest. They used to be printed separately, so <code><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings()</a></code> did not hide them.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="improvements-0-2-3">Improvements<a class="anchor" aria-label="anchor" href="#improvements-0-2-3"></a></h3>
-<ul><li>Lookup and distance functions accept codes in lowercase, such as <code>airport_lookup("yvr")</code>.</li>
+<ul><li>
+<code><a href="../reference/airport_lookup.html">airport_lookup()</a></code> accepts a vector, such as a column of a data frame. Values without a match give <code>NA</code> and one warning that lists them. A single code without a match is still an error (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/24" class="external-link">#24</a>; <a href="https://github.com/dshkol/airportr/issues/5" class="external-link">#5</a>).</li>
+<li>Lookup and distance functions accept codes in lowercase, such as <code>airport_lookup("yvr")</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-0-2-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-2-3"></a></h3>
