@@ -7,7 +7,7 @@
 airport_location(input, input_type)
 }
 \arguments{
-\item{input}{An airport name, IATA code, or ICAO code. Input type will be guessed unless
+\item{input}{An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed unless
 explicitly defined}
 
 \item{input_type}{One of "name", "IATA", or "ICAO". Function will attempt to guess type

@@ -58,7 +58,7 @@ vapply(c("YVR", "YYZ", "LHR"), airport_lookup, character(1), output_type = "city
 
 #### airport_detail
 
-The `airport_detail` function returns all available information for an airport given an airport name, IATA code, or ICAO code as input. The input type can be manually specified, but if nothing is provided function will attempt to guess the correct input type. If no matches are returned, similarly named objects will be returned as suggestions with a warning. 
+The `airport_detail` function returns all available information for an airport given an airport name, IATA code, or ICAO code as input. The input type can be manually specified, but if nothing is provided function will attempt to guess the correct input type. If there are no matches, a warning suggests up to five similarly named airports. 
 ```{r}
 airport_detail("YVR")
 ```
@@ -72,7 +72,7 @@ airport_location("CYVR", input_type = "ICAO")
 
 #### city_airports
 
-The `city_airports` function takes a city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a list of closely named alternatives will be suggested with a warning. 
+The `city_airports` function takes a city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a warning suggests up to five closely named alternatives. 
 ```{r}
 # Display all airports serving a given city
 city_airports("Vancouver")

@@ -15,7 +15,7 @@ city_airports(city, country)
 A \code{Nx17} tibble with airport details where \code{n} is the number of airports serving that city
 }
 \description{
-This function takes a city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a list of closely named alternatives will be suggested with a warning.
+This function takes a city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a warning suggests up to five closely named alternatives.
 }
 \examples{
 city_airports("Vancouver")

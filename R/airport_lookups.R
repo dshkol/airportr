@@ -2,12 +2,12 @@
 #'
 #' Return city name, airport name, IATA code, or ICAO code given an input IATA code, ICAO code, or airport name.
 #'
-#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed unless explicitly defined
+#' @param input An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed unless explicitly defined
 #' @param input_type One of "name", "IATA", or "ICAO". Function will attempt to guess type
 #' if not supplied
 #' @param output_type One of "name", "city", "IATA", or "ICAO". Defaults to "name" if
 #' otherwise not specified
-#' @return The appropriate city, airport name, IATA code, or ICAO code for that airport
+#' @return The appropriate city, airport name, IATA code, or ICAO code for that airport. \code{NA} if the airport has no such code
 #'
 #' @export
 #'
@@ -17,16 +17,13 @@
 #' airport_lookup("Vancouver International Airport", input_type="name",output_type = "IATA")
 #' airport_lookup("YVR",input_type = "IATA", output_type = "city")
 #'
-#' # Produces a list of similar named airports
+#' # Suggests similarly named airports in a warning
 #' airport_lookup("Vancoover","name","city")
 #'
 #' # Functions take one value at a time. To look up several codes:
 #' vapply(c("YVR", "YYZ"), airport_lookup, character(1), output_type = "city")
 airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
   check_single_input(input, "input")
-
-  # Load airports data
-  airports <- airportr::airports
 
   # Auto-detect input type if not specified
   if(missing(input_type)) {
@@ -39,44 +36,25 @@ airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
 
   # Validate input and output types
   validate_types(input_type, output_type)
-  # Filter airports based on input type
-  if(input_type == "IATA") {
-    match <- airports %>% dplyr::filter(IATA == input)
-    if(nrow(match) == 0) {
-      stop("Unable to find matching IATA code.", call. = FALSE)
-    }
-  } else if(input_type == "ICAO") {
-    match <- airports %>% dplyr::filter(ICAO == input)
-    if(nrow(match) == 0) {
-      stop("Unable to find matching ICAO code.", call. = FALSE)
-    }
-  } else if(input_type == "name") {
-    match <- airports %>% dplyr::filter(Name == input)
 
-    if(nrow(match) > 1) {
-      warning("Multiple airport names are exact matches.", immediate. = TRUE)
-      return(match %>% dplyr::select(Name, City, Country, IATA, ICAO))
-    }
+  match <- find_airport(input, input_type)
+  if(is.null(match)) {
+    return(NULL)
+  }
 
-    if(nrow(match) == 0) {
-      similar <- find_similar_names(input)
-      if(length(similar) > 0) {
-        warning("No exact matches but some similar names in the database include:",
-                immediate. = TRUE)
-        cat(similar, sep = "\n")
-      } else {
-        warning("Unable to find matching name in database.")
-      }
-      return(NULL)
-    }
+  if(input_type == "name" && nrow(match) > 1) {
+    warning("Multiple airport names are exact matches.", call. = FALSE, immediate. = TRUE)
+    return(match %>%
+             dplyr::select(Name, City, Country, IATA, ICAO) %>%
+             dplyr::mutate(IATA = missing_code_to_na(IATA), ICAO = missing_code_to_na(ICAO)))
   }
 
   # Extract the requested output field
   result <- switch(output_type,
     "name" = match %>% dplyr::pull(Name),
     "city" = match %>% dplyr::pull(City),
-    "IATA" = match %>% dplyr::pull(IATA),
-    "ICAO" = match %>% dplyr::pull(ICAO)
+    "IATA" = missing_code_to_na(match$IATA),
+    "ICAO" = missing_code_to_na(match$ICAO)
   )
 
   return(result)
@@ -86,7 +64,7 @@ airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
 #'
 #' Return all airport details given an input IATA code, ICAO code, or airport name.
 #'
-#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed unless
+#' @param input An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed unless
 #' explicitly defined
 #' @param input_type One of "name", "IATA", or "ICAO". Function will attempt to guess type if
 #' not supplied
@@ -100,9 +78,6 @@ airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
 airport_detail <- function(input, input_type) {
   check_single_input(input, "input")
 
-  # Load airports data
-  airports <- airportr::airports
-
   # Auto-detect input type if not specified
   if(missing(input_type)) {
     input_type <- detect_input_type(input)
@@ -111,43 +86,12 @@ airport_detail <- function(input, input_type) {
   # Validate input type
   validate_types(input_type)
 
-  # Filter airports based on input type
-  if(input_type == "IATA") {
-    match <- airports %>% dplyr::filter(IATA == input)
-    if(nrow(match) == 0) {
-      stop("Unable to find matching IATA code.", call. = FALSE)
-    }
-    return(match)
-  }
-
-  if(input_type == "ICAO") {
-    match <- airports %>% dplyr::filter(ICAO == input)
-    if(nrow(match) == 0) {
-      stop("Unable to find matching ICAO code.", call. = FALSE)
-    }
-    return(match)
-  }
-
-  if(input_type == "name") {
-    match <- airports %>% dplyr::filter(Name == input)
-    if(nrow(match) == 0) {
-      similar <- find_similar_names(input)
-      if(length(similar) > 0) {
-        warning("No exact matches but some similar names in the database include:",
-                immediate. = TRUE)
-        cat(similar, sep = "\n")
-      } else {
-        warning("Unable to find matching name in database.", immediate. = TRUE)
-      }
-      return(NULL)
-    }
-    return(match)
-  }
+  find_airport(input, input_type)
 }
 
 #' Return all airports serving an input city.
 #'
-#' This function takes a city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a list of closely named alternatives will be suggested with a warning.
+#' This function takes a city name as an input argument and returns all airports associated with that city. Airports are typically associated with their local metropolitan area but some exceptions may be present in the data. If there are no matching results in the data for the city argument, a warning suggests up to five closely named alternatives.
 #'
 #' @param city A city name. If no exact match will attempt to prompt user with suggested alternatives
 #' @param country (Optional) A country name as used in \code{\link{airports}}, or an ISO 3166-1 country code in either numeric, alpha-2, or alpha-3 format. Case insensitive. Some codes cover several country names in the data: \code{"MM"}, for example, matches both Burma and Myanmar.
@@ -199,14 +143,9 @@ city_airports <- function(city, country) {
 
   # Handle no matches
   if(nrow(match) == 0) {
-    similar <- unique(agrep(city, airports$City,
-                           ignore.case = TRUE,
-                           value = TRUE,
-                           max.distance = FUZZY_MATCH_DISTANCE))
+    similar <- find_similar(city, airports$City)
     if(length(similar) > 0) {
-      warning("No exact matches but some similarly named cities in the database include:",
-              immediate. = TRUE)
-      cat(similar, sep = "\n")
+      warn_similar("similarly named cities", similar)
       return(NULL)
     } else {
       stop("Unable to find matching or similar names in database.", call. = FALSE)
@@ -220,7 +159,7 @@ city_airports <- function(city, country) {
 #'
 #' Returns airport location in longitude and latitude coordinates given an input IATA code, ICAO code, or airport name.
 #'
-#' @param input An airport name, IATA code, or ICAO code. Input type will be guessed unless
+#' @param input An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed unless
 #' explicitly defined
 #' @param input_type One of "name", "IATA", or "ICAO". Function will attempt to guess type
 #' if not supplied
@@ -234,9 +173,6 @@ city_airports <- function(city, country) {
 airport_location <- function(input, input_type) {
   check_single_input(input, "input")
 
-  # Load airports data
-  airports <- airportr::airports
-
   # Auto-detect input type if not specified
   if(missing(input_type)) {
     input_type <- detect_input_type(input)
@@ -245,43 +181,10 @@ airport_location <- function(input, input_type) {
   # Validate input type
   validate_types(input_type)
 
-  # Filter and extract location
-  if(input_type == "IATA") {
-    match <- airports %>%
-      dplyr::filter(IATA == input) %>%
-      dplyr::select(Latitude, Longitude)
-    if(nrow(match) == 0) {
-      stop("Unable to find matching IATA code.", call. = FALSE)
-    }
-    return(match)
+  match <- find_airport(input, input_type)
+  if(is.null(match)) {
+    return(NULL)
   }
 
-  if(input_type == "ICAO") {
-    match <- airports %>%
-      dplyr::filter(ICAO == input) %>%
-      dplyr::select(Latitude, Longitude)
-    if(nrow(match) == 0) {
-      stop("Unable to find matching ICAO code.", call. = FALSE)
-    }
-    return(match)
-  }
-
-  if(input_type == "name") {
-    match <- airports %>%
-      dplyr::filter(Name == input) %>%
-      dplyr::select(Latitude, Longitude)
-
-    if(nrow(match) == 0) {
-      similar <- find_similar_names(input)
-      if(length(similar) > 0) {
-        warning("No exact matches but some similar names in the database include:",
-                immediate. = TRUE)
-        cat(similar, sep = "\n")
-      } else {
-        warning("Unable to find matching name in database.")
-      }
-      return(NULL)
-    }
-    return(match)
-  }
+  match %>% dplyr::select(Latitude, Longitude)
 }
