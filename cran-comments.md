@@ -7,10 +7,12 @@ released on CRAN; their changes are listed below and in NEWS.md.
   `data()`. This is how the reverse dependencies call the package.
 * `airports_near_airport()` and `airports_around()` return only the airports within
   the requested great circle radius
-* Added missing ISO country codes to the `airports` data
+* Corrected the `airports` data: missing ISO country codes, wrong countries and cities,
+  and missing or outdated time zones and UTC offsets
 * Fixed country matching in `city_airports()`
-* Lookup functions give an error for input with more than one value, where they
-  silently returned incomplete results before
+* `airport_lookup()` accepts a vector. The other lookup functions give an error for
+  input with more than one value, where they silently returned incomplete results before
+* Missing, empty or invalid input gives clearer errors
 * `airport_lookup()` returns `NA` for airports without a code, instead of `"\\N"`
 * Lookup and distance functions accept lowercase codes
 

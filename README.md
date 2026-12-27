@@ -50,7 +50,7 @@ airport_detail("YVR")
 1              156 Vancouver I… Vanc… YVR   CYVR  Canada  124            CA                    
 # ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
 # ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
-#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
+#   Altitude <dbl>, UTC <dbl>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 
 airport_detail("CYVR")
 # A tibble: 1 × 17
@@ -59,7 +59,7 @@ airport_detail("CYVR")
 1              156 Vancouver I… Vanc… YVR   CYVR  Canada  124            CA                    
 # ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
 # ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
-#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
+#   Altitude <dbl>, UTC <dbl>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 
 # Return location of an airport given an ICAO code
 airport_location("CYVR", input_type = "ICAO")
@@ -88,7 +88,7 @@ city_airports("Vancouver")
 5            13022 Harbour (Pu… Vanc… "\\N" CBC7  Canada  124            CA                    
 # ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
 # ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
-#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
+#   Altitude <dbl>, UTC <dbl>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 ```
 ## Example Usage: Distance functions
 
@@ -110,7 +110,7 @@ airports_near_airport("YEG")
 2              165 Edmonton Ci… Edmo… YXD   CYXD  Canada  124            CA                    
 # ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
 # ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
-#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
+#   Altitude <dbl>, UTC <dbl>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 
 airports_around(49.2,-123, distance = 20)
 # A tibble: 5 × 17
@@ -123,7 +123,7 @@ airports_around(49.2,-123, distance = 20)
 5            13022 Harbour (Pu… Vanc… "\\N" CBC7  Canada  124            CA                    
 # ℹ abbreviated name: ¹​`Country Code (Alpha-2)`
 # ℹ 9 more variables: `Country Code (Alpha-3)` <chr>, Latitude <dbl>, Longitude <dbl>,
-#   Altitude <dbl>, UTC <chr>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
+#   Altitude <dbl>, UTC <dbl>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 ```
 
 ## Data and License

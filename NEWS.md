@@ -17,7 +17,16 @@ and fixed most of the issues in this release.
   a missing code in the airports data, as a code. It used to match every airport
   without a code.
 * `airport_lookup()` returns `NA` if an airport has no IATA or ICAO code. It used to
-  return the text `"\\N"`. The `airports` data itself is unchanged.
+  return the text `"\\N"`. The code columns of the `airports` data still use `"\\N"`.
+* The `UTC` and `DST` columns of `airports` follow the current rules of the time zone
+  in `Timezone`. This changes the offset of almost 500 airports, for example from -8 to -7
+  for Vancouver, which stays on UTC-7 all year since 2026. `UTC` is the offset without
+  daylight saving time, as of this release. Use `Timezone` for the offset at a given
+  time (@M-Colley, #25).
+* `UTC` is numeric again, as in 0.1.3. It was text since the data update in 0.2.0
+  (@M-Colley, #22).
+* `airports_near_airport()` and `airports_around()` give an error for a negative or
+  missing distance. They used to return no airports (@M-Colley, #28).
 * Suggestions for misspelled names and cities are now part of the warning, limited to
   the five closest. They used to be printed separately, so `suppressWarnings()` did
   not hide them.
@@ -29,6 +38,12 @@ and fixed most of the issues in this release.
   match is still an error (@M-Colley, #24; #5).
 * Lookup and distance functions accept codes in lowercase, such as
   `airport_lookup("yvr")`.
+* `city_airports()` accepts `"UK"` for the United Kingdom, in addition to the ISO code
+  `"GB"` (@M-Colley, #27; #1).
+* Every airport now has a time zone, an offset and a daylight saving code. They were
+  missing or unknown for many airports (@M-Colley, #25).
+* Missing or empty input gives an error that names the argument. The input type is also
+  detected for factors and for names in capitals (@M-Colley, #28).
 
 ## Bug fixes
 
@@ -45,6 +60,13 @@ and fixed most of the issues in this release.
   `"Congo (Kinshasa)"` (@M-Colley, #19).
 * `airports_near_airport()` gives a clear error if several airports share the name
   (@M-Colley, #16).
+* Corrected the country, and often the city, of 45 airports that had those of another
+  airport, such as Oceanside in California (OCN), which was in Australia
+  (@M-Colley, #25).
+* Corrected the names of 40 cities that were in capitals or had stray characters, and
+  the name, city and location of Cape Town Waterfront Heliport (@M-Colley, #22).
+* Removed a duplicate entry for Illertissen, Germany, that was placed near the North
+  Pole (@M-Colley, #25).
 * Corrected the city of Patna airport (PAT), which was "Patina" (@M-Colley, #14).
 
 ## Documentation
