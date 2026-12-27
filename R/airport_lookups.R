@@ -2,12 +2,16 @@
 #'
 #' Return city name, airport name, IATA code, or ICAO code given an input IATA code, ICAO code, or airport name.
 #'
-#' @param input An airport name, IATA code, or ICAO code. Codes are case insensitive. Input type will be guessed unless explicitly defined
+#' @param input An airport name, IATA code, or ICAO code, or a vector of them. Codes are case insensitive. Input type will be guessed for each value unless explicitly defined
 #' @param input_type One of "name", "IATA", or "ICAO". Function will attempt to guess type
 #' if not supplied
 #' @param output_type One of "name", "city", "IATA", or "ICAO". Defaults to "name" if
 #' otherwise not specified
-#' @return The appropriate city, airport name, IATA code, or ICAO code for that airport. \code{NA} if the airport has no such code
+#' @return The appropriate city, airport name, IATA code, or ICAO code for that airport. \code{NA} if the airport has no such code.
+#'
+#' A single code without a match is an error. In a vector of several values it gives \code{NA} instead, so that one bad
+#' code does not stop the others, and a warning lists the values without a match. The same applies to names that match no
+#' airport or several airports. The result has the same length as the input, and missing values stay \code{NA}.
 #'
 #' @export
 #'
@@ -20,9 +24,16 @@
 #' # Suggests similarly named airports in a warning
 #' airport_lookup("Vancoover","name","city")
 #'
-#' # Functions take one value at a time. To look up several codes:
-#' vapply(c("YVR", "YYZ"), airport_lookup, character(1), output_type = "city")
+#' # Several codes at once, for example a column of a data frame
+#' airport_lookup(c("YVR", "YYZ", "LHR"), output_type = "city")
+#'
+#' # The other functions take one value at a time
+#' lapply(c("YVR", "YYZ"), airport_detail)
 airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
+  if(length(input) != 1) {
+    return(lookup_many(input, if(missing(input_type)) NULL else input_type, output_type))
+  }
+
   check_single_input(input, "input")
 
   # Auto-detect input type if not specified

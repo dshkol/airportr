@@ -51,10 +51,11 @@ If an input type is unknown or not provided, `airport_lookup` will attempt to gu
 ```{r}
 airport_lookup("YVR", output_type = "city")
 ```
-Lookup functions take one value at a time. To translate several codes, use `vapply()`: 
+The input can be a vector, for example a column of a data frame. Values without a match give `NA` and a warning: 
 ```{r}
-vapply(c("YVR", "YYZ", "LHR"), airport_lookup, character(1), output_type = "city")
+airport_lookup(c("YVR", "YYZ", "LHR"), output_type = "city")
 ```
+The other lookup functions take one value at a time. 
 
 #### airport_detail
 
