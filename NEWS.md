@@ -1,4 +1,4 @@
-# airportr 0.2.3
+# airportr 0.3.0
 
 Many thanks to Mark Colley ([@M-Colley](https://github.com/M-Colley)), who found
 and fixed most of the issues in this release.
@@ -18,6 +18,12 @@ and fixed most of the issues in this release.
       a field in Houston and is now in Samarinda, Indonesia.
     - Twenty cities have their current or corrected name, such as Chennai (was Madras)
       and Milan for Malpensa (was Milano).
+* The previous data is still available. `options(airportr.data = "2019")` makes all
+  functions use it, and code that uses the `airports` table directly can use
+  `airports_2019` instead. Codes and names that changed are no longer in `airports`, so
+  filters and joins on them can miss rows.
+* A message appears when the package is attached, and when a result differs from the
+  previous data. Set `options(airportr.data = "current")` to turn them off.
 * `airports_near_airport()` and `airports_around()` now return only the airports
   within the requested radius. They used to search a latitude and longitude box,
   which included airports outside the radius and missed airports on the other side

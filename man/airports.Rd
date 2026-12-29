@@ -46,5 +46,7 @@ that their codes still work.
 \details{
 Lookup functions also accept former codes and names of the airports in the data. For example, \code{"KIV"} finds
 Chisinau, whose code is now \code{"RMO"}. If another airport has the code today, they return that airport.
+
+The data changed in version 0.3.0. The previous data is available as \code{\link{airports_2019}}.
 }
 \keyword{datasets}

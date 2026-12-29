@@ -35,6 +35,9 @@ missing_code_to_na <- function(x) {
 # Helper function to replace codes and names that changed, such as KIV of Chisinau, now RMO
 # former is a data frame in R/sysdata.rda, see data-raw/data_read.R
 current_value <- function(x, type) {
+  if (use_2019_data()) {
+    return(x) # has the former codes and names itself
+  }
   former <- former[former$type == type, ]
   changed <- match(x, former$old)
   ifelse(is.na(changed), x, former$new[changed])
@@ -62,7 +65,7 @@ check_single_number <- function(x, arg, min = -Inf) {
 
 # Helper function to detect input type based on format
 detect_input_type <- function(input) {
-  airports <- airportr::airports
+  airports <- get_airports()
 
   input <- as.character(input) # nchar() rejects factors
   input_length <- nchar(input)
@@ -132,7 +135,7 @@ warn_similar <- function(what, similar) {
 # Helper function to find the airports that match a code or name
 # Returns NULL with a warning if no airport has the name
 find_airport <- function(input, input_type) {
-  airports <- airportr::airports
+  airports <- get_airports()
 
   if (input_type != "name") {
     input <- toupper(input)

@@ -1,4 +1,4 @@
-## Update - v.0.2.3
+## Update - v.0.3.0
 
 This is an update of the version on CRAN, 0.1.3. Versions 0.2.0 to 0.2.2 were not
 released on CRAN; their changes are listed below and in NEWS.md.
@@ -9,6 +9,8 @@ released on CRAN; their changes are listed below and in NEWS.md.
   the requested great circle radius
 * Updated the `airports` data from OurAirports, the current source of the airports in
   OpenFlights. Former codes and names still work
+* The previous data stays available as `airports_2019` and with an option. A startup
+  message and messages from the functions tell users when results differ
 * Corrected the `airports` data: missing ISO country codes, wrong countries and cities,
   and missing or outdated time zones and UTC offsets
 * Fixed country matching in `city_airports()`

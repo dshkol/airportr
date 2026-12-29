@@ -7,6 +7,8 @@
 #' Lookup functions also accept former codes and names of the airports in the data. For example, \code{"KIV"} finds
 #' Chisinau, whose code is now \code{"RMO"}. If another airport has the code today, they return that airport.
 #'
+#' The data changed in version 0.3.0. The previous data is available as \code{\link{airports_2019}}.
+#'
 #' @format A data frame with 8136 rows and 17 variables:
 #' \describe{
 #'   \item{OpenFlights ID}{OpenFlights database ID. \code{NA} for airports that are not in OpenFlights}
@@ -35,3 +37,29 @@
 #'   \url{https://openflights.org/data#airport}, with corrections. Missing and outdated time zones are from the
 #'   Timezone Boundary Builder, \url{https://github.com/evansiroky/timezone-boundary-builder}
 "airports"
+
+#' Previous airports data
+#'
+#' The airports data that the package used before version 0.3.0, for workflows that rely on it. It is from OpenFlights,
+#' which last updated its airports in 2019, with the corrections made up to airportr 0.3.0. It has the same columns as
+#' \code{\link{airports}}.
+#'
+#' All functions use the current data, \code{\link{airports}}, by default. To use the previous data, set the option
+#' \code{airportr.data} at the start of a script:
+#'
+#' \preformatted{options(airportr.data = "2019")}
+#'
+#' The option applies to the functions only. Code that uses \code{airports} directly has to use \code{airports_2019}
+#' instead.
+#'
+#' Without the option, functions give a message when a result differs from the previous data, once per session for each
+#' input. To use the current data without these messages, set \code{options(airportr.data = "current")}.
+#'
+#' @format A data frame with 7697 rows and the 17 variables described in \code{\link{airports}}
+#' @source OpenFlights, \url{https://openflights.org/data#airport}, with corrections. Missing and outdated time zones
+#'   are from the Timezone Boundary Builder, \url{https://github.com/evansiroky/timezone-boundary-builder}
+#' @examples
+#' # A code that now belongs to another airport
+#' airports_2019[airports_2019$IATA == "AAP", c("Name", "City", "Country")]
+#' airports[airports$IATA == "AAP", c("Name", "City", "Country")]
+"airports_2019"

@@ -126,6 +126,20 @@ airports_around(49.2,-123, distance = 20)
 #   Altitude <dbl>, UTC <dbl>, DST <chr>, Timezone <chr>, Type <chr>, Source <chr>
 ```
 
+## New data in version 0.3.0
+
+The airports data is now based on OurAirports, which is updated every day. The previous data was from 2019. Some results differ, and the functions give a message when they do. Code that uses the `airports` table directly gets no message. To keep using the previous data:
+
+```r
+# All functions use the previous data
+options(airportr.data = "2019")
+
+# The table itself, for code that uses airportr::airports directly
+airportr::airports_2019
+```
+
+To use the new data without messages, set `options(airportr.data = "current")`.
+
 ## Data and License
 
 Software code is licensed under the MIT license. Airport data is from [OurAirports](https://ourairports.com/data/), which is in the public domain, and the [OpenFlights Airport Database](https://openflights.org/data#airport). Time zones are partly from the [Timezone Boundary Builder](https://github.com/evansiroky/timezone-boundary-builder). OpenFlights and the Timezone Boundary Builder make their data available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), which also applies to the data in this package. A local copy of the license exists in the `inst/extdata` directory. 

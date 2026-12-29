@@ -1,10 +1,11 @@
-## Link the airports of version 0.2.3 (from OpenFlights) to their OurAirports records
+## Link the airports of the previous data (airports_2019, from OpenFlights) to their OurAirports records
 ## This ran once, on 2026-12-27, to create data-raw/airports.csv. To update the data, use data_read.R
 
 library(dplyr)
 library(readr)
 
-load("data/airports.rda") # the OpenFlights data with the corrections of 0.2.3
+load("data/airports_2019.rda") # the OpenFlights data with the corrections up to 0.3.0
+airports <- airports_2019
 missing_code <- "\\N"
 
 if (!exists("ourairports_csv")) ourairports_csv <- "https://davidmegginson.github.io/ourairports-data/airports.csv"
