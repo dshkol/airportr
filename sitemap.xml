@@ -1,5 +1,7 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://dshkol.github.io/airportr/404.html</loc></url>
+<url><loc>https://dshkol.github.io/airportr/AGENTS.html</loc></url>
+<url><loc>https://dshkol.github.io/airportr/CLAUDE.html</loc></url>
 <url><loc>https://dshkol.github.io/airportr/LICENSE-text.html</loc></url>
 <url><loc>https://dshkol.github.io/airportr/articles/airportr.html</loc></url>
 <url><loc>https://dshkol.github.io/airportr/articles/index.html</loc></url>
@@ -12,6 +14,7 @@
 <url><loc>https://dshkol.github.io/airportr/reference/airport_lookup.html</loc></url>
 <url><loc>https://dshkol.github.io/airportr/reference/airportr-package.html</loc></url>
 <url><loc>https://dshkol.github.io/airportr/reference/airports.html</loc></url>
+<url><loc>https://dshkol.github.io/airportr/reference/airports_2019.html</loc></url>
 <url><loc>https://dshkol.github.io/airportr/reference/airports_around.html</loc></url>
 <url><loc>https://dshkol.github.io/airportr/reference/airports_near_airport.html</loc></url>
 <url><loc>https://dshkol.github.io/airportr/reference/city_airports.html</loc></url>
