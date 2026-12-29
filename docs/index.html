@@ -39,7 +39,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">airportr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.3</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.3.0</span>
       </span>
     </div>
 
@@ -190,6 +190,18 @@
 <span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co"># ℹ abbreviated name: ¹​`Country Code (Alpha-2)`</span></span>
 <span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co"># ℹ 9 more variables: `Country Code (Alpha-3)` &lt;chr&gt;, Latitude &lt;dbl&gt;, Longitude &lt;dbl&gt;,</span></span>
 <span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#   Altitude &lt;dbl&gt;, UTC &lt;dbl&gt;, DST &lt;chr&gt;, Timezone &lt;chr&gt;, Type &lt;chr&gt;, Source &lt;chr&gt;</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="new-data-in-version-030">New data in version 0.3.0<a class="anchor" aria-label="anchor" href="#new-data-in-version-030"></a>
+</h2>
+<p>The airports data is now based on OurAirports, which is updated every day. The previous data was from 2019. Some results differ, and the functions give a message when they do. Code that uses the <code>airports</code> table directly gets no message. To keep using the previous data:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># All functions use the previous data</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>airportr.data <span class="op">=</span> <span class="st">"2019"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># The table itself, for code that uses airportr::airports directly</span></span>
+<span><span class="fu">airportr</span><span class="fu">::</span><span class="va"><a href="reference/airports_2019.html">airports_2019</a></span></span></code></pre></div>
+<p>To use the new data without messages, set <code>options(airportr.data = "current")</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="data-and-license">Data and License<a class="anchor" aria-label="anchor" href="#data-and-license"></a>

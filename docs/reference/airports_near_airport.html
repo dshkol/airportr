@@ -23,7 +23,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">airportr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.3</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.3.0</span>
       </span>
     </div>
 
@@ -86,6 +86,14 @@ several airports share a name, use a code instead</p></dd>
     <div id="ref-examples">
     <h2>Examples</h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">airports_near_airport</span><span class="op">(</span><span class="st">"YVR"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> New airports data in airportr 0.3.0 changes this result:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Qualicum Beach Airport</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Blakely Island Airport</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Center Island Airport</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Stuart Island Airpark</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Waldron Airstrip</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   and 13 more</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> For the previous data, use options(airportr.data = "2019"). See ?airports_2019.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 41 × 17</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    `OpenFlights ID` Name                City  IATA  ICAO  Country `Country Code`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span>
@@ -107,6 +115,14 @@ several airports share a name, use a code instead</p></dd>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Or with a user specified distance in kilometres</span></span></span>
 <span class="r-in"><span><span class="fu">airports_near_airport</span><span class="op">(</span><span class="st">"YVR"</span>, distance <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> New airports data in airportr 0.3.0 changes this result:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Qualicum Beach Airport</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Blakely Island Airport</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Center Island Airport</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Stuart Island Airpark</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   added: Waldron Airstrip</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   and 20 more</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> For the previous data, use options(airportr.data = "2019"). See ?airports_2019.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 64 × 17</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    `OpenFlights ID` Name                City  IATA  ICAO  Country `Country Code`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span>

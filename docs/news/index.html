@@ -23,7 +23,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">airportr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.3</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.3.0</span>
       </span>
     </div>
 
@@ -57,16 +57,18 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="0.2.3" id="airportr-023">airportr 0.2.3<a class="anchor" aria-label="anchor" href="#airportr-023"></a></h2>
+<h2 class="page-header" data-toc-text="0.3.0" id="airportr-030">airportr 0.3.0<a class="anchor" aria-label="anchor" href="#airportr-030"></a></h2>
 <p>Many thanks to Mark Colley (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>), who found and fixed most of the issues in this release.</p>
 <div class="section level3">
-<h3 id="changes-that-can-affect-your-results-0-2-3">Changes that can affect your results<a class="anchor" aria-label="anchor" href="#changes-that-can-affect-your-results-0-2-3"></a></h3>
+<h3 id="changes-that-can-affect-your-results-0-3-0">Changes that can affect your results<a class="anchor" aria-label="anchor" href="#changes-that-can-affect-your-results-0-3-0"></a></h3>
 <ul><li>The <code>airports</code> data is now based on <a href="https://ourairports.com/data/" class="external-link">OurAirports</a>, which is updated every day. OpenFlights, the previous source, takes its airports from there as well, but last updated them in 2019. The data has 8136 airports (builds on work by <a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/26" class="external-link">#26</a>; <a href="https://github.com/dshkol/airportr/issues/9" class="external-link">#9</a>):
 <ul><li>All airports with scheduled flights and a code are included, such as Berlin Brandenburg (BER) and Western Sydney (WSI).</li>
 <li>About a quarter of the airport names changed, and airports that moved have their new location, such as Qingdao (TAO).</li>
 <li>Former codes and names still work: <code>airport_lookup("KIV")</code> finds Chisinau, now RMO. If another airport has the code today, you get that airport. For example, AAP was a field in Houston and is now in Samarinda, Indonesia.</li>
 <li>Twenty cities have their current or corrected name, such as Chennai (was Madras) and Milan for Malpensa (was Milano).</li>
 </ul></li>
+<li>The previous data is still available. <code>options(airportr.data = "2019")</code> makes all functions use it, and code that uses the <code>airports</code> table directly can use <code>airports_2019</code> instead. Codes and names that changed are no longer in <code>airports</code>, so filters and joins on them can miss rows.</li>
+<li>A message appears when the package is attached, and when a result differs from the previous data. Set <code>options(airportr.data = "current")</code> to turn them off.</li>
 <li>
 <code><a href="../reference/airports_near_airport.html">airports_near_airport()</a></code> and <code><a href="../reference/airports_around.html">airports_around()</a></code> now return only the airports within the requested radius. They used to search a latitude and longitude box, which included airports outside the radius and missed airports on the other side of the 180th meridian. The same call can now return fewer airports (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/16" class="external-link">#16</a>).</li>
 <li>
@@ -82,7 +84,7 @@
 <li>Suggestions for misspelled names and cities are now part of the warning, limited to the five closest. They used to be printed separately, so <code><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings()</a></code> did not hide them.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="improvements-0-2-3">Improvements<a class="anchor" aria-label="anchor" href="#improvements-0-2-3"></a></h3>
+<h3 id="improvements-0-3-0">Improvements<a class="anchor" aria-label="anchor" href="#improvements-0-3-0"></a></h3>
 <ul><li>
 <code><a href="../reference/airport_lookup.html">airport_lookup()</a></code> accepts a vector, such as a column of a data frame. Values without a match give <code>NA</code> and one warning that lists them. A single code without a match is still an error (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/24" class="external-link">#24</a>; <a href="https://github.com/dshkol/airportr/issues/5" class="external-link">#5</a>).</li>
 <li>Lookup and distance functions accept codes in lowercase, such as <code>airport_lookup("yvr")</code>.</li>
@@ -92,7 +94,7 @@
 <li>Missing or empty input gives an error that names the argument. The input type is also detected for factors and for names in capitals (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/28" class="external-link">#28</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-0-2-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-2-3"></a></h3>
+<h3 id="bug-fixes-0-3-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-3-0"></a></h3>
 <ul><li>All functions work again when the package is not attached, for example as <code>airportr::airport_lookup("YVR")</code> or from another package. The fix in 0.2.2 did not solve this. Lookups are also faster because the data is no longer reloaded in every call (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/15" class="external-link">#15</a>; reported by <a href="https://github.com/rempsyc" class="external-link">@rempsyc</a>, <a href="https://github.com/dshkol/airportr/issues/12" class="external-link">#12</a>).</li>
 <li>Added the missing ISO country codes of 292 airports in Bolivia, Iran, Micronesia, Namibia, the Netherlands, North Korea, Turkey and Venezuela, so that calls such as <code>city_airports("Amsterdam", "NL")</code> work (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/17" class="external-link">#17</a>).</li>
 <li>
@@ -107,7 +109,7 @@
 <li>Corrected the city of Patna airport (PAT), which was “Patina” (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/dshkol/airportr/issues/14" class="external-link">#14</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-0-2-3">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-2-3"></a></h3>
+<h3 id="documentation-0-3-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-3-0"></a></h3>
 <ul><li>Corrected the descriptions of the country code columns in <code><a href="../reference/airports.html">?airports</a></code>.</li>
 <li>The documentation now explains how the search radius is measured, which country names and codes <code><a href="../reference/city_airports.html">city_airports()</a></code> accepts, and how to look up several codes.</li>
 </ul></div>
