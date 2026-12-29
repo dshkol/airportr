@@ -10,3 +10,5 @@
 ^\.github$
 ^\.claude$
 ^CRAN-SUBMISSION$
+^AGENTS\.md$
+^CLAUDE\.md$
