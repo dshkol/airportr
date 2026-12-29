@@ -2,7 +2,9 @@ Package: airportr
 Type: Package
 Title: Convenience Tools for Working with Airport Data
 Version: 0.3.0
-Authors@R: person("Dmitry", "Shkolnik", email = "shkolnikd@gmail.com", role = c("aut", "cre"))
+Authors@R: c(
+    person("Dmitry", "Shkolnik", email = "shkolnikd@gmail.com", role = c("aut", "cre")),
+    person("Mark", "Colley", role = "ctb", comment = c(github = "M-Colley")))
 Maintainer: Dmitry Shkolnik <shkolnikd@gmail.com>
 Description: Provides tools to work with airport data including lookup functions to translate between airport codes (IATA, ICAO) and names, as well as distance calculation functions using the Haversine formula. Airport data is sourced from OurAirports and OpenFlights and licensed under the ODC Open Database License (ODbL).
 License: MIT + file LICENSE

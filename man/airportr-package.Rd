@@ -22,5 +22,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Dmitry Shkolnik \email{shkolnikd@gmail.com}
 
+Other contributors:
+\itemize{
+  \item Mark Colley (M-Colley) [contributor]
+}
+
 }
 \keyword{internal}
