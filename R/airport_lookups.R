@@ -60,6 +60,8 @@ airport_lookup <- function(input, input_type = "IATA", output_type = "name") {
              dplyr::mutate(IATA = missing_code_to_na(IATA), ICAO = missing_code_to_na(ICAO)))
   }
 
+  note_changed_airports(input, input_type, switch(output_type, name = "Name", city = "City", output_type))
+
   # Extract the requested output field
   result <- switch(output_type,
     "name" = match %>% dplyr::pull(Name),
@@ -97,7 +99,9 @@ airport_detail <- function(input, input_type) {
   # Validate input type
   validate_types(input_type)
 
-  find_airport(input, input_type)
+  match <- find_airport(input, input_type)
+  note_changed_airports(input, input_type, c("Name", "City", "IATA", "ICAO", "Latitude", "Longitude", "Altitude"))
+  match
 }
 
 #' Return all airports serving an input city.
@@ -125,11 +129,12 @@ city_airports <- function(city, country) {
   check_single_input(city, "city")
 
   # Load airports data
-  airports <- airportr::airports
+  airports <- get_airports()
 
   # Filter by city
   if(missing(country)) {
-    match <- airports %>% dplyr::filter(City == city)
+    search <- function(airports) airports %>% dplyr::filter(City == city)
+    match <- search(airports)
     if(nrow(match) > 0 && length(unique(match$Country)) > 1) {
       warning("Input city matches cities in multiple countries. Do you want to specify a country argument? See documentation ?city_airports for details.")
     }
@@ -154,9 +159,10 @@ city_airports <- function(city, country) {
       stop("Invalid country name or code. Please enter a country name or country code in either numeric, Alpha-2, or Alpha-3 format.", call. = FALSE)
     }
 
-    match <- airports %>%
-      dplyr::filter(City == city, Country %in% input_country)
+    search <- function(airports) airports %>% dplyr::filter(City == city, Country %in% input_country)
+    match <- search(airports)
   }
+  note_changed_search(paste(c("city", city, if(!missing(country)) country), collapse = " "), search)
 
   # Handle no matches
   if(nrow(match) == 0) {
@@ -203,5 +209,6 @@ airport_location <- function(input, input_type) {
     return(NULL)
   }
 
+  note_changed_airports(input, input_type, c("Latitude", "Longitude"))
   match %>% dplyr::select(Latitude, Longitude)
 }

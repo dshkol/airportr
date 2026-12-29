@@ -27,15 +27,17 @@ airport_distance <- function(airport1, airport2) {
   check_single_input(airport2, "airport2")
 
   # Load airports data
-  airports <- airportr::airports
+  airports <- get_airports()
 
   # Find airports by IATA code
-  match1 <- airports %>% dplyr::filter(IATA == toupper(airport1))
-  match2 <- airports %>% dplyr::filter(IATA == toupper(airport2))
+  match1 <- airports %>% dplyr::filter(IATA == current_value(toupper(airport1), "IATA"))
+  match2 <- airports %>% dplyr::filter(IATA == current_value(toupper(airport2), "IATA"))
 
   if(nrow(match1) == 0 || nrow(match2) == 0) {
     stop("One or more supplied IATA codes are invalid", call. = FALSE)
   }
+
+  note_changed_airports(c(airport1, airport2), "IATA", c("Latitude", "Longitude"))
 
   haversine_km(match1$Latitude, match1$Longitude, match2$Latitude, match2$Longitude)
 }
@@ -58,12 +60,14 @@ airport_distance <- function(airport1, airport2) {
 #' airports_near_airport("YVR", distance = 200)
 airports_near_airport <- function(input, distance = 100) {
   # Load airports data
-  airports <- airportr::airports
+  airports <- get_airports()
 
   check_single_number(distance, "distance", min = 0)
 
   # Get airport details
-  match <- airportr::airport_detail(input)
+  check_single_input(input, "input")
+  input_type <- detect_input_type(input)
+  match <- find_airport(input, input_type)
 
   if(is.null(match) || nrow(match) == 0) {
     stop("Unable to find airport details for input", call. = FALSE)
@@ -74,12 +78,16 @@ airports_near_airport <- function(input, distance = 100) {
   }
 
   # Keep airports within the great circle distance
-  matches <- airports %>%
-    dplyr::filter(
-      dplyr::between(haversine_km(match$Latitude, match$Longitude, Latitude, Longitude), 0, distance)
-    )
+  search <- function(airports) {
+    airports %>%
+      dplyr::filter(
+        dplyr::between(haversine_km(match$Latitude, match$Longitude, Latitude, Longitude), 0, distance)
+      )
+  }
+  note_changed_airports(input, input_type, c("Latitude", "Longitude"))
+  note_changed_search(paste("near", input, distance), search)
 
-  return(matches)
+  return(search(airports))
 }
 
 #' Lookup airports near specified coordinates
@@ -100,7 +108,7 @@ airports_near_airport <- function(input, distance = 100) {
 #' airports_around(49.2, -123, distance = 200)
 airports_around <- function(lat, lon, distance = 100) {
   # Load airports data
-  airports <- airportr::airports
+  airports <- get_airports()
 
   # Validate input coordinates
   if(!is.numeric(lat) || !is.numeric(lon)) {
@@ -119,8 +127,11 @@ airports_around <- function(lat, lon, distance = 100) {
   }
 
   # Keep airports within the great circle distance
-  matches <- airports %>%
-    dplyr::filter(dplyr::between(haversine_km(lat, lon, Latitude, Longitude), 0, distance))
+  search <- function(airports) {
+    airports %>%
+      dplyr::filter(dplyr::between(haversine_km(lat, lon, Latitude, Longitude), 0, distance))
+  }
+  note_changed_search(paste("around", lat, lon, distance), search)
 
-  return(matches)
+  return(search(airports))
 }

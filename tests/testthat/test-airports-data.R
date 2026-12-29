@@ -1,5 +1,5 @@
 test_that("UTC is numeric and missing offsets are NA", {
-  # Text with "\\N" markers in 0.2.0 to 0.2.3, numeric in 0.1.3
+  # Text with "\\N" markers in 0.2.0 to 0.2.2, numeric in 0.1.3
   expect_type(airports$UTC, "double")
   expect_equal(airport_detail("LHR")$UTC, 0)
   expect_equal(airport_detail("KTM")$UTC, 5.75)

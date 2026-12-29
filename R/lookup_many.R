@@ -1,6 +1,6 @@
 # Look up several values at once, input_type is NULL if it has to be guessed for each value
 lookup_many <- function(input, input_type, output_type) {
-  airports <- airportr::airports
+  airports <- get_airports()
   input <- as.character(input)
   # A missing value or code is no error in a vector
   input[input %in% MISSING_CODE] <- NA
@@ -21,6 +21,7 @@ lookup_many <- function(input, input_type, output_type) {
     type <- rep(input_type, length(input))
   }
 
+  output_column <- switch(output_type, name = "Name", city = "City", output_type)
   row <- rep(NA_integer_, length(input))
   for (column in unique(type[!is.na(input) & !is.na(type)])) {
     values <- airports[[if (column == "name") "Name" else column]]
@@ -28,7 +29,9 @@ lookup_many <- function(input, input_type, output_type) {
     values[values %in% values[duplicated(values)]] <- NA
     selected <- which(type == column & !is.na(input))
     wanted <- if (column == "name") input[selected] else toupper(input[selected])
+    wanted <- current_value(wanted, column)
     row[selected] <- match(wanted, values)
+    note_changed_airports(input[selected], column, output_column)
   }
 
   unmatched <- unique(input[is.na(row) & !is.na(input)])
@@ -40,6 +43,5 @@ lookup_many <- function(input, input_type, output_type) {
     warning("No single matching airport for: ", shown, call. = FALSE)
   }
 
-  column <- switch(output_type, name = "Name", city = "City", output_type)
-  missing_code_to_na(airports[[column]][row])
+  missing_code_to_na(airports[[output_column]][row])
 }
