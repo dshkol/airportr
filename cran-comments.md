@@ -24,10 +24,19 @@ released on CRAN; their changes are listed below and in NEWS.md.
 
 * Local: macOS, R 4.5.0
 * GitHub Actions: macOS, Windows and Ubuntu (R-release), Ubuntu (R-devel, R-oldrel-1)
+* win-builder: Windows Server 2022, R-devel (2026-12-27 r91164)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 1 note
+
+The note appears on win-builder only:
+
+    Possibly misspelled words in DESCRIPTION:
+      Haversine, IATA, ICAO, ODC, ODbL, OpenFlights, OurAirports
+
+These words are spelled correctly. They are the name of a formula, airport code
+standards, a data license and its publisher, and data sources.
 
 ## Reverse dependencies
 
@@ -41,6 +50,18 @@ results are identical, with no new problems:
 * footprint 0.2: 1 NOTE about its own DESCRIPTION, also present with 0.1.3
 * himach 1.0.1: OK
 * ssimparser 0.1.2: OK
+
+We told the maintainers of all four packages about the data change on 2026-12-28, in
+their issue trackers:
+
+* carbonr: https://github.com/IDEMSInternational/carbonr/issues/60
+* footprint: https://github.com/acircleda/footprint/issues/13
+* himach: https://github.com/david6marsh/himach/issues/39
+* ssimparser: https://github.com/sthonnard/ssimparser/issues/2
+
+carbonr checks airport codes against its own copy of the previous data, so one of its
+functions rejects codes that are new in this version. Its checks do not cover this. We
+offered a fix: https://github.com/IDEMSInternational/carbonr/pull/61
 
 ---
 
